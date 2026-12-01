@@ -212,7 +212,6 @@ abstract class BasicJsonMarshaller<T> {
             BasicJsonMarshallerTypedNumberLong.instance(),
             BasicJsonMarshallerTypedNumberFloat.instance(),
             BasicJsonMarshallerTypedOptional.instance(),
-            BasicJsonMarshallerTypedOptionalCurrency.instance(),
             BasicJsonMarshallerTypedOptionalDateTimeSymbols.instance(),
             BasicJsonMarshallerTypedOptionalDecimalNumberSymbols.instance(),
             BasicJsonMarshallerTypedOptionalLocale.instance(),

@@ -25,10 +25,10 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * A {@link JsonNodeContext} that contains shared methods and attributes for both {@link BasicJsonNodeUnmarshallContext} and
- * {@link BasicJsonNodeMarshallContext}.
+ * A {@link JsonNodeContext} that contains shared methods and attributes for both {@link JsonNodeUnmarshallContextBasic} and
+ * {@link JsonNodeMarshallContextBasic}.
  */
-abstract class BasicJsonNodeContext implements JsonNodeContext {
+abstract class JsonNodeContextBasic implements JsonNodeContext {
 
     /**
      * Typed objects values are stored within a JSON object with two fields.
@@ -54,7 +54,7 @@ abstract class BasicJsonNodeContext implements JsonNodeContext {
      */
     static final JsonPropertyName VALUE = JsonPropertyName.with("value");
 
-    BasicJsonNodeContext() {
+    JsonNodeContextBasic() {
         super();
     }
 

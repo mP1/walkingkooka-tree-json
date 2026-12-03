@@ -39,17 +39,17 @@ import java.util.stream.Collectors;
  * A {@link JsonNodeMarshallContext} that uses a registered type primarily its {@link java.util.function.BiFunction} to
  * turn objects or values into {@link JsonNode}.
  */
-final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements JsonNodeMarshallContext {
+final class JsonNodeMarshallContextBasic extends JsonNodeContextBasic implements JsonNodeMarshallContext {
 
     /**
      * Singleton
      */
-    final static BasicJsonNodeMarshallContext INSTANCE = new BasicJsonNodeMarshallContext(JsonNodeMarshallContext.OBJECT_PRE_PROCESSOR);
+    final static JsonNodeMarshallContextBasic INSTANCE = new JsonNodeMarshallContextBasic(JsonNodeMarshallContext.OBJECT_PRE_PROCESSOR);
 
     /**
      * Private ctor
      */
-    private BasicJsonNodeMarshallContext(final JsonNodeMarshallContextObjectPostProcessor processor) {
+    private JsonNodeMarshallContextBasic(final JsonNodeMarshallContextObjectPostProcessor processor) {
         super();
         this.processor = processor;
     }
@@ -62,7 +62,7 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
 
         return this.processor.equals(processor) ?
             this :
-            new BasicJsonNodeMarshallContext(processor);
+            new JsonNodeMarshallContextBasic(processor);
     }
 
     // marshall. .....................................................................................................
@@ -239,11 +239,11 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
     @Override
     public boolean equals(final Object other) {
         return this == other ||
-            other instanceof BasicJsonNodeMarshallContext &&
+            other instanceof JsonNodeMarshallContextBasic &&
                 this.equals0(Cast.to(other));
     }
 
-    private boolean equals0(final BasicJsonNodeMarshallContext other) {
+    private boolean equals0(final JsonNodeMarshallContextBasic other) {
         return Objects.equals(this.processor, other.processor);
     }
 }

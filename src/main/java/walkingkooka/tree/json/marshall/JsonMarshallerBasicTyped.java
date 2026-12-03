@@ -56,7 +56,7 @@ abstract class JsonMarshallerBasicTyped<T> extends JsonMarshallerBasic<T> {
     @Override final JsonNode marshallWithTypeNonNull(final T value,
                                                      final JsonNodeMarshallContext context) {
         return this.objectWithType()
-            .set(BasicJsonNodeContext.VALUE, context.marshall(value));
+            .set(JsonNodeContextBasic.VALUE, context.marshall(value));
     }
 
     /**
@@ -66,7 +66,7 @@ abstract class JsonMarshallerBasicTyped<T> extends JsonMarshallerBasic<T> {
     final JsonObject objectWithType() {
         if (null == this.objectWithType) {
             this.objectWithType = JsonNode.object()
-                .set(BasicJsonNodeContext.TYPE, JsonNode.string(this.toString()));
+                .set(JsonNodeContextBasic.TYPE, JsonNode.string(this.toString()));
         }
         return this.objectWithType;
     }

@@ -143,7 +143,7 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
     @Override
     public <T> T unmarshall(final JsonNode node,
                             final Class<T> type) {
-        return Cast.to(BasicJsonMarshaller.marshaller(type)
+        return Cast.to(JsonMarshallerBasic.marshaller(type)
             .unmarshall(
                 this.preProcess(
                     node,
@@ -230,7 +230,7 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
     private <C extends Collection<T>, T> C unmarshallCollection(final JsonNode node,
                                                                 final Class<T> elementType,
                                                                 final Collector<T, ?, C> collector) {
-        final BasicJsonMarshaller<T> marshaller = BasicJsonMarshaller.marshaller(elementType);
+        final JsonMarshallerBasic<T> marshaller = JsonMarshallerBasic.marshaller(elementType);
 
         return node.children()
             .stream()
@@ -254,8 +254,8 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
     private <K, V> Map<K, V> unmarshallMapFromObject(final JsonObject node,
                                                      final Class<K> keyType,
                                                      final Class<V> valueType) {
-        final BasicJsonMarshaller<K> keyMapper = BasicJsonMarshaller.marshaller(keyType);
-        final BasicJsonMarshaller<V> valueMapper = BasicJsonMarshaller.marshaller(valueType);
+        final JsonMarshallerBasic<K> keyMapper = JsonMarshallerBasic.marshaller(keyType);
+        final JsonMarshallerBasic<V> valueMapper = JsonMarshallerBasic.marshaller(valueType);
 
         final Map<K, V> map = Maps.ordered();
 
@@ -279,8 +279,8 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
                                                     final Class<V> valueType) {
         fromArrayCheck(node, Map.class);
 
-        final BasicJsonMarshaller<K> keyMapper = BasicJsonMarshaller.marshaller(keyType);
-        final BasicJsonMarshaller<V> valueMapper = BasicJsonMarshaller.marshaller(valueType);
+        final JsonMarshallerBasic<K> keyMapper = JsonMarshallerBasic.marshaller(keyType);
+        final JsonMarshallerBasic<V> valueMapper = JsonMarshallerBasic.marshaller(valueType);
 
         final Map<K, V> map = Maps.ordered();
 
@@ -289,11 +289,11 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
 
             map.put(
                 keyMapper.unmarshall(
-                    this.preProcess(entryObject.getOrFail(BasicJsonMarshallerTypedMap.ENTRY_KEY), keyType),
+                    this.preProcess(entryObject.getOrFail(JsonMarshallerBasicTypedMap.ENTRY_KEY), keyType),
                     this
                 ),
                 valueMapper.unmarshall(
-                    this.preProcess(entryObject.getOrFail(BasicJsonMarshallerTypedMap.ENTRY_VALUE), valueType),
+                    this.preProcess(entryObject.getOrFail(JsonMarshallerBasicTypedMap.ENTRY_VALUE), valueType),
                     this
                 )
             );
@@ -359,8 +359,8 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
         for (JsonNode child : node.children()) {
             final JsonObject childObject = child.objectOrFail();
 
-            map.put(this.unmarshallWithType(childObject.getOrFail(BasicJsonMarshallerTypedMap.ENTRY_KEY)),
-                this.unmarshallWithType(childObject.getOrFail(BasicJsonMarshallerTypedMap.ENTRY_VALUE)));
+            map.put(this.unmarshallWithType(childObject.getOrFail(JsonMarshallerBasicTypedMap.ENTRY_KEY)),
+                this.unmarshallWithType(childObject.getOrFail(JsonMarshallerBasicTypedMap.ENTRY_VALUE)));
         }
 
         return map;

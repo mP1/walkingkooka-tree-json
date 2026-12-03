@@ -78,7 +78,7 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
     }
 
     private JsonNode marshallNonNull(final Object value) {
-        final JsonNode json = BasicJsonMarshaller.marshaller(value)
+        final JsonNode json = JsonMarshallerBasic.marshaller(value)
             .marshall(Cast.to(value), this);
         return json.isObject() ?
             this.processor.apply(value, json.objectOrFail()) :
@@ -188,8 +188,8 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
         while (iterator.hasNext()) {
             array.add(
                 JsonNode.object()
-                    .set(BasicJsonMarshallerTypedMap.ENTRY_KEY, iterator.next())
-                    .set(BasicJsonMarshallerTypedMap.ENTRY_VALUE, iterator.next())
+                    .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, iterator.next())
+                    .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE, iterator.next())
             );
         }
 
@@ -206,7 +206,7 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
     public JsonNode marshallWithType(final Object value) {
         return null == value ?
             JsonNode.nullNode() :
-            BasicJsonMarshaller.marshaller(value)
+            JsonMarshallerBasic.marshaller(value)
                 .marshallWithType(Cast.to(value), this);
     }
 
@@ -215,7 +215,7 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
      */
     @Override
     public JsonNode marshallCollectionWithType(final Collection<?> collection) {
-        return BasicJsonMarshallerTypedCollectionCollection.instance()
+        return JsonMarshallerBasicTypedCollectionCollection.instance()
             .marshall(collection, this);
     }
 
@@ -224,7 +224,7 @@ final class BasicJsonNodeMarshallContext extends BasicJsonNodeContext implements
      */
     @Override
     public JsonNode marshallMapWithType(final Map<?, ?> map) {
-        return BasicJsonMarshallerTypedMap.instance().marshall(map, this);
+        return JsonMarshallerBasicTypedMap.instance().marshall(map, this);
     }
 
     // Object...........................................................................................................

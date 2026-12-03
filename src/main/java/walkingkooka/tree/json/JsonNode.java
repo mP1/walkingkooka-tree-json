@@ -178,7 +178,10 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     final JsonNode removeParent0() {
         return this.isRoot() ?
             this :
-            this.replace(this.defaultName(), NO_INDEX);
+            this.replace(
+                this.defaultName(),
+                NO_INDEX
+            );
     }
 
     /**
@@ -188,7 +191,10 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     final JsonNode setParent(final Optional<JsonNode> parent,
                              final JsonPropertyName name,
                              final int index) {
-        final JsonNode copy = this.replace(name, index);
+        final JsonNode copy = this.replace(
+            name,
+            index
+        );
         copy.parent = parent;
         return copy;
     }
@@ -210,8 +216,12 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
 
     private JsonNode replace0(final JsonNode node) {
         return this.parent()
-            .map(p -> p.setChild(this.name, node).children().get(this.index))
-            .orElse(node);
+            .map(p -> p.setChild(
+                this.name,
+                node
+            ).children()
+                .get(this.index)
+            ).orElse(node);
     }
 
 //    abstract JsonNode
@@ -231,7 +241,10 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
                                 final int index) {
         return previousParent.isPresent() ?
             previousParent.get()
-                .setChild0(this, index) :
+                .setChild0(
+                    this,
+                    index
+                ) :
             this;
     }
 
@@ -247,7 +260,8 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     /**
      * Factory method that creates a new sub class of {@link JsonLeafNode} that is the same type as this.
      */
-    abstract JsonNode replace(final JsonPropertyName name, final int index);
+    abstract JsonNode replace(final JsonPropertyName name,
+                              final int index);
 
     // attributes.......................................................................................................
 
@@ -328,7 +342,9 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
      * Reports a failed attempt to extract a value or cast a node.
      */
     final <V> V reportInvalidNode(final Class<?> type) {
-        return reportInvalidNode(type.getSimpleName());
+        return this.reportInvalidNode(
+            type.getSimpleName()
+        );
     }
 
     /**
@@ -374,6 +390,8 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     }
 
     abstract void accept(final JsonNodeVisitor visitor);
+
+    // HasName..........................................................................................................
 
     /**
      * Returns the default name for this type. This is used to assign a default name for a {@link Node} when it has no
@@ -495,6 +513,8 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     }
 
     abstract void printJson0(final IndentingPrinter printer);
+
+    // NodeSelector.....................................................................................................
 
     /**
      * {@see NodeSelector#absolute}

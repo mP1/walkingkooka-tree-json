@@ -406,6 +406,29 @@ public final class JsonArray extends JsonParentNode<List<JsonNode>> {
         visitor.endVisit(this);
     }
 
+    @Override
+    public double toNumber() {
+        final double number;
+
+        final List<JsonNode> children = this.children;
+        switch (children.size()) {
+            case 0:
+                number = 0.0;
+                break;
+            case 1:
+                final JsonNode child = children.get(0);
+                number = child.isBoolean() ?
+                    Double.NaN :
+                    child.toNumber();
+                break;
+            default:
+                number = Double.NaN;
+                break;
+        }
+
+        return number;
+    }
+
     // removeFalseLike..................................................................................................
 
     @Override

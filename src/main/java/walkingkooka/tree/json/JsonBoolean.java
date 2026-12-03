@@ -119,6 +119,13 @@ public final class JsonBoolean extends JsonLeafNonNullNode<Boolean> {
         return this.value.booleanValue();
     }
 
+    @Override
+    public double toNumber() {
+        return this.value ?
+            1.0 :
+            0.0;
+    }
+
     // Visitor .........................................................................................................
 
     @Override

@@ -397,6 +397,13 @@ public final class JsonObject extends JsonParentNode<JsonObjectList> {
         visitor.endVisit(this);
     }
 
+    // toNumber ........................................................................................................
+
+    @Override
+    public double toNumber() {
+        return Double.NaN;
+    }
+
     // removeFalseLike..................................................................................................
 
     @Override

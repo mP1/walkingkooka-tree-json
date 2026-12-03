@@ -884,6 +884,28 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
         );
     }
 
+    // toNumber.........................................................................................................
+
+    @Test
+    public void testToNumberWhenEmpty() {
+        this.toNumberAndCheck(
+            JsonNode.object(),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenNotEmpty() {
+        this.toNumberAndCheck(
+            JsonNode.object()
+                .set(
+                    JsonPropertyName.with("hello"),
+                    "world"
+                ),
+            Double.NaN
+        );
+    }
+
     // removeFalseLike..................................................................................................
 
     @Test

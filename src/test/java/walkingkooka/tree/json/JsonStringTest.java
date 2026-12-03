@@ -147,6 +147,112 @@ public final class JsonStringTest extends JsonLeafNonNullNodeTestCase<JsonString
         );
     }
 
+    // toNumber.........................................................................................................
+
+    @Test
+    public void testToNumberWhenEmptyString() {
+        this.toNumberAndCheck(
+            JsonString.with(""),
+            0.0
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithFalse() {
+        this.toNumberAndCheck(
+            JsonString.with("false"),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithTrue() {
+        this.toNumberAndCheck(
+            JsonString.with("true"),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNumberZero() {
+        this.toNumberAndCheck(
+            JsonString.with("0"),
+            0
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNumberOne() {
+        this.toNumberAndCheck(
+            JsonString.with("1"),
+            1
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNumberDecimal() {
+        this.toNumberAndCheck(
+            JsonString.with("-1.5"),
+            -1.5
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNumberSpacesBefore() {
+        this.toNumberAndCheck(
+            JsonString.with(" 123"),
+            123
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNumberSpacesAfter() {
+        this.toNumberAndCheck(
+            JsonString.with("456  "),
+            456
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNumberSpacesBeforeAndAfter() {
+        this.toNumberAndCheck(
+            JsonString.with("  789  "),
+            789
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringWithNonNumber() {
+        this.toNumberAndCheck(
+            JsonString.with("ABC"),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringInfinity() {
+        this.toNumberAndCheck(
+            JsonString.with("Infinity"),
+            Double.POSITIVE_INFINITY
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringMinusInfinity() {
+        this.toNumberAndCheck(
+            JsonString.with("-Infinity"),
+            Double.NEGATIVE_INFINITY
+        );
+    }
+
+    @Test
+    public void testToNumberWhenStringMinusInfinityWrongCse() {
+        this.toNumberAndCheck(
+            JsonString.with("-INFINITY"),
+            Double.NaN
+        );
+    }
+
     // toString......................................................................................................
 
     @Test

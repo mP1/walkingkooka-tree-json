@@ -225,6 +225,17 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
         );
     }
 
+    // toNumber.........................................................................................................
+
+    final void toNumberAndCheck(final JsonNode node,
+                                final double expected) {
+        this.checkEquals(
+            expected,
+            node.toNumber(),
+            () -> node + " toNumber"
+        );
+    }
+    
     // removeFalseLike..................................................................................................
 
     final void removeFalseLikeAndCheck(final JsonNode node) {

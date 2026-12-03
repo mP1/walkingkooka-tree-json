@@ -1232,6 +1232,80 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         );
     }
 
+    // toNumber.........................................................................................................
+
+    @Test
+    public void testToNumberWhenEmpty() {
+        this.toNumberAndCheck(
+            JsonNode.array(),
+            0.0
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneBooleanFalse() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append(false),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneBooleanTrue() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append(true),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneNumberZero() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append(0.0),
+            0.0
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneNumberOneDecimalFive() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append(1.5),
+            1.5
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneNumberInfinity() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append(Double.NEGATIVE_INFINITY),
+            Double.NEGATIVE_INFINITY
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneNumberNan() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append(Double.NaN),
+            Double.NaN
+        );
+    }
+
+    @Test
+    public void testToNumberWhenOneStringNan() {
+        this.toNumberAndCheck(
+            JsonNode.array()
+                .append("abc"),
+            JsonNode.string("abc")
+                .toNumber()
+        );
+    }
+
     // removeFalseLike..................................................................................................
 
     @Test

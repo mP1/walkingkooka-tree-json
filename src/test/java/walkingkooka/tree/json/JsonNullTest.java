@@ -75,6 +75,16 @@ public final class JsonNullTest extends JsonLeafNodeTestCase<JsonNull, Void> {
         );
     }
 
+    // toNumber.........................................................................................................
+
+    @Test
+    public void testToNumber() {
+        this.toNumberAndCheck(
+            this.createJsonNode(),
+            0.0
+        );
+    }
+
     // toString........................................................................................................
 
     @Test

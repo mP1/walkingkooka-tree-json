@@ -66,7 +66,7 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     TreePrintable {
 
     /**
-     * Tests if the given {@link Class} is a {@link JsonNode} or sub-class.
+     * Tests if the given nullable {@link Class} is a {@link JsonNode} or sub-class.
      */
     public static boolean isClass(final Class<?> type) {
         return JsonNode.class == type ||

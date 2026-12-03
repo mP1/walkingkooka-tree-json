@@ -42,7 +42,8 @@ public abstract class JsonNodeContextBasicTestCase<C extends JsonNodeContext> im
 
     @Test
     public final void testToString() {
-        this.toStringContainsCheck(this.createContext(),
+        this.toStringContainsCheck(
+            this.createContext(),
             "big-decimal",
             "big-integer",
             "boolean",

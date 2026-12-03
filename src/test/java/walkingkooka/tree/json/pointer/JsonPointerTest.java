@@ -20,8 +20,7 @@ package walkingkooka.tree.json.pointer;
 import org.junit.jupiter.api.Test;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
-import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.util.FunctionTesting2;
@@ -31,7 +30,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class JsonPointerTest implements FunctionTesting2<JsonPointer, JsonNode, Optional<JsonNode>>,
-    ClassTesting2<JsonPointer>,
+    PublicClassTesting<JsonPointer>,
     HashCodeEqualsDefinedTesting2<JsonPointer>,
     ToStringTesting,
     TreePrintableTesting {
@@ -108,11 +107,6 @@ public final class JsonPointerTest implements FunctionTesting2<JsonPointer, Json
     @Override
     public Class<JsonPointer> type() {
         return JsonPointer.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 
     @Override

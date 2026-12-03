@@ -499,7 +499,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         final byte value = 123;
         this.marshallWithTypeAndCheck(
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "byte",
                 JsonNode.number(value)
             )
@@ -511,7 +511,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         final short value = 123;
         this.marshallWithTypeAndCheck(
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "short",
                 JsonNode.number(value)
             )
@@ -523,7 +523,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         final int value = 123;
         this.marshallWithTypeAndCheck(
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "int",
                 JsonNode.number(value)
             )
@@ -535,7 +535,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         final long value = 123;
         this.marshallWithTypeAndCheck(
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "long",
                 JsonNode.string(
                     String.valueOf(value)
@@ -549,7 +549,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         final float value = 123.5f;
         this.marshallWithTypeAndCheck(
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "float",
                 JsonNode.number(value)
             )
@@ -570,7 +570,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         final Locale value = Locale.ENGLISH;
         this.marshallWithTypeAndCheck(
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "locale",
                 JsonNode.string(
                     value.toLanguageTag()
@@ -595,7 +595,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallWithTypeAndCheck(
             this.contextWithProcessor(),
             value,
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 TestJsonNodeValue.TYPE_NAME,
                 value.marshall(
                     JsonNodeMarshallContexts.fake()
@@ -653,7 +653,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallCollectionWithTypeAndCheck(
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     "byte",
                     JsonNode.number(value)
                 )
@@ -667,7 +667,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallCollectionWithTypeAndCheck(
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     "short",
                     JsonNode.number(value)
                 )
@@ -681,7 +681,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallCollectionWithTypeAndCheck(
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     "int",
                     JsonNode.number(value)
                 )
@@ -695,7 +695,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallCollectionWithTypeAndCheck(
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     "long",
                     JsonNode.string(
                         String.valueOf(value)
@@ -711,7 +711,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallCollectionWithTypeAndCheck(
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     "float",
                     JsonNode.number(value)
                 )
@@ -736,7 +736,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         this.marshallCollectionWithTypeAndCheck(
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     "locale",
                     JsonNode.string(
                         value.toLanguageTag()
@@ -766,7 +766,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
             this.contextWithProcessor(),
             Lists.of(value),
             this.list(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     TestJsonNodeValue.TYPE_NAME,
                     value.marshall(
                         JsonNodeMarshallContexts.fake()
@@ -857,7 +857,7 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
                 .appendChild(JsonNode.object()
                     .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(key))
                     .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE,
-                        typeAndValue(
+                        JsonNodeContextBasic.typeAndValue(
                             TestJsonNodeValue.TYPE_NAME,
                             value.marshall(
                                 JsonNodeMarshallContexts.fake()

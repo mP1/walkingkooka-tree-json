@@ -17,23 +17,13 @@
 
 package walkingkooka.tree.json.marshall;
 
+import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 
-public abstract class JsonMarshallerBasicTestCase<T> extends BasicTestCase<T> implements HasExpressionNumberKindTesting {
+public abstract class JsonMarshallerBasicTestCase<T> implements PackagePrivateClassTesting<T>,
+    HasExpressionNumberKindTesting {
 
     JsonMarshallerBasicTestCase() {
         super();
-    }
-
-    // TypeNameTesting..................................................................................................
-
-    @Override
-    public final String typeNamePrefix() {
-        return JsonMarshallerBasic.class.getSimpleName();
-    }
-
-    @Override
-    public final String typeNameSuffix() {
-        return this.type().getSimpleName();
     }
 }

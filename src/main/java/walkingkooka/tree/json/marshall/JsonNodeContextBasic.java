@@ -18,6 +18,8 @@
 package walkingkooka.tree.json.marshall;
 
 import walkingkooka.collect.set.SortedSets;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.JsonString;
 
@@ -53,6 +55,13 @@ abstract class JsonNodeContextBasic implements JsonNodeContext {
      * </pre>
      */
     static final JsonPropertyName VALUE = JsonPropertyName.with("value");
+
+    static JsonObject typeAndValue(final String type,
+                                   final JsonNode value) {
+        return JsonNode.object()
+            .set(TYPE, type)
+            .set(VALUE, value);
+    }
 
     JsonNodeContextBasic() {
         super();

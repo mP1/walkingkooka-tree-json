@@ -77,7 +77,7 @@ public final class JsonMarshallerBasicTypedExpressionReferenceExpressionTest ext
 
     @Override
     JsonNode node() {
-        return typeAndValue(REFERENCE_TYPE_NAME, REFERENCE_JSON);
+        return JsonNodeContextBasic.typeAndValue(REFERENCE_TYPE_NAME, REFERENCE_JSON);
     }
 
     @Override

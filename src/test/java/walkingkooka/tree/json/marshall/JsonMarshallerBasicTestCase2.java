@@ -505,7 +505,7 @@ public abstract class JsonMarshallerBasicTestCase2<M extends JsonMarshallerBasic
     abstract String typeName();
 
     final JsonObject typeAndValue(final JsonNode value) {
-        return typeAndValue(
+        return JsonNodeContextBasic.typeAndValue(
             this.typeName(),
             value
         );

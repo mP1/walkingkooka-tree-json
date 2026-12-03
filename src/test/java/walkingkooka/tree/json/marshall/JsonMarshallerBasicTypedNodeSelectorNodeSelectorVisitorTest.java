@@ -19,15 +19,12 @@ package walkingkooka.tree.json.marshall;
 
 import walkingkooka.Cast;
 import walkingkooka.naming.StringName;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.tree.TestNode;
 import walkingkooka.tree.select.parser.NodeSelectorVisitorTesting;
 
-public final class JsonMarshallerBasicTypedNodeSelectorNodeSelectorVisitorTest extends BasicTestCase<JsonMarshallerBasicTypedNodeSelectorNodeSelectorVisitor<TestNode, StringName, StringName, Object>>
-    implements NodeSelectorVisitorTesting<JsonMarshallerBasicTypedNodeSelectorNodeSelectorVisitor<TestNode, StringName, StringName, Object>, TestNode, StringName, StringName, Object> {
-
-    @Override
-    public void testIfClassIsFinalIfAllConstructorsArePrivate() {
-    }
+public final class JsonMarshallerBasicTypedNodeSelectorNodeSelectorVisitorTest implements NodeSelectorVisitorTesting<JsonMarshallerBasicTypedNodeSelectorNodeSelectorVisitor<TestNode, StringName, StringName, Object>, TestNode, StringName, StringName, Object>,
+    PackagePrivateClassTesting<JsonMarshallerBasicTypedNodeSelectorNodeSelectorVisitor<TestNode, StringName, StringName, Object>> {
 
     @Override
     public void testAllConstructorsVisibility() {

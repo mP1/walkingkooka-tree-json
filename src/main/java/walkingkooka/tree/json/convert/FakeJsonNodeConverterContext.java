@@ -37,6 +37,10 @@ import java.util.function.Function;
 
 public class FakeJsonNodeConverterContext extends FakeTreeConverterContext implements JsonNodeConverterContext {
 
+    public FakeJsonNodeConverterContext() {
+        super();
+    }
+
     @Override
     public JsonNodeConverterContext setObjectPostProcessor(final JsonNodeMarshallContextObjectPostProcessor processor) {
         throw new UnsupportedOperationException();

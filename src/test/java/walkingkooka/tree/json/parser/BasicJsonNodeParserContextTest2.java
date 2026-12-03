@@ -26,8 +26,8 @@ import walkingkooka.reflect.JavaVisibility;
 
 import java.math.MathContext;
 
-public final class BasicJsonNodeParserContextTest implements ClassTesting2<BasicJsonNodeParserContext>,
-    JsonNodeParserContextTesting<BasicJsonNodeParserContext>,
+public final class BasicJsonNodeParserContextTest2 implements ClassTesting2<BasicJsonNodeParserContext>,
+    JsonNodeParserContextTesting2<BasicJsonNodeParserContext>,
     DecimalNumberContextDelegator {
 
     @Test

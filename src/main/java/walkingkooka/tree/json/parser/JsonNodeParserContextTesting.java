@@ -17,15 +17,10 @@
 
 package walkingkooka.tree.json.parser;
 
-import walkingkooka.text.cursor.parser.ParserContextTesting2;
+import walkingkooka.text.cursor.parser.ParserContextTesting;
 
 /**
  * Mixing testing interface for {@link JsonNodeParserContext}
  */
-public interface JsonNodeParserContextTesting<C extends JsonNodeParserContext> extends ParserContextTesting2<C> {
-
-    @Override
-    default String typeNameSuffix() {
-        return JsonNodeParserContext.class.getSimpleName();
-    }
+public interface JsonNodeParserContextTesting extends ParserContextTesting {
 }

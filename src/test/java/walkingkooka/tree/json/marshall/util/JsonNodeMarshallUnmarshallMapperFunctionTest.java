@@ -20,8 +20,7 @@ package walkingkooka.tree.json.marshall.util;
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.ToStringTesting;
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContextTesting;
@@ -35,7 +34,7 @@ import java.util.function.Function;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class JsonNodeMarshallUnmarshallMapperFunctionTest implements FunctionTesting2<JsonNodeMarshallUnmarshallMapperFunction<BigDecimal, String>, JsonNode, JsonNode>,
-    ClassTesting<JsonNodeMarshallUnmarshallMapperFunction<BigDecimal, String>>,
+    PackagePrivateClassTesting<JsonNodeMarshallUnmarshallMapperFunction<BigDecimal, String>>,
     JsonNodeMarshallContextTesting,
     JsonNodeUnmarshallContextTesting,
     ToStringTesting {
@@ -124,10 +123,5 @@ public final class JsonNodeMarshallUnmarshallMapperFunctionTest implements Funct
     @Override
     public Class<JsonNodeMarshallUnmarshallMapperFunction<BigDecimal, String>> type() {
         return Cast.to(JsonNodeMarshallUnmarshallMapperFunction.class);
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 }

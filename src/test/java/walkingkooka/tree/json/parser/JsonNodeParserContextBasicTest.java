@@ -22,7 +22,6 @@ import walkingkooka.math.DecimalNumberContext;
 import walkingkooka.math.DecimalNumberContextDelegator;
 import walkingkooka.math.DecimalNumberContexts;
 import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
 
 import java.math.MathContext;
 
@@ -65,11 +64,6 @@ public final class JsonNodeParserContextBasicTest implements ClassTesting2<JsonN
     @Override
     public Class<JsonNodeParserContextBasic> type() {
         return JsonNodeParserContextBasic.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 
     @Override

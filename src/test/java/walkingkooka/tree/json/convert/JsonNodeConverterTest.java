@@ -18,14 +18,9 @@
 package walkingkooka.tree.json.convert;
 
 import walkingkooka.Cast;
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
-public final class JsonNodeConverterTest implements ClassTesting<JsonNodeConverter<?>> {
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
-    }
+public final class JsonNodeConverterTest implements PackagePrivateClassTesting<JsonNodeConverter<?>> {
 
     @Override
     public Class<JsonNodeConverter<?>> type() {

@@ -37,23 +37,23 @@ import java.util.Locale;
 /**
  * A {@link JsonNodeParserContext} without any functionality.
  */
-final class BasicJsonNodeParserContext implements JsonNodeParserContext,
+final class JsonNodeParserContextBasic implements JsonNodeParserContext,
     DateTimeContextDelegator,
     DecimalNumberContextDelegator {
 
     /**
      * Type safe getter
      */
-    static BasicJsonNodeParserContext instance() {
+    static JsonNodeParserContextBasic instance() {
         return INSTANCE;
     }
 
     /**
      * Singleton
      */
-    private final static BasicJsonNodeParserContext INSTANCE = new BasicJsonNodeParserContext();
+    private final static JsonNodeParserContextBasic INSTANCE = new JsonNodeParserContextBasic();
 
-    private BasicJsonNodeParserContext() {
+    private JsonNodeParserContextBasic() {
         super();
 
         final Locale locale = Locale.getDefault();

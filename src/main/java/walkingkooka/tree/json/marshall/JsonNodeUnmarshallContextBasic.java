@@ -43,14 +43,14 @@ import java.util.function.Function;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
-final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implements JsonNodeUnmarshallContext,
+final class JsonNodeUnmarshallContextBasic extends JsonNodeContextBasic implements JsonNodeUnmarshallContext,
     CanParseEnvironmentValueNameDelegator,
     CurrencyCodeLanguageTagContextDelegator {
 
     /**
      * Factory
      */
-    static BasicJsonNodeUnmarshallContext with(final ExpressionNumberKind kind,
+    static JsonNodeUnmarshallContextBasic with(final ExpressionNumberKind kind,
                                                final CanParseEnvironmentValueName canParseEnvironmentValueName,
                                                final CurrencyCodeLanguageTagContext currencyCodeLanguageTagContext,
                                                final MathContext mathContext) {
@@ -59,7 +59,7 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
         Objects.requireNonNull(currencyCodeLanguageTagContext, "currencyCodeLanguageTagContext");
         Objects.requireNonNull(mathContext, "mathContext");
 
-        return new BasicJsonNodeUnmarshallContext(
+        return new JsonNodeUnmarshallContextBasic(
             kind,
             canParseEnvironmentValueName,
             currencyCodeLanguageTagContext,
@@ -71,7 +71,7 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
     /**
      * Private ctor
      */
-    private BasicJsonNodeUnmarshallContext(final ExpressionNumberKind kind,
+    private JsonNodeUnmarshallContextBasic(final ExpressionNumberKind kind,
                                            final CanParseEnvironmentValueName canParseEnvironmentValueName,
                                            final CurrencyCodeLanguageTagContext currencyCodeLanguageTagContext,
                                            final MathContext mathContext,
@@ -128,7 +128,7 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
 
         return this.processor.equals(processor) ?
             this :
-            new BasicJsonNodeUnmarshallContext(
+            new JsonNodeUnmarshallContextBasic(
                 this.kind,
                 this.canParseEnvironmentValueName,
                 this.currencyCodeLanguageTagContext,
@@ -308,7 +308,7 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
      */
     @Override
     public <T> T unmarshallWithType(final JsonNode node) {
-        return BasicJsonNodeUnmarshallContextJsonNodeVisitor.value(
+        return JsonNodeUnmarshallContextBasicJsonNodeVisitor.value(
             node,
             this
         );
@@ -419,11 +419,11 @@ final class BasicJsonNodeUnmarshallContext extends BasicJsonNodeContext implemen
     @Override
     public boolean equals(final Object other) {
         return this == other ||
-            other instanceof BasicJsonNodeUnmarshallContext &&
+            other instanceof JsonNodeUnmarshallContextBasic &&
                 this.equals0(Cast.to(other));
     }
 
-    private boolean equals0(final BasicJsonNodeUnmarshallContext other) {
+    private boolean equals0(final JsonNodeUnmarshallContextBasic other) {
         return this.kind.equals(other.kind) &&
             this.canParseEnvironmentValueName.equals(other.canParseEnvironmentValueName) &&
             this.currencyCodeLanguageTagContext.equals(other.currencyCodeLanguageTagContext) &&

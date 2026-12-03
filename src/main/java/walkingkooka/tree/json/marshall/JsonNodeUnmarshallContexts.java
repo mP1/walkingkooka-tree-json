@@ -30,13 +30,13 @@ import java.math.MathContext;
 public final class JsonNodeUnmarshallContexts implements PublicStaticHelper {
 
     /**
-     * {@see BasicJsonNodeUnmarshallContext}
+     * {@see JsonNodeUnmarshallContextBasic}
      */
     public static JsonNodeUnmarshallContext basic(final ExpressionNumberKind kind,
                                                   final CanParseEnvironmentValueName canParseEnvironmentValueName,
                                                   final CurrencyCodeLanguageTagContext currencyCodeLanguageTagContext,
                                                   final MathContext mathContext) {
-        return BasicJsonNodeUnmarshallContext.with(
+        return JsonNodeUnmarshallContextBasic.with(
             kind,
             canParseEnvironmentValueName,
             currencyCodeLanguageTagContext,

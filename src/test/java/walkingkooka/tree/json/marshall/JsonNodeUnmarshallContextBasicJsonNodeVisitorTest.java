@@ -30,7 +30,7 @@ import java.math.MathContext;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class BasicJsonNodeUnmarshallContextJsonNodeVisitorTest implements JsonNodeVisitorTesting<BasicJsonNodeUnmarshallContextJsonNodeVisitor>,
+public final class JsonNodeUnmarshallContextBasicJsonNodeVisitorTest implements JsonNodeVisitorTesting<JsonNodeUnmarshallContextBasicJsonNodeVisitor>,
     CanParseEnvironmentValueNameTesting {
 
     @AfterEach
@@ -40,12 +40,12 @@ public final class BasicJsonNodeUnmarshallContextJsonNodeVisitorTest implements 
 
     @Test
     public void testNullFails() {
-        assertThrows(java.lang.NullPointerException.class, () -> BasicJsonNodeUnmarshallContextJsonNodeVisitor.value(null, this.context()));
+        assertThrows(java.lang.NullPointerException.class, () -> JsonNodeUnmarshallContextBasicJsonNodeVisitor.value(null, this.context()));
     }
 
     @Test
     public void testArrayFails() {
-        assertThrows(JsonNodeUnmarshallException.class, () -> BasicJsonNodeUnmarshallContextJsonNodeVisitor.value(JsonNode.array(), this.context()));
+        assertThrows(JsonNodeUnmarshallException.class, () -> JsonNodeUnmarshallContextBasicJsonNodeVisitor.value(JsonNode.array(), this.context()));
     }
 
     @Test
@@ -72,12 +72,12 @@ public final class BasicJsonNodeUnmarshallContextJsonNodeVisitorTest implements 
     @Test
     public void testUnknownTypeFails() {
         final JsonNode typeAndValue = JsonNode.object()
-            .set(BasicJsonNodeContext.TYPE, JsonNode.string("unknown-type-123-???"))
-            .set(BasicJsonNodeContext.VALUE, JsonNode.booleanNode(false));
+            .set(JsonNodeContextBasic.TYPE, JsonNode.string("unknown-type-123-???"))
+            .set(JsonNodeContextBasic.VALUE, JsonNode.booleanNode(false));
 
         final JsonNodeUnmarshallException thrown = assertThrows(
             JsonNodeUnmarshallException.class,
-            () -> BasicJsonNodeUnmarshallContextJsonNodeVisitor.value(
+            () -> JsonNodeUnmarshallContextBasicJsonNodeVisitor.value(
                 typeAndValue,
                 this.context()
             )
@@ -106,24 +106,24 @@ public final class BasicJsonNodeUnmarshallContextJsonNodeVisitorTest implements 
     private void valueAndCheck(final JsonNode node,
                                final Object expected) {
         this.checkEquals(expected,
-            BasicJsonNodeUnmarshallContextJsonNodeVisitor.value(node, this.context()),
+            JsonNodeUnmarshallContextBasicJsonNodeVisitor.value(node, this.context()),
             () -> "value " + node);
     }
 
     @Test
     public void testToString() {
-        final BasicJsonNodeUnmarshallContextJsonNodeVisitor visitor = new BasicJsonNodeUnmarshallContextJsonNodeVisitor(this.context());
+        final JsonNodeUnmarshallContextBasicJsonNodeVisitor visitor = new JsonNodeUnmarshallContextBasicJsonNodeVisitor(this.context());
         visitor.accept(JsonNode.number(12.5));
         this.toStringAndCheck(visitor, String.valueOf(12.5));
     }
 
     @Override
-    public BasicJsonNodeUnmarshallContextJsonNodeVisitor createVisitor() {
-        return new BasicJsonNodeUnmarshallContextJsonNodeVisitor(this.context());
+    public JsonNodeUnmarshallContextBasicJsonNodeVisitor createVisitor() {
+        return new JsonNodeUnmarshallContextBasicJsonNodeVisitor(this.context());
     }
 
     private JsonNodeUnmarshallContext context() {
-        return BasicJsonNodeUnmarshallContext.with(
+        return JsonNodeUnmarshallContextBasic.with(
             ExpressionNumberKind.DEFAULT,
             CAN_PARSE_ENVIRONMENT_VALUE_NAME,
             CurrencyLocaleContexts.fake(), // CurrencyCodeLanguageTagContext
@@ -132,8 +132,8 @@ public final class BasicJsonNodeUnmarshallContextJsonNodeVisitorTest implements 
     }
 
     @Override
-    public Class<BasicJsonNodeUnmarshallContextJsonNodeVisitor> type() {
-        return BasicJsonNodeUnmarshallContextJsonNodeVisitor.class;
+    public Class<JsonNodeUnmarshallContextBasicJsonNodeVisitor> type() {
+        return JsonNodeUnmarshallContextBasicJsonNodeVisitor.class;
     }
 
     @Override
@@ -143,6 +143,6 @@ public final class BasicJsonNodeUnmarshallContextJsonNodeVisitorTest implements 
 
     @Override
     public String typeNamePrefix() {
-        return BasicJsonNodeUnmarshallContext.class.getSimpleName();
+        return JsonNodeUnmarshallContextBasic.class.getSimpleName();
     }
 }

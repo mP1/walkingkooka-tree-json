@@ -34,18 +34,18 @@ import java.util.Objects;
 /**
  * A {@link JsonNodeVisitor} that does the right thing for the different {@link JsonNode} types.
  */
-final class BasicJsonNodeUnmarshallContextJsonNodeVisitor extends JsonNodeVisitor {
+final class JsonNodeUnmarshallContextBasicJsonNodeVisitor extends JsonNodeVisitor {
 
     static <T> T value(final JsonNode node,
                        final JsonNodeUnmarshallContext context) {
         Objects.requireNonNull(node, "node");
 
-        final BasicJsonNodeUnmarshallContextJsonNodeVisitor visitor = new BasicJsonNodeUnmarshallContextJsonNodeVisitor(context);
+        final JsonNodeUnmarshallContextBasicJsonNodeVisitor visitor = new JsonNodeUnmarshallContextBasicJsonNodeVisitor(context);
         visitor.accept(node);
         return Cast.to(visitor.value);
     }
 
-    BasicJsonNodeUnmarshallContextJsonNodeVisitor(final JsonNodeUnmarshallContext context) {
+    JsonNodeUnmarshallContextBasicJsonNodeVisitor(final JsonNodeUnmarshallContext context) {
         super();
         this.context = context;
     }
@@ -78,14 +78,14 @@ final class BasicJsonNodeUnmarshallContextJsonNodeVisitor extends JsonNodeVisito
     @Override
     protected Visiting startVisit(final JsonObject node) {
         try {
-            final JsonNode type = node.getOrFail(BasicJsonNodeContext.TYPE);
+            final JsonNode type = node.getOrFail(JsonNodeContextBasic.TYPE);
             if (false == type.isString()) {
-                throw new JsonNodeUnmarshallException("Expected JsonString for " + BasicJsonNodeContext.TYPE, node);
+                throw new JsonNodeUnmarshallException("Expected JsonString for " + JsonNodeContextBasic.TYPE, node);
             }
 
             final JsonNodeUnmarshallContext context = this.context;
             this.value = context.unmarshall(
-                node.getOrFail(BasicJsonNodeContext.VALUE),
+                node.getOrFail(JsonNodeContextBasic.VALUE),
                 context.registeredType((JsonString) type)
                     .orElseThrow(
                         () -> new JsonNodeUnmarshallException("Missing json unmarshaller for " + type, node)

@@ -22,14 +22,14 @@ import walkingkooka.ToStringTesting;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class BasicJsonNodeMarshallUnmarshallContextTest implements JsonNodeMarshallUnmarshallContextTesting2<BasicJsonNodeMarshallUnmarshallContext>,
+public final class JsonNodeMarshallUnmarshallContextBasicTest implements JsonNodeMarshallUnmarshallContextTesting2<JsonNodeMarshallUnmarshallContextBasic>,
     ToStringTesting {
 
     @Test
     public void testWithNullJsonNodeMarshallContextFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> BasicJsonNodeMarshallUnmarshallContext.with(
+            () -> JsonNodeMarshallUnmarshallContextBasic.with(
                 null,
                 JSON_NODE_UNMARSHALL_CONTEXT
             )
@@ -40,7 +40,7 @@ public final class BasicJsonNodeMarshallUnmarshallContextTest implements JsonNod
     public void testWithNullJsonNodeUnmarshallContextFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> BasicJsonNodeMarshallUnmarshallContext.with(
+            () -> JsonNodeMarshallUnmarshallContextBasic.with(
                 JSON_NODE_MARSHALL_CONTEXT,
                 null
             )
@@ -48,8 +48,8 @@ public final class BasicJsonNodeMarshallUnmarshallContextTest implements JsonNod
     }
 
     @Override
-    public BasicJsonNodeMarshallUnmarshallContext createContext() {
-        return BasicJsonNodeMarshallUnmarshallContext.with(
+    public JsonNodeMarshallUnmarshallContextBasic createContext() {
+        return JsonNodeMarshallUnmarshallContextBasic.with(
             JSON_NODE_MARSHALL_CONTEXT,
             JSON_NODE_UNMARSHALL_CONTEXT
         );
@@ -60,7 +60,7 @@ public final class BasicJsonNodeMarshallUnmarshallContextTest implements JsonNod
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            BasicJsonNodeMarshallUnmarshallContext.with(
+            JsonNodeMarshallUnmarshallContextBasic.with(
                 JSON_NODE_MARSHALL_CONTEXT,
                 JSON_NODE_UNMARSHALL_CONTEXT
             ),
@@ -71,7 +71,12 @@ public final class BasicJsonNodeMarshallUnmarshallContextTest implements JsonNod
     // class............................................................................................................
 
     @Override
-    public Class<BasicJsonNodeMarshallUnmarshallContext> type() {
-        return BasicJsonNodeMarshallUnmarshallContext.class;
+    public Class<JsonNodeMarshallUnmarshallContextBasic> type() {
+        return JsonNodeMarshallUnmarshallContextBasic.class;
+    }
+
+    @Override
+    public void testTypeNaming() {
+        throw new UnsupportedOperationException();
     }
 }

@@ -74,7 +74,7 @@ public interface JsonNodeMarshallerTesting<V> extends JsonNodeMarshallUnmarshall
         if (node.isObject()) {
             this.checkEquals(
                 node.objectOrFail()
-                    .get(BasicJsonNodeContext.TYPE)
+                    .get(JsonNodeContextBasic.TYPE)
                     .map(Node::removeParent),
                 JSON_NODE_MARSHALL_CONTEXT.typeName(value.getClass()),
                 () -> value + " & " + node

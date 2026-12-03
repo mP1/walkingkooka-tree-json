@@ -39,10 +39,10 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeContextTestCase<BasicJsonNodeUnmarshallContext>
-    implements JsonNodeUnmarshallContextTesting2<BasicJsonNodeUnmarshallContext>,
+public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBasicTestCase<JsonNodeUnmarshallContextBasic>
+    implements JsonNodeUnmarshallContextTesting2<JsonNodeUnmarshallContextBasic>,
     EnvironmentContextTesting,
-    HashCodeEqualsDefinedTesting2<BasicJsonNodeUnmarshallContext> {
+    HashCodeEqualsDefinedTesting2<JsonNodeUnmarshallContextBasic> {
 
     private final static CanParseEnvironmentValueName CAN_PARSE_ENVIRONMENT_VALUE_NAME = ENVIRONMENT_CONTEXT;
 
@@ -52,7 +52,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     public void testWithNullExpressionNumberKindFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> BasicJsonNodeUnmarshallContext.with(
+            () -> JsonNodeUnmarshallContextBasic.with(
                 null,
                 CAN_PARSE_ENVIRONMENT_VALUE_NAME,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -65,7 +65,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     public void testWithNullCanParseEnvironmentValueNameFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> BasicJsonNodeUnmarshallContext.with(
+            () -> JsonNodeUnmarshallContextBasic.with(
                 EXPRESSION_NUMBER_KIND,
                 null,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -78,7 +78,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     public void testWithNullCurrencyCodeLanguageTagContextFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> BasicJsonNodeUnmarshallContext.with(
+            () -> JsonNodeUnmarshallContextBasic.with(
                 EXPRESSION_NUMBER_KIND,
                 CAN_PARSE_ENVIRONMENT_VALUE_NAME,
                 null,
@@ -91,7 +91,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     public void testWithNullMathContextFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> BasicJsonNodeUnmarshallContext.with(
+            () -> JsonNodeUnmarshallContextBasic.with(
                 EXPRESSION_NUMBER_KIND,
                 CAN_PARSE_ENVIRONMENT_VALUE_NAME,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -113,7 +113,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
                 )
         );
         this.checkEquals(
-            "Missing json unmarshaller for type \"walkingkooka.tree.json.marshall.BasicJsonNodeUnmarshallContextTest\"",
+            "Missing json unmarshaller for type \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\"",
             thrown.getMessage()
         );
     }
@@ -255,7 +255,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
             optional,
             this.createContext()
                 .unmarshallOptional(
-                    BasicJsonNodeMarshallContext.INSTANCE.marshallOptional(optional),
+                    JsonNodeMarshallContextBasic.INSTANCE.marshallOptional(optional),
                     String.class
                 )
         );
@@ -269,7 +269,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
             optional,
             this.createContext()
                 .unmarshallOptional(
-                    BasicJsonNodeMarshallContext.INSTANCE.marshallOptional(optional),
+                    JsonNodeMarshallContextBasic.INSTANCE.marshallOptional(optional),
                     String.class
                 )
         );
@@ -318,7 +318,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
             optional,
             this.createContext()
                 .unmarshallOptionalWithType(
-                    BasicJsonNodeMarshallContext.INSTANCE.marshallOptionalWithType(optional)
+                    JsonNodeMarshallContextBasic.INSTANCE.marshallOptionalWithType(optional)
                 )
         );
     }
@@ -331,7 +331,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
             optional,
             this.createContext()
                 .unmarshallOptionalWithType(
-                    BasicJsonNodeMarshallContext.INSTANCE.marshallOptionalWithType(optional)
+                    JsonNodeMarshallContextBasic.INSTANCE.marshallOptionalWithType(optional)
                 )
         );
     }
@@ -867,7 +867,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
         );
 
         this.checkEquals(
-            "Missing json unmarshaller for \"walkingkooka.tree.json.marshall.BasicJsonNodeUnmarshallContextTest\"",
+            "Missing json unmarshaller for \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\"",
             thrown.getMessage()
         );
     }
@@ -1310,8 +1310,8 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     // JsonNodeUnmarshallContext........................................................................................
 
     @Override
-    public BasicJsonNodeUnmarshallContext createContext() {
-        return BasicJsonNodeUnmarshallContext.with(
+    public JsonNodeUnmarshallContextBasic createContext() {
+        return JsonNodeUnmarshallContextBasic.with(
             EXPRESSION_NUMBER_KIND,
             CAN_PARSE_ENVIRONMENT_VALUE_NAME,
             CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -1358,7 +1358,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     @Test
     public void testEqualsDifferentExpressionNumberKind() {
         this.checkNotEquals(
-            BasicJsonNodeUnmarshallContext.with(
+            JsonNodeUnmarshallContextBasic.with(
                 DIFFERENT_EXPRESSION_NUMBER_KIND,
                 CAN_PARSE_ENVIRONMENT_VALUE_NAME,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -1370,7 +1370,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     @Test
     public void testEqualsDifferentCanParseEnvironmentValue() {
         this.checkNotEquals(
-            BasicJsonNodeUnmarshallContext.with(
+            JsonNodeUnmarshallContextBasic.with(
                 DIFFERENT_EXPRESSION_NUMBER_KIND,
                 (String name) -> {
                     throw new UnsupportedOperationException();
@@ -1384,7 +1384,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     @Test
     public void testEqualsDifferentCurrencyCodeLanguageTagContext() {
         this.checkNotEquals(
-            BasicJsonNodeUnmarshallContext.with(
+            JsonNodeUnmarshallContextBasic.with(
                 DIFFERENT_EXPRESSION_NUMBER_KIND,
                 CAN_PARSE_ENVIRONMENT_VALUE_NAME,
                 new FakeCurrencyLocaleContext(),
@@ -1396,7 +1396,7 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     @Test
     public void testEqualsDifferentMathContext() {
         this.checkNotEquals(
-            BasicJsonNodeUnmarshallContext.with(
+            JsonNodeUnmarshallContextBasic.with(
                 EXPRESSION_NUMBER_KIND,
                 CAN_PARSE_ENVIRONMENT_VALUE_NAME,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -1406,14 +1406,19 @@ public final class BasicJsonNodeUnmarshallContextTest extends BasicJsonNodeConte
     }
 
     @Override
-    public BasicJsonNodeUnmarshallContext createObject() {
+    public JsonNodeUnmarshallContextBasic createObject() {
         return this.createContext();
     }
 
     // class............................................................................................................
 
     @Override
-    public Class<BasicJsonNodeUnmarshallContext> type() {
-        return BasicJsonNodeUnmarshallContext.class;
+    public Class<JsonNodeUnmarshallContextBasic> type() {
+        return JsonNodeUnmarshallContextBasic.class;
+    }
+
+    @Override
+    public void testTypeNaming() {
+        throw new UnsupportedOperationException();
     }
 }

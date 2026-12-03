@@ -19,19 +19,19 @@ package walkingkooka.tree.json.marshall;
 
 import java.util.Objects;
 
-final class BasicJsonNodeMarshallUnmarshallContext implements JsonNodeMarshallUnmarshallContext,
+final class JsonNodeMarshallUnmarshallContextBasic implements JsonNodeMarshallUnmarshallContext,
     JsonNodeMarshallContextDelegator,
     JsonNodeUnmarshallContextDelegator {
 
-    static BasicJsonNodeMarshallUnmarshallContext with(final JsonNodeMarshallContext jsonNodeMarshallContext,
+    static JsonNodeMarshallUnmarshallContextBasic with(final JsonNodeMarshallContext jsonNodeMarshallContext,
                                                        final JsonNodeUnmarshallContext jsonNodeUnmarshallContext) {
-        return new BasicJsonNodeMarshallUnmarshallContext(
+        return new JsonNodeMarshallUnmarshallContextBasic(
             Objects.requireNonNull(jsonNodeMarshallContext, "jsonNodeMarshallContext"),
             Objects.requireNonNull(jsonNodeUnmarshallContext, "jsonNodeUnmarshallContext")
         );
     }
 
-        private BasicJsonNodeMarshallUnmarshallContext(final JsonNodeMarshallContext jsonNodeMarshallContext,
+        private JsonNodeMarshallUnmarshallContextBasic(final JsonNodeMarshallContext jsonNodeMarshallContext,
                                                        final JsonNodeUnmarshallContext jsonNodeUnmarshallContext) {
         this.jsonNodeMarshallContext = jsonNodeMarshallContext;
         this.jsonNodeUnmarshallContext = jsonNodeUnmarshallContext;
@@ -44,7 +44,7 @@ final class BasicJsonNodeMarshallUnmarshallContext implements JsonNodeMarshallUn
 
         return before.equals(after) ?
             this :
-            new BasicJsonNodeMarshallUnmarshallContext(
+            new JsonNodeMarshallUnmarshallContextBasic(
                 after,
                 this.jsonNodeUnmarshallContext
             );
@@ -57,7 +57,7 @@ final class BasicJsonNodeMarshallUnmarshallContext implements JsonNodeMarshallUn
 
         return before.equals(after) ?
             this :
-            new BasicJsonNodeMarshallUnmarshallContext(
+            new JsonNodeMarshallUnmarshallContextBasic(
                 this.jsonNodeMarshallContext,
                 after
             );

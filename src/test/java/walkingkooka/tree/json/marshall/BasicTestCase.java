@@ -34,8 +34,8 @@ public abstract class BasicTestCase<T> implements ClassTesting2<T>, TypeNameTest
     static JsonObject typeAndValue(final String type,
                                    final JsonNode value) {
         return JsonNode.object()
-            .set(BasicJsonNodeContext.TYPE, type)
-            .set(BasicJsonNodeContext.VALUE, value);
+            .set(JsonNodeContextBasic.TYPE, type)
+            .set(JsonNodeContextBasic.VALUE, value);
     }
 
     // ClassTesting.....................................................................................................

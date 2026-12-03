@@ -25,11 +25,11 @@ import walkingkooka.reflect.PublicStaticHelper;
 public final class JsonNodeMarshallUnmarshallContexts implements PublicStaticHelper {
 
     /**
-     * {@see BasicJsonNodeMarshallUnmarshallContext}
+     * {@see JsonNodeMarshallUnmarshallContextBasic}
      */
     public static JsonNodeMarshallUnmarshallContext basic(final JsonNodeMarshallContext jsonNodeMarshallContext,
                                                           final JsonNodeUnmarshallContext jsonNodeUnmarshallContext) {
-        return BasicJsonNodeMarshallUnmarshallContext.with(
+        return JsonNodeMarshallUnmarshallContextBasic.with(
             jsonNodeMarshallContext,
             jsonNodeUnmarshallContext
         );

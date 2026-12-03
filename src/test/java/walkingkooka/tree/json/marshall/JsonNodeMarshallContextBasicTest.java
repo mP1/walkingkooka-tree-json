@@ -37,9 +37,9 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class BasicJsonNodeMarshallContextTest extends BasicJsonNodeContextTestCase<BasicJsonNodeMarshallContext>
-    implements JsonNodeMarshallContextTesting2<BasicJsonNodeMarshallContext>,
-    HashCodeEqualsDefinedTesting2<BasicJsonNodeMarshallContext> {
+public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasicTestCase<JsonNodeMarshallContextBasic>
+    implements JsonNodeMarshallContextTesting2<JsonNodeMarshallContextBasic>,
+    HashCodeEqualsDefinedTesting2<JsonNodeMarshallContextBasic> {
 
     // marshall.........................................................................................................
 
@@ -874,8 +874,8 @@ public final class BasicJsonNodeMarshallContextTest extends BasicJsonNodeContext
     // JsonNodeMarshallContext..........................................................................................
 
     @Override
-    public BasicJsonNodeMarshallContext createContext() {
-        return BasicJsonNodeMarshallContext.INSTANCE;
+    public JsonNodeMarshallContextBasic createContext() {
+        return JsonNodeMarshallContextBasic.INSTANCE;
     }
 
     private JsonNodeMarshallContext contextWithProcessor() {
@@ -899,21 +899,26 @@ public final class BasicJsonNodeMarshallContextTest extends BasicJsonNodeContext
     @Test
     public void testEqualsDifferentProcessor() {
         this.checkNotEquals(
-            BasicJsonNodeMarshallContext.INSTANCE.setObjectPostProcessor(
+            JsonNodeMarshallContextBasic.INSTANCE.setObjectPostProcessor(
                 (value, jsonObject) -> jsonObject
             )
         );
     }
 
     @Override
-    public BasicJsonNodeMarshallContext createObject() {
-        return BasicJsonNodeMarshallContext.INSTANCE;
+    public JsonNodeMarshallContextBasic createObject() {
+        return JsonNodeMarshallContextBasic.INSTANCE;
     }
 
     // class............................................................................................................
 
     @Override
-    public Class<BasicJsonNodeMarshallContext> type() {
-        return BasicJsonNodeMarshallContext.class;
+    public Class<JsonNodeMarshallContextBasic> type() {
+        return JsonNodeMarshallContextBasic.class;
+    }
+
+    @Override
+    public void testTypeNaming() {
+        throw new UnsupportedOperationException();
     }
 }

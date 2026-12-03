@@ -52,16 +52,16 @@ public interface JsonNodeMarshallerTesting<V> extends JsonNodeMarshallUnmarshall
             final Object[] values = Cast.to(type.getMethod("values").invoke(null));
             this.checkEquals(Lists.empty(),
                 Arrays.stream(values)
-                    .filter(e -> BasicJsonMarshaller.TYPENAME_TO_MARSHALLER.get(e.getClass().getName()) == null)
+                    .filter(e -> JsonMarshallerBasic.TYPENAME_TO_MARSHALLER.get(e.getClass().getName()) == null)
                     .collect(ImmutableList.collector()),
-                () -> "Not all enum: " + typeName + " value types not registered -> JsonNodeContext.register()=" + BasicJsonMarshaller.TYPENAME_TO_MARSHALLER
+                () -> "Not all enum: " + typeName + " value types not registered -> JsonNodeContext.register()=" + JsonMarshallerBasic.TYPENAME_TO_MARSHALLER
             );
 
         } else {
             this.checkNotEquals(
                 null,
-                BasicJsonMarshaller.TYPENAME_TO_MARSHALLER.get(typeName),
-                () -> "Type: " + typeName + " factory not registered -> JsonNodeContext.register()=" + BasicJsonMarshaller.TYPENAME_TO_MARSHALLER
+                JsonMarshallerBasic.TYPENAME_TO_MARSHALLER.get(typeName),
+                () -> "Type: " + typeName + " factory not registered -> JsonNodeContext.register()=" + JsonMarshallerBasic.TYPENAME_TO_MARSHALLER
             );
         }
     }

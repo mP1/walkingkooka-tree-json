@@ -71,7 +71,7 @@ final class JsonNodeUnmarshallContextUnmarshallWithTypePropertyBiFunction<T> imp
             final JsonString stringTypeName = typeName.cast(JsonString.class);
             final Class<?> type = context.registeredType(stringTypeName)
                 .orElseThrow(
-                    () -> BasicJsonMarshaller.notFound(
+                    () -> JsonMarshallerBasic.notFound(
                         stringTypeName.stringOrFail()
                     )
                 );

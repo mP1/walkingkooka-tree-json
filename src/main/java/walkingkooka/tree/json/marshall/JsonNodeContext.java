@@ -54,7 +54,7 @@ public interface JsonNodeContext extends Context {
                                  final BiFunction<T, JsonNodeMarshallContext, JsonNode> to,
                                  final Class<T> type,
                                  final Class<? extends T>... types) {
-        return BasicJsonMarshaller.register(
+        return JsonMarshallerBasic.register(
             typeName,
             from,
             to,

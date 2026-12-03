@@ -22,10 +22,10 @@ import walkingkooka.reflect.PublicStaticHelper;
 public final class JsonNodeParserContexts implements PublicStaticHelper {
 
     /**
-     * {@see BasicJsonNodeParserContext}
+     * {@see JsonNodeParserContextBasic}
      */
     public static JsonNodeParserContext basic() {
-        return BasicJsonNodeParserContext.instance();
+        return JsonNodeParserContextBasic.instance();
     }
 
     /**

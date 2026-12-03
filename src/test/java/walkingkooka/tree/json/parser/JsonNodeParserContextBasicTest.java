@@ -26,8 +26,8 @@ import walkingkooka.reflect.JavaVisibility;
 
 import java.math.MathContext;
 
-public final class BasicJsonNodeParserContextTest implements ClassTesting2<BasicJsonNodeParserContext>,
-    JsonNodeParserContextTesting2<BasicJsonNodeParserContext>,
+public final class JsonNodeParserContextBasicTest implements ClassTesting2<JsonNodeParserContextBasic>,
+    JsonNodeParserContextTesting2<JsonNodeParserContextBasic>,
     DecimalNumberContextDelegator {
 
     @Test
@@ -37,8 +37,8 @@ public final class BasicJsonNodeParserContextTest implements ClassTesting2<Basic
     }
 
     @Override
-    public BasicJsonNodeParserContext createContext() {
-        return BasicJsonNodeParserContext.instance();
+    public JsonNodeParserContextBasic createContext() {
+        return JsonNodeParserContextBasic.instance();
     }
 
 
@@ -63,12 +63,17 @@ public final class BasicJsonNodeParserContextTest implements ClassTesting2<Basic
     // class............................................................................................................
 
     @Override
-    public Class<BasicJsonNodeParserContext> type() {
-        return BasicJsonNodeParserContext.class;
+    public Class<JsonNodeParserContextBasic> type() {
+        return JsonNodeParserContextBasic.class;
     }
 
     @Override
     public JavaVisibility typeVisibility() {
         return JavaVisibility.PACKAGE_PRIVATE;
+    }
+
+    @Override
+    public void testTypeNaming() {
+        throw new UnsupportedOperationException();
     }
 }

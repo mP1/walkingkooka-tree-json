@@ -17,13 +17,12 @@
 
 package walkingkooka.tree.json.marshall;
 
-import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class JsonNodeMarshallerTestingTest implements PublicClassTesting<JsonNodeMarshallerTesting<?>> {
+public final class JsonNodeMarshallerTestingTest implements PublicClassTesting<JsonNodeMarshallerTesting> {
 
     @Override
-    public Class<JsonNodeMarshallerTesting<?>> type() {
-        return Cast.to(JsonNodeMarshallerTesting.class);
+    public Class<JsonNodeMarshallerTesting> type() {
+        return JsonNodeMarshallerTesting.class;
     }
 }

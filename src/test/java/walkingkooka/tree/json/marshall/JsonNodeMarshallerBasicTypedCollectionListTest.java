@@ -69,12 +69,12 @@ public final class JsonNodeMarshallerBasicTypedCollectionListTest extends JsonNo
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCollectionList marshaller() {
+    public JsonNodeMarshallerBasicTypedCollectionList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCollectionList.instance();
     }
 
     @Override
-    List<?> value() {
+    public List<?> createJsonNodeMarshallingValue() {
         return Lists.of(
             null,
             true,
@@ -82,6 +82,11 @@ public final class JsonNodeMarshallerBasicTypedCollectionListTest extends JsonNo
             "abc123",
             TestJsonNodeValue.with("test-has-json-node"
             ));
+    }
+
+    @Override
+    public Class<List<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(List.class);
     }
 
     @Override
@@ -107,11 +112,6 @@ public final class JsonNodeMarshallerBasicTypedCollectionListTest extends JsonNo
     @Override
     String typeName() {
         return "list";
-    }
-
-    @Override
-    Class<List<?>> marshallerType() {
-        return Cast.to(List.class);
     }
 
     @Override

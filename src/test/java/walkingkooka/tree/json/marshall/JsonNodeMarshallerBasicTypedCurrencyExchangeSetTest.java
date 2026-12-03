@@ -23,13 +23,18 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedCurrencyExchangeSetTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedCurrencyExchangeSet, CurrencyExchangeSet> {
 
     @Override
-    JsonNodeMarshallerBasicTypedCurrencyExchangeSet marshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyExchangeSet createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyExchangeSet.instance();
     }
 
     @Override
-    CurrencyExchangeSet value() {
+    public CurrencyExchangeSet createJsonNodeMarshallingValue() {
         return CurrencyExchangeSet.parse("AUD-NZD,NZD-CAD");
+    }
+
+    @Override
+    public Class<CurrencyExchangeSet> jsonNodeMarshallingValueType() {
+        return CurrencyExchangeSet.class;
     }
 
     @Override
@@ -45,11 +50,6 @@ public final class JsonNodeMarshallerBasicTypedCurrencyExchangeSetTest extends J
     @Override
     String typeName() {
         return "currency-exchange-set";
-    }
-
-    @Override
-    Class<CurrencyExchangeSet> marshallerType() {
-        return CurrencyExchangeSet.class;
     }
 
     @Override

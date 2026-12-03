@@ -63,18 +63,23 @@ public final class JsonNodeMarshallerBasicTypedRoundingModeTest extends JsonNode
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedRoundingMode marshaller() {
+    public JsonNodeMarshallerBasicTypedRoundingMode createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedRoundingMode.instance();
     }
 
     @Override
-    RoundingMode value() {
+    public RoundingMode createJsonNodeMarshallingValue() {
         return RoundingMode.FLOOR;
     }
 
     @Override
+    public Class<RoundingMode> jsonNodeMarshallingValueType() {
+        return RoundingMode.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().name());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().name());
     }
 
     @Override
@@ -85,11 +90,6 @@ public final class JsonNodeMarshallerBasicTypedRoundingModeTest extends JsonNode
     @Override
     String typeName() {
         return "rounding-mode";
-    }
-
-    @Override
-    Class<RoundingMode> marshallerType() {
-        return RoundingMode.class;
     }
 
     @Override

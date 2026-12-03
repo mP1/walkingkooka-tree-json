@@ -90,14 +90,24 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionNameTest extend
     }
 
     @Override
-    ExpressionFunctionName value() {
+    public JsonNodeMarshallerBasicTypedExpressionFunctionName createJsonMarshaller() {
+        return JsonNodeMarshallerBasicTypedExpressionFunctionName.instance();
+    }
+
+    @Override
+    public ExpressionFunctionName createJsonNodeMarshallingValue() {
         return ExpressionFunctionName.with("Test123");
+    }
+
+    @Override
+    public Class<ExpressionFunctionName> jsonNodeMarshallingValueType() {
+        return ExpressionFunctionName.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .value()
         );
     }
@@ -110,16 +120,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionNameTest extend
     @Override
     String typeName() {
         return "expression-function-name";
-    }
-
-    @Override
-    JsonNodeMarshallerBasicTypedExpressionFunctionName marshaller() {
-        return JsonNodeMarshallerBasicTypedExpressionFunctionName.instance();
-    }
-
-    @Override
-    Class<ExpressionFunctionName> marshallerType() {
-        return ExpressionFunctionName.class;
     }
 
     @Override

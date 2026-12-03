@@ -23,16 +23,21 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedIndentationTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedIndentation, Indentation> {
 
     @Override
-    JsonNodeMarshallerBasicTypedIndentation marshaller() {
+    public JsonNodeMarshallerBasicTypedIndentation createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedIndentation.instance();
     }
 
     @Override
-    Indentation value() {
+    public Indentation createJsonNodeMarshallingValue() {
         return Indentation.with(
             '\t',
             2
         );
+    }
+
+    @Override
+    public Class<Indentation> jsonNodeMarshallingValueType() {
+        return Indentation.class;
     }
 
     @Override
@@ -48,11 +53,6 @@ public final class JsonNodeMarshallerBasicTypedIndentationTest extends JsonNodeM
     @Override
     String typeName() {
         return "indentation";
-    }
-
-    @Override
-    Class<Indentation> marshallerType() {
-        return Indentation.class;
     }
 
     @Override

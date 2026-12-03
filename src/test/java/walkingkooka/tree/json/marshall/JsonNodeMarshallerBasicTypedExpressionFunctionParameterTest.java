@@ -57,12 +57,12 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterTest e
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionFunctionParameter marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionFunctionParameter createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionFunctionParameter.instance();
     }
 
     @Override
-    ExpressionFunctionParameter<?> value() {
+    public ExpressionFunctionParameter<?> createJsonNodeMarshallingValue() {
         return ExpressionFunctionParameter.with(
             NAME,
             TYPE,
@@ -70,6 +70,11 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterTest e
             DEFAULT_VALUE,
             KINDS
         );
+    }
+
+    @Override
+    public Class<ExpressionFunctionParameter<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(ExpressionFunctionParameter.class);
     }
 
     @Override
@@ -93,11 +98,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterTest e
     @Override
     String typeName() {
         return "expression-function-parameter";
-    }
-
-    @Override
-    Class<ExpressionFunctionParameter<?>> marshallerType() {
-        return Cast.to(ExpressionFunctionParameter.class);
     }
 
     @Override

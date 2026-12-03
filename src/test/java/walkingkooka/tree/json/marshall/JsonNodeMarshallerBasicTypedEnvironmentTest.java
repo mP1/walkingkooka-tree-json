@@ -75,12 +75,12 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentTest extends JsonNodeM
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedEnvironment marshaller() {
+    public JsonNodeMarshallerBasicTypedEnvironment createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedEnvironment.instance();
     }
 
     @Override
-    Environment value() {
+    public Environment createJsonNodeMarshallingValue() {
         return Environment.empty()
             .set(
                 EnvironmentValueName.CURRENCY,
@@ -89,6 +89,11 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentTest extends JsonNodeM
                 EnvironmentValueName.LOCALE,
                 LOCALE
             );
+    }
+
+    @Override
+    public Class<Environment> jsonNodeMarshallingValueType() {
+        return Environment.class;
     }
 
     //",
@@ -112,11 +117,6 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentTest extends JsonNodeM
     @Override
     String typeName() {
         return "environment";
-    }
-
-    @Override
-    Class<Environment> marshallerType() {
-        return Environment.class;
     }
 
     @Override

@@ -33,18 +33,23 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterNameTe
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionFunctionParameterName marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionFunctionParameterName createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionFunctionParameterName.instance();
     }
 
     @Override
-    ExpressionFunctionParameterName value() {
+    public ExpressionFunctionParameterName createJsonNodeMarshallingValue() {
         return ExpressionFunctionParameterName.with("parameter123");
     }
 
     @Override
+    public Class<ExpressionFunctionParameterName> jsonNodeMarshallingValueType() {
+        return ExpressionFunctionParameterName.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().toString());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().toString());
     }
 
     @Override
@@ -55,11 +60,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterNameTe
     @Override
     String typeName() {
         return "expression-function-parameter-name";
-    }
-
-    @Override
-    Class<ExpressionFunctionParameterName> marshallerType() {
-        return ExpressionFunctionParameterName.class;
     }
 
     @Override

@@ -22,13 +22,18 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicStringTest extends JsonNodeMarshallerBasicTestCase2<JsonNodeMarshallerBasicString, String> {
 
     @Override
-    JsonNodeMarshallerBasicString marshaller() {
+    public JsonNodeMarshallerBasicString createJsonMarshaller() {
         return JsonNodeMarshallerBasicString.instance();
     }
 
     @Override
-    String value() {
+    public String createJsonNodeMarshallingValue() {
         return "abc123";
+    }
+
+    @Override
+    public Class<String> jsonNodeMarshallingValueType() {
+        return String.class;
     }
 
     @Override
@@ -38,7 +43,7 @@ public final class JsonNodeMarshallerBasicStringTest extends JsonNodeMarshallerB
 
     @Override
     JsonNode node() {
-        return JsonNode.string(this.value());
+        return JsonNode.string(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -49,11 +54,6 @@ public final class JsonNodeMarshallerBasicStringTest extends JsonNodeMarshallerB
     @Override
     String typeName() {
         return "string";
-    }
-
-    @Override
-    Class<String> marshallerType() {
-        return String.class;
     }
 
     @Override

@@ -38,6 +38,16 @@ public final class JsonNodeMarshallerBasicTypedMapTest extends JsonNodeMarshalle
         TestJsonNodeValue.unregister();
     }
 
+    @Override
+    public void testTypeNameFromClass() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testMarshallUnmarshallOptional() {
+        throw new UnsupportedOperationException();
+    }
+
     @Test
     public void testUnmarshallBooleanFails() {
         this.unmarshallFailed(
@@ -81,15 +91,20 @@ public final class JsonNodeMarshallerBasicTypedMapTest extends JsonNodeMarshalle
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedMap marshaller() {
+    public JsonNodeMarshallerBasicTypedMap createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedMap.instance();
     }
 
     @Override
-    Map<?, ?> value() {
+    public Map<?, ?> createJsonNodeMarshallingValue() {
         return Maps.of(Boolean.TRUE, null,
             123.5, "abc123",
             TestJsonNodeValue.with("test-has-json-node-a1"), Boolean.FALSE);
+    }
+
+    @Override
+    public Class<Map<?, ?>> jsonNodeMarshallingValueType() {
+        return Cast.to(Map.class);
     }
 
     @Override
@@ -114,11 +129,6 @@ public final class JsonNodeMarshallerBasicTypedMapTest extends JsonNodeMarshalle
     @Override
     String typeName() {
         return "map";
-    }
-
-    @Override
-    Class<Map<?, ?>> marshallerType() {
-        return Cast.to(Map.class);
     }
 
     @Override

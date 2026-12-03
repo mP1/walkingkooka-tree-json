@@ -49,15 +49,20 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsListTest exte
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList marshaller() {
+    public JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList.instance();
     }
 
     @Override
-    DecimalNumberSymbolsList value() {
+    public DecimalNumberSymbolsList createJsonNodeMarshallingValue() {
         return DecimalNumberSymbolsList.EMPTY
             .concat(DECIMAL_NUMBER_SYMBOLS)
             .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
+    }
+
+    @Override
+    public Class<DecimalNumberSymbolsList> jsonNodeMarshallingValueType() {
+        return DecimalNumberSymbolsList.class;
     }
 
     @Override
@@ -78,11 +83,6 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsListTest exte
     @Override
     String typeName() {
         return "decimal-number-symbols-list";
-    }
-
-    @Override
-    Class<DecimalNumberSymbolsList> marshallerType() {
-        return DecimalNumberSymbolsList.class;
     }
 
     @Override

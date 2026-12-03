@@ -50,15 +50,20 @@ public final class JsonNodeMarshallerBasicTypedLocaleListTest extends JsonNodeMa
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedLocaleList marshaller() {
+    public JsonNodeMarshallerBasicTypedLocaleList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLocaleList.instance();
     }
 
     @Override
-    LocaleList value() {
+    public LocaleList createJsonNodeMarshallingValue() {
         return LocaleList.fromStringLikeList(
             CsvStringList.parse("en-AU,en-NZ")
         );
+    }
+
+    @Override
+    public Class<LocaleList> jsonNodeMarshallingValueType() {
+        return LocaleList.class;
     }
 
     @Override
@@ -74,11 +79,6 @@ public final class JsonNodeMarshallerBasicTypedLocaleListTest extends JsonNodeMa
     @Override
     String typeName() {
         return "locale-list";
-    }
-
-    @Override
-    Class<LocaleList> marshallerType() {
-        return LocaleList.class;
     }
 
     @Override

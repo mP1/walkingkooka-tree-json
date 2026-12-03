@@ -23,13 +23,18 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedMultiLineTextTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedMultiLineText, MultiLineText> {
 
     @Override
-    JsonNodeMarshallerBasicTypedMultiLineText marshaller() {
+    public JsonNodeMarshallerBasicTypedMultiLineText createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedMultiLineText.instance();
     }
 
     @Override
-    MultiLineText value() {
+    public MultiLineText createJsonNodeMarshallingValue() {
         return MultiLineText.EMPTY.setText("{\n  \"Hello\": \"World123\"\n}");
+    }
+
+    @Override
+    public Class<MultiLineText> jsonNodeMarshallingValueType() {
+        return MultiLineText.class;
     }
 
     @Override
@@ -45,11 +50,6 @@ public final class JsonNodeMarshallerBasicTypedMultiLineTextTest extends JsonNod
     @Override
     String typeName() {
         return "multi-line-text";
-    }
-
-    @Override
-    Class<MultiLineText> marshallerType() {
-        return MultiLineText.class;
     }
 
     @Override

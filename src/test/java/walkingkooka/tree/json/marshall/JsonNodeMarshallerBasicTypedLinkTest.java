@@ -108,17 +108,21 @@ public final class JsonNodeMarshallerBasicTypedLinkTest extends JsonNodeMarshall
         );
     }
 
-
     @Override
-    JsonNodeMarshallerBasicTypedLink marshaller() {
+    public JsonNodeMarshallerBasicTypedLink createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLink.instance();
     }
 
     @Override
-    Link value() {
+    public Link createJsonNodeMarshallingValue() {
         return Link.with(
             Url.parseAbsolute("https://example.com/path123")
         );
+    }
+
+    @Override
+    public Class<Link> jsonNodeMarshallingValueType() {
+        return Link.class;
     }
 
     @Override
@@ -136,11 +140,6 @@ public final class JsonNodeMarshallerBasicTypedLinkTest extends JsonNodeMarshall
     @Override
     String typeName() {
         return "link";
-    }
-
-    @Override
-    Class<Link> marshallerType() {
-        return Link.class;
     }
 
     @Override

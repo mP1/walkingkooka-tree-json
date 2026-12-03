@@ -50,12 +50,17 @@ public final class JsonNodeMarshallerBasicTypedCollectionCollectionTest extends 
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCollectionCollection marshaller() {
+    public void testMarshallUnmarshallTwice() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public JsonNodeMarshallerBasicTypedCollectionCollection createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCollectionCollection.instance();
     }
 
     @Override
-    List<?> value() {
+    public List<?> createJsonNodeMarshallingValue() {
         return Lists.of(
             null,
             true,
@@ -63,6 +68,11 @@ public final class JsonNodeMarshallerBasicTypedCollectionCollectionTest extends 
             "abc123",
             TestJsonNodeValue.with("test-has-json-node")
         );
+    }
+
+    @Override
+    public Class<Collection<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(Collection.class);
     }
 
     @Override
@@ -78,11 +88,6 @@ public final class JsonNodeMarshallerBasicTypedCollectionCollectionTest extends 
                         TestJsonNodeValue.with("test-has-json-node")
                     )
             );
-    }
-
-    @Override
-    Class<Collection<?>> marshallerType() {
-        return Cast.to(Collection.class);
     }
 
     @Override

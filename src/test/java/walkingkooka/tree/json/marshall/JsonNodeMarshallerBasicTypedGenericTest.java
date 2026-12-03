@@ -34,9 +34,14 @@ public final class JsonNodeMarshallerBasicTypedGenericTest extends JsonNodeMarsh
         TestJsonNodeValue.unregister();
     }
 
+    @Override
+    public void testStaticUnmarshallMethodsNonPublic() {
+        throw new UnsupportedOperationException();
+    }
+
     @SuppressWarnings("unchecked")
     @Override
-    JsonNodeMarshallerBasicTypedGeneric<TestJsonNodeValue> marshaller() {
+    public JsonNodeMarshallerBasicTypedGeneric<TestJsonNodeValue> createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedGeneric.with(TestJsonNodeValue.TYPE_NAME,
             TestJsonNodeValue::unmarshall,
             TestJsonNodeValue::marshall,
@@ -44,13 +49,18 @@ public final class JsonNodeMarshallerBasicTypedGenericTest extends JsonNodeMarsh
     }
 
     @Override
-    TestJsonNodeValue value() {
+    public TestJsonNodeValue createJsonNodeMarshallingValue() {
         return TestJsonNodeValue.with("a1");
     }
 
     @Override
+    public Class<TestJsonNodeValue> jsonNodeMarshallingValueType() {
+        return TestJsonNodeValue.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JSON_NODE_MARSHALL_CONTEXT.marshall(this.value());
+        return JSON_NODE_MARSHALL_CONTEXT.marshall(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -61,11 +71,6 @@ public final class JsonNodeMarshallerBasicTypedGenericTest extends JsonNodeMarsh
     @Override
     String typeName() {
         return TestJsonNodeValue.TYPE_NAME;
-    }
-
-    @Override
-    Class<TestJsonNodeValue> marshallerType() {
-        return TestJsonNodeValue.class;
     }
 
     @Override

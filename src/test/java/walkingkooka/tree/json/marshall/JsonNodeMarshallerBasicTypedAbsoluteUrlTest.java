@@ -24,19 +24,24 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedAbsoluteUrlTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedAbsoluteUrl, AbsoluteUrl> {
 
     @Override
-    JsonNodeMarshallerBasicTypedAbsoluteUrl marshaller() {
+    public JsonNodeMarshallerBasicTypedAbsoluteUrl createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedAbsoluteUrl.instance();
     }
 
     @Override
-    AbsoluteUrl value() {
+    public AbsoluteUrl createJsonNodeMarshallingValue() {
         return Url.parseAbsolute("https://@example.com?a=1");
+    }
+
+    @Override
+    public Class<AbsoluteUrl> jsonNodeMarshallingValueType() {
+        return AbsoluteUrl.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -49,11 +54,6 @@ public final class JsonNodeMarshallerBasicTypedAbsoluteUrlTest extends JsonNodeM
     @Override
     String typeName() {
         return "absolute-url";
-    }
-
-    @Override
-    Class<AbsoluteUrl> marshallerType() {
-        return AbsoluteUrl.class;
     }
 
     @Override

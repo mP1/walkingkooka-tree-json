@@ -33,13 +33,18 @@ public final class JsonNodeMarshallerBasicTypedZoneOffsetTest extends JsonNodeMa
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedZoneOffset marshaller() {
+    public JsonNodeMarshallerBasicTypedZoneOffset createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedZoneOffset.instance();
     }
 
     @Override
-    ZoneOffset value() {
+    public ZoneOffset createJsonNodeMarshallingValue() {
         return ZoneOffset.ofHours(10);
+    }
+
+    @Override
+    public Class<ZoneOffset> jsonNodeMarshallingValueType() {
+        return ZoneOffset.class;
     }
 
     @Override
@@ -55,11 +60,6 @@ public final class JsonNodeMarshallerBasicTypedZoneOffsetTest extends JsonNodeMa
     @Override
     String typeName() {
         return "zone-offset";
-    }
-
-    @Override
-    Class<ZoneOffset> marshallerType() {
-        return ZoneOffset.class;
     }
 
     @Override

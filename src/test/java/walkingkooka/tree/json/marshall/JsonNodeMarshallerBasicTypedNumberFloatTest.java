@@ -29,18 +29,23 @@ public final class JsonNodeMarshallerBasicTypedNumberFloatTest extends JsonNodeM
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedNumberFloat marshaller() {
+    public JsonNodeMarshallerBasicTypedNumberFloat createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberFloat.instance();
     }
 
     @Override
-    Float value() {
+    public Float createJsonNodeMarshallingValue() {
         return 123.5f;
     }
 
     @Override
+    public Class<Float> jsonNodeMarshallingValueType() {
+        return Float.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.number(this.value());
+        return JsonNode.number(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -51,11 +56,6 @@ public final class JsonNodeMarshallerBasicTypedNumberFloatTest extends JsonNodeM
     @Override
     String typeName() {
         return "float";
-    }
-
-    @Override
-    Class<Float> marshallerType() {
-        return Float.class;
     }
 
     @Override

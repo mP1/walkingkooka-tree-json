@@ -59,18 +59,23 @@ public final class JsonNodeMarshallerBasicTypedLocaleTest extends JsonNodeMarsha
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedLocale marshaller() {
+    public JsonNodeMarshallerBasicTypedLocale createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLocale.instance();
     }
 
     @Override
-    Locale value() {
+    public Locale createJsonNodeMarshallingValue() {
         return Locale.ENGLISH;
     }
 
     @Override
+    public Class<Locale> jsonNodeMarshallingValueType() {
+        return Locale.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().toLanguageTag());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().toLanguageTag());
     }
 
     @Override
@@ -81,11 +86,6 @@ public final class JsonNodeMarshallerBasicTypedLocaleTest extends JsonNodeMarsha
     @Override
     String typeName() {
         return "locale";
-    }
-
-    @Override
-    Class<Locale> marshallerType() {
-        return Locale.class;
     }
 
     @Override

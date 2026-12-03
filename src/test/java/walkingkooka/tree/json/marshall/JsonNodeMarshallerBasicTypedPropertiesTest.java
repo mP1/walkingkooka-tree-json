@@ -25,12 +25,12 @@ import walkingkooka.tree.json.JsonPropertyName;
 public final class JsonNodeMarshallerBasicTypedPropertiesTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedProperties, Properties> {
 
     @Override
-    JsonNodeMarshallerBasicTypedProperties marshaller() {
+    public JsonNodeMarshallerBasicTypedProperties createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedProperties.instance();
     }
 
     @Override
-    Properties value() {
+    public Properties createJsonNodeMarshallingValue() {
         return Properties.EMPTY.set(
             PropertiesPath.parse("key.111"),
             "value111"
@@ -38,6 +38,11 @@ public final class JsonNodeMarshallerBasicTypedPropertiesTest extends JsonNodeMa
             PropertiesPath.parse("key.222"),
             "value222"
         );
+    }
+
+    @Override
+    public Class<Properties> jsonNodeMarshallingValueType() {
+        return Properties.class;
     }
 
     @Override
@@ -60,11 +65,6 @@ public final class JsonNodeMarshallerBasicTypedPropertiesTest extends JsonNodeMa
     @Override
     String typeName() {
         return "properties";
-    }
-
-    @Override
-    Class<Properties> marshallerType() {
-        return Properties.class;
     }
 
     @Override

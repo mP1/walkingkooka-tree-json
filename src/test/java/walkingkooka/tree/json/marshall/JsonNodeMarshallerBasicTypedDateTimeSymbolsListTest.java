@@ -56,15 +56,20 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsListTest extends J
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedDateTimeSymbolsList marshaller() {
+    public JsonNodeMarshallerBasicTypedDateTimeSymbolsList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedDateTimeSymbolsList.instance();
     }
 
     @Override
-    DateTimeSymbolsList value() {
+    public DateTimeSymbolsList createJsonNodeMarshallingValue() {
         return DateTimeSymbolsList.EMPTY
             .concat(DATE_TIME_SYMBOLS)
             .concat(DIFFERENT_DATE_TIME_SYMBOLS);
+    }
+
+    @Override
+    public Class<DateTimeSymbolsList> jsonNodeMarshallingValueType() {
+        return DateTimeSymbolsList.class;
     }
 
     @Override
@@ -85,11 +90,6 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsListTest extends J
     @Override
     String typeName() {
         return "date-time-symbols-list";
-    }
-
-    @Override
-    Class<DateTimeSymbolsList> marshallerType() {
-        return DateTimeSymbolsList.class;
     }
 
     @Override

@@ -24,18 +24,23 @@ import java.math.BigInteger;
 public final class JsonNodeMarshallerBasicTypedBigIntegerTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedBigInteger, BigInteger> {
 
     @Override
-    JsonNodeMarshallerBasicTypedBigInteger marshaller() {
+    public JsonNodeMarshallerBasicTypedBigInteger createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedBigInteger.instance();
     }
 
     @Override
-    BigInteger value() {
+    public BigInteger createJsonNodeMarshallingValue() {
         return new BigInteger("123");
     }
 
     @Override
+    public Class<BigInteger> jsonNodeMarshallingValueType() {
+        return BigInteger.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().toString());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().toString());
     }
 
     @Override
@@ -46,11 +51,6 @@ public final class JsonNodeMarshallerBasicTypedBigIntegerTest extends JsonNodeMa
     @Override
     String typeName() {
         return "big-integer";
-    }
-
-    @Override
-    Class<BigInteger> marshallerType() {
-        return BigInteger.class;
     }
 
     @Override

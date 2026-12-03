@@ -40,13 +40,18 @@ public final class JsonNodeMarshallerBasicTypedCurrencyCodeSetTest extends JsonN
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCurrencyCodeSet marshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyCodeSet createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyCodeSet.instance();
     }
 
     @Override
-    CurrencyCodeSet value() {
+    public CurrencyCodeSet createJsonNodeMarshallingValue() {
         return CurrencyCodeSet.parse("AUD,NZD");
+    }
+
+    @Override
+    public Class<CurrencyCodeSet> jsonNodeMarshallingValueType() {
+        return CurrencyCodeSet.class;
     }
 
     @Override
@@ -62,11 +67,6 @@ public final class JsonNodeMarshallerBasicTypedCurrencyCodeSetTest extends JsonN
     @Override
     String typeName() {
         return "currency-code-set";
-    }
-
-    @Override
-    Class<CurrencyCodeSet> marshallerType() {
-        return CurrencyCodeSet.class;
     }
 
     @Override

@@ -22,13 +22,18 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicDoubleTest extends JsonNodeMarshallerBasicTestCase2<JsonNodeMarshallerBasicDouble, Double> {
 
     @Override
-    JsonNodeMarshallerBasicDouble marshaller() {
+    public JsonNodeMarshallerBasicDouble createJsonMarshaller() {
         return JsonNodeMarshallerBasicDouble.instance();
     }
 
     @Override
-    Double value() {
+    public Double createJsonNodeMarshallingValue() {
         return 123.5;
+    }
+
+    @Override
+    public Class<Double> jsonNodeMarshallingValueType() {
+        return Double.class;
     }
 
     @Override
@@ -38,7 +43,7 @@ public final class JsonNodeMarshallerBasicDoubleTest extends JsonNodeMarshallerB
 
     @Override
     JsonNode node() {
-        return JsonNode.number(this.value());
+        return JsonNode.number(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -49,11 +54,6 @@ public final class JsonNodeMarshallerBasicDoubleTest extends JsonNodeMarshallerB
     @Override
     String typeName() {
         return "double";
-    }
-
-    @Override
-    Class<Double> marshallerType() {
-        return Double.class;
     }
 
     @Override

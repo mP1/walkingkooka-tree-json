@@ -28,12 +28,12 @@ import java.util.stream.Collectors;
 public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDecimalNumberSymbols, DecimalNumberSymbols> {
 
     @Override
-    JsonNodeMarshallerBasicTypedDecimalNumberSymbols marshaller() {
+    public JsonNodeMarshallerBasicTypedDecimalNumberSymbols createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedDecimalNumberSymbols.instance();
     }
 
     @Override
-    DecimalNumberSymbols value() {
+    public DecimalNumberSymbols createJsonNodeMarshallingValue() {
         return DecimalNumberSymbols.fromDecimalFormatSymbols(
             '+',
             new DecimalFormatSymbols(
@@ -45,8 +45,13 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends 
     }
 
     @Override
+    public Class<DecimalNumberSymbols> jsonNodeMarshallingValueType() {
+        return DecimalNumberSymbols.class;
+    }
+
+    @Override
     JsonNode node() {
-        final DecimalNumberSymbols symbols = this.value();
+        final DecimalNumberSymbols symbols = this.createJsonNodeMarshallingValue();
 
         return JsonNode.object()
             .set(JsonNodeMarshallerBasicTypedDecimalNumberSymbols.NEGATIVE_SIGN_PROPERTY, JsonNode.string("-"))
@@ -80,11 +85,6 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends 
     @Override
     String typeName() {
         return "decimal-number-symbols";
-    }
-
-    @Override
-    Class<DecimalNumberSymbols> marshallerType() {
-        return DecimalNumberSymbols.class;
     }
 
     @Override

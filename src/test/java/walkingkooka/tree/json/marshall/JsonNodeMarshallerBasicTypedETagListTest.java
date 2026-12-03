@@ -25,12 +25,12 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedETagListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedETagList, ETagList> {
 
     @Override
-    JsonNodeMarshallerBasicTypedETagList marshaller() {
+    public JsonNodeMarshallerBasicTypedETagList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedETagList.instance();
     }
 
     @Override
-    ETagList value() {
+    public ETagList createJsonNodeMarshallingValue() {
         return ETagList.EMPTY.setElements(
             Lists.of(
                 ETag.strong("Strong222"),
@@ -41,9 +41,14 @@ public final class JsonNodeMarshallerBasicTypedETagListTest extends JsonNodeMars
     }
 
     @Override
+    public Class<ETagList> jsonNodeMarshallingValueType() {
+        return ETagList.class;
+    }
+
+    @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -56,11 +61,6 @@ public final class JsonNodeMarshallerBasicTypedETagListTest extends JsonNodeMars
     @Override
     String typeName() {
         return "e-tag-list";
-    }
-
-    @Override
-    Class<ETagList> marshallerType() {
-        return ETagList.class;
     }
 
     @Override

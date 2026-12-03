@@ -24,12 +24,12 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedNumberListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedNumberList, NumberList> {
 
     @Override
-    JsonNodeMarshallerBasicTypedNumberList marshaller() {
+    public JsonNodeMarshallerBasicTypedNumberList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberList.instance();
     }
 
     @Override
-    NumberList value() {
+    public NumberList createJsonNodeMarshallingValue() {
         return NumberList.EMPTY.setElements(
             Lists.of(
                 Byte.valueOf((byte)1),
@@ -40,6 +40,11 @@ public final class JsonNodeMarshallerBasicTypedNumberListTest extends JsonNodeMa
                 EXPRESSION_NUMBER_KIND.create(999)
             )
         );
+    }
+
+    @Override
+    public Class<NumberList> jsonNodeMarshallingValueType() {
+        return NumberList.class;
     }
 
     @Override
@@ -79,11 +84,6 @@ public final class JsonNodeMarshallerBasicTypedNumberListTest extends JsonNodeMa
     @Override
     String typeName() {
         return "number-list";
-    }
-
-    @Override
-    Class<NumberList> marshallerType() {
-        return NumberList.class;
     }
 
     @Override

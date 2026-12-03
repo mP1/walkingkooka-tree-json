@@ -34,18 +34,23 @@ public final class JsonNodeMarshallerBasicTypedNumberIntegerTest extends JsonNod
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedNumberInteger marshaller() {
+    public JsonNodeMarshallerBasicTypedNumberInteger createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberInteger.instance();
     }
 
     @Override
-    Integer value() {
+    public Integer createJsonNodeMarshallingValue() {
         return 123;
     }
 
     @Override
+    public Class<Integer> jsonNodeMarshallingValueType() {
+        return Integer.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.number(this.value());
+        return JsonNode.number(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -56,11 +61,6 @@ public final class JsonNodeMarshallerBasicTypedNumberIntegerTest extends JsonNod
     @Override
     String typeName() {
         return "int";
-    }
-
-    @Override
-    Class<Integer> marshallerType() {
-        return Integer.class;
     }
 
     @Override

@@ -54,7 +54,7 @@ import java.util.function.BiFunction;
 /**
  * A marshaller that converts values to {@link JsonNode} and back.
  */
-abstract class JsonNodeMarshallerBasic<T> {
+abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonNodeMarshallContext> {
 
     /**
      * All factory registrations for all {@link JsonNodeMarshallerBasic marshaller}.
@@ -354,8 +354,11 @@ abstract class JsonNodeMarshallerBasic<T> {
     /**
      * Creates the {@link JsonNode} representation of the given value without any type/value enclosing object.
      */
-    final JsonNode marshall(final T value,
-                            final JsonNodeMarshallContext context) {
+    @Override
+    public final JsonNode marshall(final T value,
+                                   final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return null == value ?
             JsonNode.nullNode() :
             this.marshallNonNull(value, context);

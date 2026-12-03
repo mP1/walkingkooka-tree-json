@@ -39,7 +39,7 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
 
         assertThrows(
             JsonNodeMarshallException.class,
-            () -> this.marshaller()
+            () -> this.createJsonMarshaller()
                 .marshall(
                     response,
                     JsonNodeMarshallContexts.fake()
@@ -55,7 +55,7 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
 
         assertThrows(
             JsonNodeMarshallException.class,
-            () -> this.marshaller()
+            () -> this.createJsonMarshaller()
                 .marshall(
                     response,
                     JsonNodeMarshallContexts.fake()
@@ -64,12 +64,12 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedHttpResponse marshaller() {
+    public JsonNodeMarshallerBasicTypedHttpResponse createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedHttpResponse.instance();
     }
 
     @Override
-    HttpResponse value() {
+    public HttpResponse createJsonNodeMarshallingValue() {
         final HttpResponse response = HttpResponses.recording();
         response.setVersion(HttpProtocolVersion.VERSION_1_0);
         response.setStatus(HttpStatusCode.withCode(987).setMessage("Custom Status Message"));
@@ -83,9 +83,14 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
     }
 
     @Override
+    public Class<HttpResponse> jsonNodeMarshallingValueType() {
+        return HttpResponse.class;
+    }
+
+    @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value().toString()
+            this.createJsonNodeMarshallingValue().toString()
         );
     }
 
@@ -97,11 +102,6 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
     @Override
     String typeName() {
         return "http-response";
-    }
-
-    @Override
-    Class<HttpResponse> marshallerType() {
-        return HttpResponse.class;
     }
 
     @Override

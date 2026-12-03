@@ -34,18 +34,23 @@ public final class JsonNodeMarshallerBasicTypedNumberShortTest extends JsonNodeM
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedNumberShort marshaller() {
+    public JsonNodeMarshallerBasicTypedNumberShort createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberShort.instance();
     }
 
     @Override
-    Short value() {
+    public Short createJsonNodeMarshallingValue() {
         return 123;
     }
 
     @Override
+    public Class<Short> jsonNodeMarshallingValueType() {
+        return Short.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.number(this.value());
+        return JsonNode.number(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -56,11 +61,6 @@ public final class JsonNodeMarshallerBasicTypedNumberShortTest extends JsonNodeM
     @Override
     String typeName() {
         return "short";
-    }
-
-    @Override
-    Class<Short> marshallerType() {
-        return Short.class;
     }
 
     @Override

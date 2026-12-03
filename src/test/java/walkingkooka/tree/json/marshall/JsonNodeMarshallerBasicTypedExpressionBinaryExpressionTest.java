@@ -50,13 +50,18 @@ public final class JsonNodeMarshallerBasicTypedExpressionBinaryExpressionTest ex
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionBinaryExpression<AddExpression> marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionBinaryExpression<AddExpression> createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionBinaryExpression.with(Expression::add, AddExpression.class);
     }
 
     @Override
-    AddExpression value() {
+    public AddExpression createJsonNodeMarshallingValue() {
         return AddExpression.add(this.leftValue(), this.rightValue());
+    }
+
+    @Override
+    public Class<AddExpression> jsonNodeMarshallingValueType() {
+        return AddExpression.class;
     }
 
     private Expression leftValue() {
@@ -81,11 +86,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionBinaryExpressionTest ex
     @Override
     String typeName() {
         return "add-expression";
-    }
-
-    @Override
-    Class<AddExpression> marshallerType() {
-        return AddExpression.class;
     }
 
     @Override

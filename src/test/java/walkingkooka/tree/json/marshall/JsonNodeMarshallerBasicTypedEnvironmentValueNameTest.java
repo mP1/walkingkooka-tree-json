@@ -26,13 +26,18 @@ import java.util.Locale;
 public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedEnvironmentValueName, EnvironmentValueName<?>> {
 
     @Override
-    JsonNodeMarshallerBasicTypedEnvironmentValueName marshaller() {
+    public JsonNodeMarshallerBasicTypedEnvironmentValueName createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedEnvironmentValueName.instance();
     }
 
     @Override
-    EnvironmentValueName<?> value() {
+    public EnvironmentValueName<?> createJsonNodeMarshallingValue() {
         return EnvironmentValueName.LOCALE;
+    }
+
+    @Override
+    public Class<EnvironmentValueName<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(EnvironmentValueName.class);
     }
 
     @Override
@@ -55,11 +60,6 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameTest extends 
     @Override
     String typeName() {
         return "environment-value-name";
-    }
-
-    @Override
-    Class<EnvironmentValueName<?>> marshallerType() {
-        return Cast.to(EnvironmentValueName.class);
     }
 
     @Override

@@ -106,6 +106,11 @@ public final class JsonNull extends JsonLeafNode<Void> {
     }
 
     @Override
+    public double toNumber() {
+        return 0.0;
+    }
+
+    @Override
     public boolean isFalseLike() {
         return true;
     }

@@ -407,6 +407,11 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
     public abstract boolean toBoolean();
 
     /**
+     * Returns the Double equivalent for this {@link JsonNode}
+     */
+    public abstract double toNumber();
+
+    /**
      * Converts this node into a {@link JsonBoolean}.
      */
     public final JsonBoolean toJsonBoolean() {

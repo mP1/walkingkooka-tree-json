@@ -124,6 +124,24 @@ public final class JsonBooleanTest extends JsonLeafNonNullNodeTestCase<JsonBoole
         );
     }
 
+    // toNumber.........................................................................................................
+
+    @Test
+    public void testToNumberWhenTrue() {
+        this.toNumberAndCheck(
+            JsonBoolean.with(true),
+            1.0
+        );
+    }
+
+    @Test
+    public void testToNumberWhenFalse() {
+        this.toNumberAndCheck(
+            JsonBoolean.with(false),
+            0.0
+        );
+    }
+    
     // toString......................................................................................................
 
     @Test

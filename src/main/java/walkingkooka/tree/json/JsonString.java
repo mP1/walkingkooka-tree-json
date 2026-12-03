@@ -107,6 +107,24 @@ public final class JsonString extends JsonLeafNonNullNode<String> {
             .length() > 0;
     }
 
+    @Override
+    public double toNumber() {
+        double number;
+
+        final String withoutSpaces = this.value.trim();
+        if(withoutSpaces.isEmpty()) {
+            number = 0.0;
+        } else {
+            try {
+                number = Double.parseDouble(withoutSpaces);
+            } catch (final NumberFormatException nan) {
+                number = Double.NaN;
+            }
+        }
+
+        return number;
+    }
+
     // JsonNodeVisitor .................................................................................................
 
     @Override

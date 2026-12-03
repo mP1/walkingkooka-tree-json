@@ -109,6 +109,11 @@ public final class JsonNumber extends JsonLeafNonNullNode<Double> {
         return this.value != 0;
     }
 
+    @Override
+    public double toNumber() {
+        return this.value;
+    }
+
     // JsonNode ........................................................................................................
 
     @Override

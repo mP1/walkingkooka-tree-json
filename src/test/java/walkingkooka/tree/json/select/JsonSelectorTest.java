@@ -22,8 +22,7 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.naming.Name;
-import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.expression.ExpressionEvaluationContext;
 import walkingkooka.tree.expression.ExpressionFunctionName;
@@ -42,7 +41,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class JsonSelectorTest implements BiFunctionTesting2<JsonSelector, JsonNode, JsonSelectorContext, List<JsonNode>>,
-    ClassTesting2<JsonSelector>,
+    PublicClassTesting<JsonSelector>,
     HashCodeEqualsDefinedTesting2<JsonSelector>,
     ToStringTesting,
     TreePrintableTesting {
@@ -182,10 +181,5 @@ public final class JsonSelectorTest implements BiFunctionTesting2<JsonSelector, 
     @Override
     public Class<JsonSelector> type() {
         return JsonSelector.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }

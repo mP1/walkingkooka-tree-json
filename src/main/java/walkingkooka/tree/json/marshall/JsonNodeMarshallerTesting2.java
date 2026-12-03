@@ -333,28 +333,26 @@ public interface JsonNodeMarshallerTesting2<V> extends JsonNodeMarshallerTesting
     default void marshallWithTypeRoundTripTwiceAndCheck(final Object value) {
         this.marshallWithTypeRoundTripTwiceAndCheck(
             value,
-            JSON_NODE_UNMARSHALL_CONTEXT,
-            JSON_NODE_MARSHALL_CONTEXT
+            JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT
         );
     }
 
     default void marshallWithTypeRoundTripTwiceAndCheck(final Object value,
-                                                        final JsonNodeUnmarshallContext fromContext,
-                                                        final JsonNodeMarshallContext toContext) {
-        final JsonNode jsonNode = toContext.marshallWithType(value);
+                                                        final JsonNodeMarshallUnmarshallContext context) {
+        final JsonNode jsonNode = context.marshallWithType(value);
 
-        final Object from = fromContext.unmarshallWithType(jsonNode);
-        final JsonNode jsonNode2 = toContext.marshallWithType(from);
+        final Object from = context.unmarshallWithType(jsonNode);
+        final JsonNode jsonNode2 = context.marshallWithType(from);
 
         this.checkEquals(
             from,
-            fromContext.unmarshallWithType(jsonNode2),
+            context.unmarshallWithType(jsonNode2),
             () -> "roundtrip to -> from -> to failed =" + CharSequences.quoteIfChars(value)
         );
 
         this.checkEquals(
             from,
-            fromContext.unmarshallWithType(jsonNode2),
+            context.unmarshallWithType(jsonNode2),
             () -> "roundtrip to -> from -> to failed =" + CharSequences.quoteIfChars(value)
         );
     }

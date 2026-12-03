@@ -18,30 +18,12 @@
 package walkingkooka.tree.json.marshall;
 
 import walkingkooka.Cast;
-import walkingkooka.collect.RangeVisitor;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
-public final class JsonMarshallerBasicTypedRangeRangeVisitorTest extends BasicTestCase<JsonMarshallerBasicTypedRangeRangeVisitor<?>> {
-
-    @Override
-    public void testAllConstructorsVisibility() {
-    }
-
-    @Override
-    public void testIfClassIsFinalIfAllConstructorsArePrivate() {
-    }
+public final class JsonMarshallerBasicTypedRangeRangeVisitorTest implements PackagePrivateClassTesting<JsonMarshallerBasicTypedRangeRangeVisitor<?>> {
 
     @Override
     public Class<JsonMarshallerBasicTypedRangeRangeVisitor<?>> type() {
         return Cast.to(JsonMarshallerBasicTypedRangeRangeVisitor.class);
-    }
-
-    @Override
-    public String typeNamePrefix() {
-        return JsonMarshallerBasicTypedRange.class.getSimpleName();
-    }
-
-    @Override
-    public String typeNameSuffix() {
-        return RangeVisitor.class.getSimpleName();
     }
 }

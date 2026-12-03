@@ -23,8 +23,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ContextTesting;
 import walkingkooka.ToStringTesting;
 
-public abstract class JsonNodeContextBasicTestCase<C extends JsonNodeContext> extends BasicTestCase<C>
-    implements ContextTesting<C>,
+public abstract class JsonNodeContextBasicTestCase<C extends JsonNodeContext> implements ContextTesting<C>,
     ToStringTesting {
 
     JsonNodeContextBasicTestCase() {

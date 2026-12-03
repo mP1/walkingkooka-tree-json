@@ -717,7 +717,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     @Test
     public void testUnmarshallWithTypeBooleanTrue() {
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "boolean",
                 JsonNode.booleanNode(true)
             ),
@@ -728,7 +728,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     @Test
     public void testUnmarshallWithTypeBooleanFalse() {
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "boolean",
                 JsonNode.booleanNode(false)
             ),
@@ -739,7 +739,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     @Test
     public void testUnmarshallWithTypeNull() {
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "boolean",
                 JsonNode.nullNode()
             ),
@@ -752,7 +752,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final byte value = 123;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "byte",
                 JsonNode.number(value)
             ),
@@ -765,7 +765,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final short value = 123;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "short",
                 JsonNode.number(value)
             ),
@@ -778,7 +778,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final int value = 123;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "int",
                 JsonNode.number(value)
             ),
@@ -791,7 +791,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final long value = 123;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "long",
                 JsonNode.number(value)
             ),
@@ -804,7 +804,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final float value = 123.5f;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "float",
                 JsonNode.number(value)
             ),
@@ -817,7 +817,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final double value = 1.25;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "double",
                 JsonNode.number(value)
             ),
@@ -830,7 +830,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final Locale value = Locale.ENGLISH;
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "locale",
                 JsonNode.string(
                     value.toLanguageTag()
@@ -845,7 +845,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final String value = "abc123";
 
         this.unmarshallWithTypeAndCheck(
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 "string",
                 JsonNode.string(value)
             ),
@@ -858,7 +858,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
         final JsonNodeUnmarshallException thrown = assertThrows(
             JsonNodeUnmarshallException.class,
             () -> this.unmarshallWithTypeAndCheck(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     this.getClass().getName(),
                     JsonNode.booleanNode(true)
                 ),
@@ -877,7 +877,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     public void testUnmarshallWithTypeObjectWithObjectPreProcessor() {
         this.unmarshallWithTypeAndCheck(
             this.contextWithPreProcessor(),
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 TestJsonNodeValue.TYPE_NAME,
                 this.jsonNode2()
             ),
@@ -1044,7 +1044,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
                                   final JsonNode node) {
         return JsonNode.array()
             .appendChild(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     typeName,
                     node
                 )
@@ -1204,7 +1204,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
                                  final JsonNode node) {
         return JsonNode.array()
             .appendChild(
-                typeAndValue(
+                JsonNodeContextBasic.typeAndValue(
                     typeName,
                     node
                 )
@@ -1261,7 +1261,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     public void testUnmarshallMapWithTypeObject() {
         this.unmarshallMapWithTypeAndCheck3(
             this.createContext(),
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 TestJsonNodeValue.TYPE_NAME,
                 this.jsonNode()
             ),
@@ -1273,7 +1273,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     public void testUnmarshallMapWithTypeStringObjectWithObjectPreProcessorWithType() {
         this.unmarshallMapWithTypeAndCheck3(
             this.contextWithPreProcessor(),
-            typeAndValue(
+            JsonNodeContextBasic.typeAndValue(
                 TestJsonNodeValue.TYPE_NAME,
                 this.jsonNode2()
             ),

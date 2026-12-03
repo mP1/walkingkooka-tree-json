@@ -97,10 +97,10 @@ public final class JsonMarshallerBasicTypedEnvironmentTest extends JsonMarshalle
         return JsonNode.object()
             .set(
                 JsonPropertyName.with("currency"),
-                typeAndValue("currency", JsonNode.string("AUD"))
+                JsonNodeContextBasic.typeAndValue("currency", JsonNode.string("AUD"))
             ).set(
                 JsonPropertyName.with("locale"),
-                typeAndValue("locale", JsonNode.string("en-AU"))
+                JsonNodeContextBasic.typeAndValue("locale", JsonNode.string("en-AU"))
             );
     }
 

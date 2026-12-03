@@ -46,7 +46,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
 
     private final static CanParseEnvironmentValueName CAN_PARSE_ENVIRONMENT_VALUE_NAME = ENVIRONMENT_CONTEXT;
 
-    private final CurrencyCodeLanguageTagContext CURRENCY_CODE_LANGUAGE_TAG_CONTEXT = CURRENCY_LOCALE_CONTEXT;
+    private final static CurrencyCodeLanguageTagContext CURRENCY_CODE_LANGUAGE_TAG_CONTEXT = CURRENCY_LOCALE_CONTEXT;
 
     @Test
     public void testWithNullExpressionNumberKindFails() {

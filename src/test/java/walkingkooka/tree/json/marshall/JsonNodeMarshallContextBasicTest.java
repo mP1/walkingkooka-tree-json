@@ -380,8 +380,8 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
         return JsonNode.array()
             .appendChild(
                 JsonNode.object()
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.number(key))
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE, value)
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.number(key))
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_VALUE, value)
             );
     }
 
@@ -839,8 +839,8 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
             Maps.of(KEY, javaValue),
             JsonNode.array()
                 .appendChild(JsonNode.object()
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(KEY))
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE, value)
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(KEY))
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_VALUE, value)
                 )
         );
     }
@@ -855,8 +855,8 @@ public final class JsonNodeMarshallContextBasicTest extends JsonNodeContextBasic
             Maps.of(key, value),
             JsonNode.array()
                 .appendChild(JsonNode.object()
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(key))
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE,
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(key))
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_VALUE,
                         JsonNodeContextBasic.typeAndValue(
                             TestJsonNodeValue.TYPE_NAME,
                             value.marshall(

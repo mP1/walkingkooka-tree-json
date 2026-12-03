@@ -72,7 +72,7 @@ abstract class JsonNodeContextBasic implements JsonNodeContext {
      */
     @Override
     public final Optional<Class<?>> registeredType(final JsonString name) {
-        return JsonMarshallerBasic.registeredType(name);
+        return JsonNodeMarshallerBasic.registeredType(name);
     }
 
     // typeName ........................................................................................................
@@ -82,7 +82,7 @@ abstract class JsonNodeContextBasic implements JsonNodeContext {
      */
     @Override
     public final Optional<JsonString> typeName(final Class<?> type) {
-        return JsonMarshallerBasic.typeName(type);
+        return JsonNodeMarshallerBasic.typeName(type);
     }
 
     // toString ........................................................................................................
@@ -93,7 +93,7 @@ abstract class JsonNodeContextBasic implements JsonNodeContext {
     @Override
     public final String toString() {
         final Set<String> sorted = SortedSets.tree();
-        sorted.addAll(JsonMarshallerBasic.TYPENAME_TO_MARSHALLER.keySet());
+        sorted.addAll(JsonNodeMarshallerBasic.TYPENAME_TO_MARSHALLER.keySet());
         return sorted.toString();
     }
 }

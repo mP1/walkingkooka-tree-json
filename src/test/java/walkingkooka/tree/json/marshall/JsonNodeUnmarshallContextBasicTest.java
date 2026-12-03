@@ -701,8 +701,8 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
             context,
             JsonNode.array()
                 .appendChild(JsonNode.object()
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.number(key))
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE, value)),
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.number(key))
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_VALUE, value)),
             Integer.class,
             valueType,
             Maps.of(
@@ -1297,8 +1297,8 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
             context,
             JsonNode.array()
                 .appendChild(JsonNode.object()
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(KEY))
-                    .set(JsonMarshallerBasicTypedMap.ENTRY_VALUE, jsonValue)
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_KEY, JsonNode.string(KEY))
+                    .set(JsonNodeMarshallerBasicTypedMap.ENTRY_VALUE, jsonValue)
                 ),
             Maps.of(
                 KEY,

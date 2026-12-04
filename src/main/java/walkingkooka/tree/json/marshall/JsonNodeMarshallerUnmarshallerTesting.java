@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarshallerTesting2<V>,
+public interface JsonNodeMarshallerUnmarshallerTesting<V, C extends JsonNodeMarshallUnmarshallContext> extends JsonNodeMarshallerTesting2<V, C>,
     JsonNodeUnmarshallerTesting2<V>{
 
     @Test
@@ -70,14 +70,15 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     @Test
     default void testTypeNameFromClass() {
         final V value = this.createJsonNodeMarshallingValue();
+        final C context = this.createContext();
 
-        final JsonNode node = JSON_NODE_MARSHALL_CONTEXT.marshallWithType(value);
+        final JsonNode node = context.marshallWithType(value);
         if (node.isObject()) {
             this.checkEquals(
                 node.objectOrFail()
                     .get(JsonNodeContextBasic.TYPE)
                     .map(Node::removeParent),
-                JSON_NODE_MARSHALL_CONTEXT.typeName(value.getClass()),
+                context.typeName(value.getClass()),
                 () -> value + " & " + node
             );
         }
@@ -86,9 +87,10 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     @Test
     default void testTypeNameAndRegisteredType() {
         this.createJsonNodeMarshallingValue(); // ensure static initializer is run...
+        final C context = this.createContext();
 
         final Class<V> type = this.type();
-        final Optional<JsonString> maybeTypeName = JSON_NODE_MARSHALL_CONTEXT.typeName(type);
+        final Optional<JsonString> maybeTypeName = context.typeName(type);
         this.checkNotEquals(
             Optional.empty(),
             maybeTypeName,
@@ -96,7 +98,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
         );
 
         final JsonString typeName = maybeTypeName.get();
-        final Optional<Class<?>> maybeRegisteredType = JSON_NODE_MARSHALL_CONTEXT.registeredType(typeName);
+        final Optional<Class<?>> maybeRegisteredType = context.registeredType(typeName);
         this.checkNotEquals(
             Optional.empty(),
             maybeRegisteredType,
@@ -134,7 +136,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     default void marshallAndCheck(final Object value,
                                   final JsonNode expected) {
         this.marshallAndCheck(
-            JSON_NODE_MARSHALL_CONTEXT,
+            this.createContext(),
             value,
             expected
         );
@@ -176,7 +178,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
         this.unmarshallFails(
             from,
             type,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
         );
     }
 
@@ -201,7 +203,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
         this.unmarshallFails(
             from,
             type,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
         );
     }
 
@@ -235,25 +237,27 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     default void testMarshallUnmarshallOptional() {
         final Object value = this.createJsonNodeMarshallingValue();
         final Optional<Object> optional = Optional.ofNullable(value);
+        final C context = this.createContext();
 
         this.checkEquals(
             optional,
-            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallOptional(
-                    JSON_NODE_MARSHALL_CONTEXT.marshallOptional(optional),
+            context.unmarshallOptional(
+                context.marshallOptional(optional),
                     value.getClass()
-                )
+            )
         );
     }
 
     @Test
     default void testMarshallUnmarshallList() {
         final List<Object> list = Lists.of(this.createJsonNodeMarshallingValue());
+        final C context = this.createContext();
 
         this.checkEquals(
             list,
-            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallListWithType(
-                    JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(list)
-                ),
+            context.unmarshallListWithType(
+                context.marshallCollectionWithType(list)
+            ),
             () -> "Unmarshall to -> from -> to failed list=" + list
         );
     }
@@ -262,11 +266,13 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     default void testMarshallUnmarshallSet() {
         final Set<Object> set = Sets.of(this.createJsonNodeMarshallingValue());
 
+        final C context = this.createContext();
+
         this.checkEquals(
             set,
-            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallSetWithType(
-                    JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(set)
-                ),
+            context.unmarshallSetWithType(
+                context.marshallCollectionWithType(set)
+            ),
             () -> "Unmarshall to -> from -> to failed set=" + set
         );
     }
@@ -278,10 +284,12 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
             this.createJsonNodeMarshallingValue()
         );
 
+        final C context = this.createContext();
+
         this.checkEquals(
             map,
-            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallMapWithType(
-                JSON_NODE_MARSHALL_CONTEXT.marshallMapWithType(map)
+            context.unmarshallMapWithType(
+                context.marshallMapWithType(map)
                 ),
             () -> "Unmarshall to -> from -> to failed marshall=" + map
         );
@@ -290,7 +298,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     default V unmarshall(final JsonNode from) {
         return this.unmarshall(
             from,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
         );
     }
 
@@ -303,7 +311,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     default void marshallUnmarshallTwiceAndCheck(final Object value) {
         this.marshallUnmarshallTwiceAndCheck(
             value,
-            JSON_NODE_MARSHALL_CONTEXT
+            this.createContext()
         );
     }
 
@@ -324,12 +332,12 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
     default void marshallWithTypeUnmarshallTwiceAndCheck(final Object value) {
         this.marshallWithTypeUnmarshallTwiceAndCheck(
             value,
-            JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT
+            this.createContext()
         );
     }
 
     default void marshallWithTypeUnmarshallTwiceAndCheck(final Object value,
-                                                         final JsonNodeMarshallUnmarshallContext context) {
+                                                         final C context) {
         final JsonNode jsonNode = context.marshallWithType(value);
 
         final Object from = context.unmarshallWithType(jsonNode);
@@ -347,4 +355,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
             () -> "Unmarshall to -> from -> to failed =" + CharSequences.quoteIfChars(value)
         );
     }
+
+    @Override
+    C createContext();
 }

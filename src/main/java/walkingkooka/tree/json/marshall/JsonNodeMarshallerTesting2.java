@@ -282,23 +282,6 @@ public interface JsonNodeMarshallerTesting2<V> extends JsonNodeMarshallerTesting
     V unmarshall(final JsonNode from,
                  final JsonNodeUnmarshallContext context);
 
-    default void marshallAndCheck(final Object value,
-                                  final String json) {
-        this.marshallAndCheck(
-            value,
-            JsonNode.parse(json)
-        );
-    }
-
-    default void marshallAndCheck(final Object value,
-                                  final JsonNode json) {
-        this.marshallAndCheck(
-            JSON_NODE_MARSHALL_CONTEXT,
-            value,
-            json
-        );
-    }
-
     default void marshallUnmarshallTwiceAndCheck(final Object value) {
         this.marshallUnmarshallTwiceAndCheck(
             value,

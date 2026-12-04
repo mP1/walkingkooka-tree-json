@@ -46,8 +46,8 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V, C extends JsonNodeMars
     default void testRegistered() throws Exception {
         this.createJsonNodeMarshallingValue();
 
-        final Class<V> type = this.type();
-        final String typeName = this.type().getName();
+        final Class<V> type = this.jsonNodeMarshallingValueType();
+        final String typeName = type.getName();
 
         if (type.isEnum()) {
             final Object[] values = Cast.to(type.getMethod("values").invoke(null));
@@ -89,7 +89,7 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V, C extends JsonNodeMars
         this.createJsonNodeMarshallingValue(); // ensure static initializer is run...
         final C context = this.createContext();
 
-        final Class<V> type = this.type();
+        final Class<V> type = this.jsonNodeMarshallingValueType();
         final Optional<JsonString> maybeTypeName = context.typeName(type);
         this.checkNotEquals(
             Optional.empty(),
@@ -117,8 +117,10 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V, C extends JsonNodeMars
     default void testStaticUnmarshallMethodsNonPublic() {
         this.checkEquals(
             Lists.empty(),
-            Arrays.stream(this.type().getMethods())
-                .filter(MethodAttributes.STATIC::is)
+            Arrays.stream(
+                this.jsonNodeMarshallingValueType()
+                    .getMethods()
+                ).filter(MethodAttributes.STATIC::is)
                 .filter(m -> m.getName().startsWith("unmarshall"))
                 .collect(Collectors.toList()),
             "static unmarshall methods must not be public"
@@ -195,7 +197,8 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V, C extends JsonNodeMars
     default void unmarshallFails(final JsonNode from) {
         this.unmarshallFails(
             from,
-            this.type());
+            this.jsonNodeMarshallingValueType()
+        );
     }
 
     default void unmarshallFails(final JsonNode from,

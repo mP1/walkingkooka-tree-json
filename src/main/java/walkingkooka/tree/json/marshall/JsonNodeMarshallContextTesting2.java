@@ -76,6 +76,14 @@ public interface JsonNodeMarshallContextTesting2<C extends JsonNodeMarshallConte
     }
 
     default void marshallAndCheck(final Object value,
+                                  final String expected) {
+        this.marshallAndCheck(
+            value,
+            JsonNode.parse(expected)
+        );
+    }
+
+    default void marshallAndCheck(final Object value,
                                   final JsonNode expected) {
         this.marshallAndCheck(
             this.createContext(),

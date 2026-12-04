@@ -21,7 +21,7 @@ public interface JsonNodeMarshallerTesting2<V, C extends JsonNodeMarshallContext
 
     V createJsonNodeMarshallingValue();
 
-    C createContext();
+    Class<V> jsonNodeMarshallingValueType();
 
-    Class<V> type();
+    C createContext();
 }

@@ -23,8 +23,8 @@ public interface JsonNodeUnmarshallerTesting2<V> extends JsonNodeUnmarshallerTes
 
     V createJsonNodeMarshallingValue();
 
+    Class<V> jsonNodeMarshallingValueType();
+
     V unmarshall(final JsonNode node,
                  final JsonNodeUnmarshallContext context);
-
-    Class<V> type();
 }

@@ -123,6 +123,23 @@ public interface JsonNodeMarshallerUnmarshallerTesting<V> extends JsonNodeMarsha
         );
     }
 
+    default void marshallAndCheck(final Object value,
+                                  final String expected) {
+        this.marshallAndCheck(
+            value,
+            JsonNode.parse(expected)
+        );
+    }
+
+    default void marshallAndCheck(final Object value,
+                                  final JsonNode expected) {
+        this.marshallAndCheck(
+            JSON_NODE_MARSHALL_CONTEXT,
+            value,
+            expected
+        );
+    }
+
     @Test
     default void testUnmarshallNullFails() {
         assertThrows(

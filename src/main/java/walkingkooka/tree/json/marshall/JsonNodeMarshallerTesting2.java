@@ -17,9 +17,11 @@
 
 package walkingkooka.tree.json.marshall;
 
-public interface JsonNodeMarshallerTesting2<V> extends JsonNodeMarshallerTesting {
+public interface JsonNodeMarshallerTesting2<V, C extends JsonNodeMarshallContext> extends JsonNodeMarshallerTesting {
 
     V createJsonNodeMarshallingValue();
+
+    C createContext();
 
     Class<V> type();
 }

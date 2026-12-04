@@ -20,10 +20,10 @@ package walkingkooka.tree.json.marshall;
 import walkingkooka.Cast;
 import walkingkooka.reflect.PublicClassTesting;
 
-public final class JsonNodeMarshallerTesting2Test implements PublicClassTesting<JsonNodeMarshallerTesting2<?>> {
+public final class JsonNodeMarshallerTesting2Test implements PublicClassTesting<JsonNodeMarshallerTesting2<?, ?>> {
 
     @Override
-    public Class<JsonNodeMarshallerTesting2<?>> type() {
+    public Class<JsonNodeMarshallerTesting2<?, ?>> type() {
         return Cast.to(JsonNodeMarshallerTesting2.class);
     }
 }

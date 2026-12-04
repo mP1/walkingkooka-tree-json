@@ -17,9 +17,14 @@
 
 package walkingkooka.tree.json.marshall;
 
+import walkingkooka.tree.json.JsonNode;
+
 public interface JsonNodeUnmarshallerTesting2<V> extends JsonNodeUnmarshallerTesting {
 
     V createJsonNodeMarshallingValue();
+
+    V unmarshall(final JsonNode node,
+                 final JsonNodeUnmarshallContext context);
 
     Class<V> type();
 }

@@ -293,19 +293,9 @@ public interface JsonNodeMarshallerTesting2<V> extends JsonNodeMarshallerTesting
     default void marshallAndCheck(final Object value,
                                   final JsonNode json) {
         this.marshallAndCheck(
+            JSON_NODE_MARSHALL_CONTEXT,
             value,
-            json,
-            JSON_NODE_MARSHALL_CONTEXT
-        );
-    }
-
-    default void marshallAndCheck(final Object value,
-                                  final JsonNode json,
-                                  final JsonNodeMarshallContext context) {
-        this.checkEquals(
-            json,
-            context.marshall(value),
-            () -> "marshall doesnt match=" + value
+            json
         );
     }
 
@@ -317,7 +307,7 @@ public interface JsonNodeMarshallerTesting2<V> extends JsonNodeMarshallerTesting
     }
 
     default void marshallUnmarshallTwiceAndCheck(final Object value,
-                                                final JsonNodeMarshallContext context) {
+                                                 final JsonNodeMarshallContext context) {
         final JsonNode jsonNode = context.marshall(value);
 
         final Object fromValue = this.unmarshall(jsonNode);
@@ -338,7 +328,7 @@ public interface JsonNodeMarshallerTesting2<V> extends JsonNodeMarshallerTesting
     }
 
     default void marshallWithTypeUnmarshallTwiceAndCheck(final Object value,
-                                                        final JsonNodeMarshallUnmarshallContext context) {
+                                                         final JsonNodeMarshallUnmarshallContext context) {
         final JsonNode jsonNode = context.marshallWithType(value);
 
         final Object from = context.unmarshallWithType(jsonNode);

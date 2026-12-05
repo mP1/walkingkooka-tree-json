@@ -25,131 +25,258 @@ import walkingkooka.tree.json.JsonNode;
 
 public final class JsonNodeMarshallerBasicTypedRangeTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedRange, Range<?>> {
 
+    private final static JsonNode VALUE1 = JSON_NODE_MARSHALL_CONTEXT
+        .marshallWithType(1);
+
+    private final static JsonNode VALUE2 = JSON_NODE_MARSHALL_CONTEXT
+        .marshallWithType(2);
+
     @Test
-    public void testRangeAllFromJson() {
-        this.unmarshallAndCheck(JsonNode.object(), Range.all());
+    public void testUnmarshallRangeAll() {
+        this.unmarshallAndCheck(
+            JsonNode.object(),
+            Range.all()
+        );
     }
 
     @Test
-    public void testRangeAllMarshall() {
-        this.marshallAndCheck(Range.all(), JsonNode.object());
+    public void testMarshallRangeAll() {
+        this.marshallAndCheck(
+            Range.all(),
+            JsonNode.object()
+        );
     }
 
     @Test
-    public void testRangeGreaterThanFromJson() {
-        this.unmarshallAndCheck(JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value1())),
-            Range.greaterThan(1));
-    }
-
-    @Test
-    public void testRangeGreaterThanMarshall() {
-        this.marshallAndCheck(Range.greaterThan(1),
+    public void testUnmarshallRangeGreaterThan() {
+        this.unmarshallAndCheck(
             JsonNode.object()
                 .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value1())));
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ),
+            Range.greaterThan(1)
+        );
     }
 
     @Test
-    public void testRangeGreaterThanEqualsFromJson() {
-        this.unmarshallAndCheck(JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value1())),
-            Range.greaterThanEquals(1));
-    }
-
-    @Test
-    public void testRangeGreaterThanEqualsMarshall() {
-        this.marshallAndCheck(Range.greaterThanEquals(1),
+    public void testMarshallRangeGreaterThan() {
+        this.marshallAndCheck(
+            Range.greaterThan(1),
             JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value1())));
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                )
+        );
     }
 
     @Test
-    public void testRangeLessThanFromJson() {
-        this.unmarshallAndCheck(JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value1())),
-            Range.lessThan(1));
-    }
-
-    @Test
-    public void testRangeLessThanMarshall() {
-        this.marshallAndCheck(Range.lessThan(1),
+    public void testUnmarshallRangeGreaterThanEquals() {
+        this.unmarshallAndCheck(
             JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value1())));
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ),
+            Range.greaterThanEquals(1)
+        );
     }
 
     @Test
-    public void testRangeLessThanEqualsFromJson() {
-        this.unmarshallAndCheck(JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value1())),
-            Range.lessThanEquals(1));
-    }
-
-    @Test
-    public void testRangeLessThanEqualsMarshall() {
-        this.marshallAndCheck(Range.lessThanEquals(1),
+    public void testMarshallRangeGreaterThanEquals() {
+        this.marshallAndCheck(
+            Range.greaterThanEquals(1),
             JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value1())));
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                )
+        );
     }
 
     @Test
-    public void testRangeLowerInclusiveUpperExclusiveFromJson() {
-        this.unmarshallAndCheck(JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value1()))
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value2())),
-            Range.greaterThanEquals(1).and(Range.lessThan(2)));
-    }
-
-    @Test
-    public void testRangeLowerInclusiveUpperExclusiveMarshall() {
-        this.marshallAndCheck(Range.greaterThanEquals(1).and(Range.lessThan(2)),
+    public void testUnmarshallRangeLessThan() {
+        this.unmarshallAndCheck(
             JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value1()))
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value2())));
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ),
+            Range.lessThan(1)
+        );
     }
 
     @Test
-    public void testRangeLowerExclusiveUpperInclusiveFromJson() {
-        this.unmarshallAndCheck(JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value1()))
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value2())),
-            Range.greaterThan(1).and(Range.lessThanEquals(2)));
-    }
-
-    @Test
-    public void testRangeLowerExclusiveUpperInclusiveMarshall() {
-        this.marshallAndCheck(Range.greaterThan(1).and(Range.lessThanEquals(2)),
+    public void testMarshallRangeLessThan() {
+        this.marshallAndCheck(
+            Range.lessThan(1),
             JsonNode.object()
-                .set(JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY, this.value1()))
-                .set(JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
-                    JsonNode.object().set(JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY, this.value2())));
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                )
+        );
     }
 
-    private JsonNode value1() {
-        return valueWithType(1);
+    @Test
+    public void testUnmarshallRangeLessThanEquals() {
+        this.unmarshallAndCheck(
+            JsonNode.object()
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ),
+            Range.lessThanEquals(1)
+        );
     }
 
-    private JsonNode value2() {
-        return valueWithType(2);
+    @Test
+    public void testMarshallRangeLessThanEquals() {
+        this.marshallAndCheck(
+            Range.lessThanEquals(1),
+            JsonNode.object()
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                )
+        );
     }
 
-    private JsonNode valueWithType(final Integer value) {
-        return JSON_NODE_MARSHALL_CONTEXT
-            .marshallWithType(value);
+    @Test
+    public void testUnmarshallRangeLowerInclusiveUpperExclusive() {
+        this.unmarshallAndCheck(
+            JsonNode.object()
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ).set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE2
+                        )
+                ),
+            Range.greaterThanEquals(1)
+                .and(
+                    Range.lessThan(2)
+                )
+        );
+    }
+
+    @Test
+    public void testMarshallRangeLowerInclusiveUpperExclusive() {
+        this.marshallAndCheck(
+            Range.greaterThanEquals(1)
+                .and(
+                    Range.lessThan(2)
+                ),
+            JsonNode.object()
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                )
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE2
+                        )
+                )
+        );
+    }
+
+    @Test
+    public void testUnmarshallRangeLowerExclusiveUpperInclusive() {
+        this.unmarshallAndCheck(
+            JsonNode.object()
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ).set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE2
+                        )
+                ),
+            Range.greaterThan(1)
+                .and(
+                    Range.lessThanEquals(2)
+                )
+        );
+    }
+
+    @Test
+    public void testMarshallRangeLowerExclusiveUpperInclusive() {
+        this.marshallAndCheck(
+            Range.greaterThan(1)
+                .and(
+                    Range.lessThanEquals(2)
+                ),
+            JsonNode.object()
+                .set(
+                    JsonNodeMarshallerBasicTypedRange.LOWER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.EXCLUSIVE_PROPERTY,
+                            VALUE1
+                        )
+                ).set(
+                    JsonNodeMarshallerBasicTypedRange.UPPER_BOUND_PROPERTY,
+                    JsonNode.object()
+                        .set(
+                            JsonNodeMarshallerBasicTypedRange.INCLUSIVE_PROPERTY,
+                            VALUE2
+                        )
+                )
+        );
     }
 
     // helpers..........................................................................................................

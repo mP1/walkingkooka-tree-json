@@ -18,14 +18,14 @@
 package walkingkooka.tree.json.marshall;
 
 import walkingkooka.math.DecimalNumberSymbols;
+import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.tree.json.JsonNode;
 
-import java.text.DecimalFormatSymbols;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
-public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDecimalNumberSymbols, DecimalNumberSymbols> {
+public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDecimalNumberSymbols, DecimalNumberSymbols>
+    implements HasDecimalNumberSymbolsTesting {
 
     @Override
     public JsonNodeMarshallerBasicTypedDecimalNumberSymbols createJsonMarshaller() {
@@ -34,12 +34,7 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends 
 
     @Override
     public DecimalNumberSymbols createJsonNodeMarshallingValue() {
-        return DecimalNumberSymbols.fromDecimalFormatSymbols(
-            '+',
-            new DecimalFormatSymbols(
-                Locale.forLanguageTag("EN-AU")
-            )
-        ).setInfinitySymbol("Infinity")
+        return DECIMAL_NUMBER_SYMBOLS.setInfinitySymbol("Infinity")
             .setNanSymbol("NaN")
             .setPermillSymbol('^');
     }

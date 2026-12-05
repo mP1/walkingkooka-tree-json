@@ -18,14 +18,14 @@
 package walkingkooka.tree.json.marshall;
 
 import walkingkooka.datetime.DateTimeSymbols;
+import walkingkooka.datetime.HasDateTimeSymbolsTesting;
 import walkingkooka.tree.json.JsonNode;
 
-import java.text.DateFormatSymbols;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
-public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDateTimeSymbols, DateTimeSymbols> {
+public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDateTimeSymbols, DateTimeSymbols>
+    implements HasDateTimeSymbolsTesting {
 
     @Override
     public JsonNodeMarshallerBasicTypedDateTimeSymbols createJsonMarshaller() {
@@ -34,11 +34,7 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonN
 
     @Override
     public DateTimeSymbols createJsonNodeMarshallingValue() {
-        return DateTimeSymbols.fromDateFormatSymbols(
-            new DateFormatSymbols(
-                Locale.forLanguageTag("EN-AU")
-            )
-        );
+        return DATE_TIME_SYMBOLS;
     }
 
     @Override

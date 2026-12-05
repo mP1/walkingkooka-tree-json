@@ -50,7 +50,9 @@ public final class JsonNodeMarshallerBasicTypedClassTest extends JsonNodeMarshal
 
     private void unmarshallClassAndCheck(final Class<?> classs) {
         this.unmarshallAndCheck(
-            JsonNode.string(JsonNodeMarshallerBasic.classToString(classs)),
+            JsonNode.string(
+                JsonNodeMarshallerBasic.classToString(classs)
+            ),
             classs
         );
     }
@@ -59,7 +61,9 @@ public final class JsonNodeMarshallerBasicTypedClassTest extends JsonNodeMarshal
     public void testMarshallDivideExpression() {
         this.marshallAndCheck(
             DivideExpression.class,
-            JsonNode.string(JsonNodeMarshallerBasic.classToString(DivideExpression.class))
+            JsonNode.string(
+                JsonNodeMarshallerBasic.classToString(DivideExpression.class)
+            )
         );
     }
 

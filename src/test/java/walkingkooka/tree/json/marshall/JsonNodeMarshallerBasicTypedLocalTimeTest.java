@@ -26,12 +26,12 @@ import java.time.format.DateTimeParseException;
 public final class JsonNodeMarshallerBasicTypedLocalTimeTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedLocalTime, LocalTime> {
 
     @Test
-    public void testRoundtripNoon() {
+    public void testMarshallUnmarshallNoon() {
         this.marshallWithTypeAndCheck(LocalTime.NOON, typeAndValue(JsonNode.string("12:00")));
     }
 
     @Test
-    public void testRoundtripLocalTimeMAX() {
+    public void testMarshallUnmarshallLocalTimeMAX() {
         this.marshallWithTypeAndCheck(LocalTime.MAX, typeAndValue(JsonNode.string(LocalTime.MAX.toString())));
     }
 

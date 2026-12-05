@@ -43,11 +43,6 @@ public final class JsonNodeMarshallerBasicTypedMapTest extends JsonNodeMarshalle
         throw new UnsupportedOperationException();
     }
 
-    @Override
-    public void testMarshallUnmarshallOptional() {
-        throw new UnsupportedOperationException();
-    }
-
     @Test
     public void testUnmarshallBooleanFails() {
         this.unmarshallFailed(

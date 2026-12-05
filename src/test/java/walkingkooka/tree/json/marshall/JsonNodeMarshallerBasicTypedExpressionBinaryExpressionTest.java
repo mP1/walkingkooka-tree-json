@@ -25,6 +25,12 @@ import walkingkooka.tree.json.JsonNode;
 
 public final class JsonNodeMarshallerBasicTypedExpressionBinaryExpressionTest extends JsonNodeMarshallerBasicTypedExpressionTestCase<JsonNodeMarshallerBasicTypedExpressionBinaryExpression<AddExpression>, AddExpression> {
 
+    private final static Expression LEFT = Expression.value(
+        EXPRESSION_NUMBER_KIND.create(11)
+    );
+
+    private final static Expression RIGHT = Expression.value("b2");
+
     @Test
     public void testUnmarshallBooleanFails() {
         this.unmarshallFailed(
@@ -56,31 +62,27 @@ public final class JsonNodeMarshallerBasicTypedExpressionBinaryExpressionTest ex
 
     @Override
     public AddExpression createJsonNodeMarshallingValue() {
-        return AddExpression.add(this.leftValue(), this.rightValue());
+        return AddExpression.add(
+            LEFT,
+            RIGHT
+        );
     }
 
     @Override
     public Class<AddExpression> jsonNodeMarshallingValueType() {
         return AddExpression.class;
     }
-
-    private Expression leftValue() {
-        return Expression.value(
-            EXPRESSION_NUMBER_KIND.create(11)
-        );
-    }
-
-    private Expression rightValue() {
-        return Expression.value("b2");
-    }
-
+    
     @Override
     JsonNode node() {
         final JsonNodeMarshallContext context = JSON_NODE_MARSHALL_CONTEXT;
 
         return JsonNode.array()
-            .appendChild(context.marshallWithType(this.leftValue()))
-            .appendChild(context.marshallWithType(this.rightValue()));
+            .appendChild(
+                context.marshallWithType(LEFT)
+            ).appendChild(
+                context.marshallWithType(RIGHT)
+            );
     }
 
     @Override

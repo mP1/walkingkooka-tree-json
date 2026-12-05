@@ -51,14 +51,14 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionListExpression marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionListExpression createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionListExpression.instance();
     }
 
     private final static String FUNCTION_NAME = "function123";
 
     @Override
-    ListExpression value() {
+    public ListExpression createJsonNodeMarshallingValue() {
         return Expression.list(
             this.elements()
         );
@@ -76,6 +76,11 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
     }
 
     @Override
+    public Class<ListExpression> jsonNodeMarshallingValueType() {
+        return ListExpression.class;
+    }
+
+    @Override
     JsonNode node() {
         final JsonNodeMarshallContext context = JSON_NODE_MARSHALL_CONTEXT;
 
@@ -89,11 +94,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
     @Override
     String typeName() {
         return "list-expression";
-    }
-
-    @Override
-    Class<ListExpression> marshallerType() {
-        return ListExpression.class;
     }
 
     @Override

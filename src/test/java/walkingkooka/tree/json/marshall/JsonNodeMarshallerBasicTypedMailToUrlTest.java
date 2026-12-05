@@ -24,19 +24,24 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedMailToUrlTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedMailToUrl, MailToUrl> {
 
     @Override
-    JsonNodeMarshallerBasicTypedMailToUrl marshaller() {
+    public JsonNodeMarshallerBasicTypedMailToUrl createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedMailToUrl.instance();
     }
 
     @Override
-    MailToUrl value() {
+    public MailToUrl createJsonNodeMarshallingValue() {
         return Url.parseMailTo("mailto:me@example.com");
+    }
+
+    @Override
+    public Class<MailToUrl> jsonNodeMarshallingValueType() {
+        return MailToUrl.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -49,11 +54,6 @@ public final class JsonNodeMarshallerBasicTypedMailToUrlTest extends JsonNodeMar
     @Override
     String typeName() {
         return "mail-to-url";
-    }
-
-    @Override
-    Class<MailToUrl> marshallerType() {
-        return MailToUrl.class;
     }
 
     @Override

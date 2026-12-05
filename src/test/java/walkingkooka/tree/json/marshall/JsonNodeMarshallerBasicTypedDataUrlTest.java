@@ -24,19 +24,24 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedDataUrlTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDataUrl, DataUrl> {
 
     @Override
-    JsonNodeMarshallerBasicTypedDataUrl marshaller() {
+    public JsonNodeMarshallerBasicTypedDataUrl createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedDataUrl.instance();
     }
 
     @Override
-    DataUrl value() {
+    public DataUrl createJsonNodeMarshallingValue() {
         return Url.parseData("data:,Hello%2C%20World%21");
+    }
+
+    @Override
+    public Class<DataUrl> jsonNodeMarshallingValueType() {
+        return DataUrl.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -49,11 +54,6 @@ public final class JsonNodeMarshallerBasicTypedDataUrlTest extends JsonNodeMarsh
     @Override
     String typeName() {
         return "data-url";
-    }
-
-    @Override
-    Class<DataUrl> marshallerType() {
-        return DataUrl.class;
     }
 
     @Override

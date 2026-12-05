@@ -33,15 +33,20 @@ public final class JsonNodeMarshallerBasicTypedCsvStringListTest extends JsonNod
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCsvStringList marshaller() {
+    public JsonNodeMarshallerBasicTypedCsvStringList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCsvStringList.instance();
     }
 
     @Override
-    CsvStringList value() {
+    public CsvStringList createJsonNodeMarshallingValue() {
         return CsvStringList.EMPTY.concat("abc")
             .concat("123,")
             .concat("\"Hello\r\n\"");
+    }
+
+    @Override
+    public Class<CsvStringList> jsonNodeMarshallingValueType() {
+        return CsvStringList.class;
     }
 
     @Override
@@ -57,11 +62,6 @@ public final class JsonNodeMarshallerBasicTypedCsvStringListTest extends JsonNod
     @Override
     String typeName() {
         return "csv-string-list";
-    }
-
-    @Override
-    Class<CsvStringList> marshallerType() {
-        return CsvStringList.class;
     }
 
     @Override

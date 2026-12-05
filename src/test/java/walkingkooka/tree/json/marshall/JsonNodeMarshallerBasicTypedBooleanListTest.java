@@ -23,15 +23,20 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedBooleanListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedBooleanList, BooleanList> {
 
     @Override
-    JsonNodeMarshallerBasicTypedBooleanList marshaller() {
+    public JsonNodeMarshallerBasicTypedBooleanList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedBooleanList.instance();
     }
 
     @Override
-    BooleanList value() {
+    public BooleanList createJsonNodeMarshallingValue() {
         return BooleanList.EMPTY.concat(true)
             .concat(false)
             .concat(null);
+    }
+
+    @Override
+    public Class<BooleanList> jsonNodeMarshallingValueType() {
+        return BooleanList.class;
     }
 
     @Override
@@ -50,11 +55,6 @@ public final class JsonNodeMarshallerBasicTypedBooleanListTest extends JsonNodeM
     @Override
     String typeName() {
         return "boolean-list";
-    }
-
-    @Override
-    Class<BooleanList> marshallerType() {
-        return BooleanList.class;
     }
 
     @Override

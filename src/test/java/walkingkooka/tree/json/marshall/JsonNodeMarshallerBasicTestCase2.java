@@ -47,7 +47,10 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshallerBasic<T>, T> extends JsonNodeMarshallerBasicTestCase<M>
-    implements JsonNodeMarshallUnmarshallContextTesting,
+    implements JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<M, T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<T>,
+    JsonNodeMarshallUnmarshallContextTesting,
     ToStringTesting {
 
     JsonNodeMarshallerBasicTestCase2() {
@@ -56,24 +59,22 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testType() {
-        final M marshaller = this.marshaller();
+        final M marshaller = this.createJsonMarshaller();
         this.checkEquals(
-            this.marshallerType(),
+            this.jsonNodeMarshallingValueType(),
             marshaller.type(),
             () -> ".type failed for " + marshaller
         );
     }
 
-    abstract Class<T> marshallerType();
-
     @Test
-    public final void testUnmarshallNullFails() {
+    public final void testUnmarshallNullJsonNodeFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> this.marshaller()
+            () -> this.createJsonMarshaller()
                 .unmarshall(
                     null,
-                    JSON_NODE_UNMARSHALL_CONTEXT
+                    this.createContext()
                 )
         );
     }
@@ -94,7 +95,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
             this.unmarshallAndCheck(
                 this.node(),
-                this.value()
+                this.createJsonNodeMarshallingValue()
             );
         }
     }
@@ -104,7 +105,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
             this.unmarshallWithTypeAndCheck(
                 this.nodeWithType(),
-                this.value()
+                this.createJsonNodeMarshallingValue()
             );
         }
     }
@@ -120,7 +121,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     @Test
     public final void testMarshall() {
         this.marshallAndCheck(
-            this.value(),
+            this.createJsonNodeMarshallingValue(),
             this.node()
         );
     }
@@ -136,7 +137,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     @Test
     public final void testMarshallWithType() {
         this.marshallWithTypeAndCheck(
-            this.value(),
+            this.createJsonNodeMarshallingValue(),
             this.nodeWithType()
         );
     }
@@ -144,16 +145,16 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     @Test
     public final void testRoundtripMarshallWithTypeFromJsonNodeWithType() {
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
-            final T value = this.value();
+            final T value = this.createJsonNodeMarshallingValue();
 
-            final JsonNode json = this.marshaller()
+            final JsonNode json = this.createJsonMarshaller()
                 .marshallWithType(
                     value,
-                    JSON_NODE_MARSHALL_CONTEXT
+                    this.createContext()
                 );
 
             this.checkEquals(value,
-                JSON_NODE_UNMARSHALL_CONTEXT
+                this.createContext()
                     .unmarshallWithType(json),
                 () -> "roundtrip starting with value failed fromValue: " + value + " -> json: " + json
             );
@@ -165,14 +166,14 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
             final JsonNode json = this.nodeWithType();
 
-            final T value = JSON_NODE_UNMARSHALL_CONTEXT.
+            final T value = this.createContext().
                 unmarshallWithType(json);
 
             this.checkEquals(json,
-                this.marshaller()
+                this.createJsonMarshaller()
                     .marshallWithType(
                         value,
-                        JSON_NODE_MARSHALL_CONTEXT
+                        this.createContext()
                     ),
                 () -> "roundtrip starting with node failed, json: " + json + " -> value:: " + value
             );
@@ -182,16 +183,16 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     @Test
     public final void testRoundtripMarshallWithTypeObjectFromJsonNodeWithType() {
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
-            final T value = this.value();
+            final T value = this.createJsonNodeMarshallingValue();
 
-            final JsonNode json = this.marshaller()
+            final JsonNode json = this.createJsonMarshaller()
                 .marshallWithType(
                     value,
-                    JSON_NODE_MARSHALL_CONTEXT
+                    this.createContext()
                 );
 
             this.checkEquals(value,
-                JSON_NODE_UNMARSHALL_CONTEXT
+                this.createContext()
                     .unmarshallWithType(json),
                 () -> "roundtrip starting with value failed, value: " + value + " -> json: " + json
             );
@@ -200,15 +201,15 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testRoundtripOptional() {
-        final T value = this.value();
+        final T value = this.createJsonNodeMarshallingValue();
         final Optional<T> optional = Optional.of(value);
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT
+        final JsonNode jsonNode = this.createContext()
             .marshallOptional(optional);
 
         this.checkEquals(
             optional,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallOptional(
                     jsonNode,
                     type(value)
@@ -219,15 +220,15 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testRoundtripOptionalWithType() {
-        final T value = this.value();
+        final T value = this.createJsonNodeMarshallingValue();
         final Optional<T> optional = Optional.of(value);
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT
+        final JsonNode jsonNode = this.createContext()
             .marshallOptionalWithType(optional);
 
         this.checkEquals(
             optional,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallOptionalWithType(jsonNode),
             () -> "roundtrip optional: " + optional + " -> json: " + jsonNode
         );
@@ -236,15 +237,15 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     // not final
     @Test
     public void testRoundtripList() {
-        final T value = this.value();
+        final T value = this.createJsonNodeMarshallingValue();
         final List<T> list = List.of(value);
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT
+        final JsonNode jsonNode = this.createContext()
             .marshallCollection(list);
 
         this.checkEquals(
             list,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallList(
                     jsonNode,
                     type(value)
@@ -256,15 +257,15 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     // not final
     @Test
     public void testRoundtripSet() {
-        final T value = this.value();
+        final T value = this.createJsonNodeMarshallingValue();
         final Set<T> set = Set.of(value);
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT
+        final JsonNode jsonNode = this.createContext()
             .marshallCollection(set);
 
         this.checkEquals(
             set,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallSet(
                     jsonNode,
                     type(value)
@@ -275,19 +276,19 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testRoundtripMapStringKey() {
-        final T value = this.value();
+        final T value = this.createJsonNodeMarshallingValue();
 
         final Map<String, T> map = Map.of(
             "key1",
             value
         );
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT
+        final JsonNode jsonNode = this.createContext()
             .marshallMap(map);
 
         this.checkEquals(
             map,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallMap(
                     jsonNode,
                     String.class,
@@ -299,16 +300,16 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testRoundtripMapNonStringKey() {
-        final T value = this.value();
+        final T value = this.createJsonNodeMarshallingValue();
 
         final Map<Integer, T> map = Map.of(123, value);
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT
+        final JsonNode jsonNode = this.createContext()
             .marshallMap(map);
 
         this.checkEquals(
             map,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallMap(
                     jsonNode,
                     Integer.class,
@@ -346,13 +347,13 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testRoundtripTypeList() {
-        final List<T> list = List.of(this.value());
+        final List<T> list = List.of(this.createJsonNodeMarshallingValue());
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(list);
+        final JsonNode jsonNode = this.createContext().marshallCollectionWithType(list);
 
         this.checkEquals(
             list,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallListWithType(jsonNode),
             () -> "roundtrip list: " + list + " -> json: " + jsonNode
         );
@@ -360,26 +361,30 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testRoundtripTypeSet() {
-        final Set<T> set = Set.of(this.value());
+        final Set<T> set = Set.of(this.createJsonNodeMarshallingValue());
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(set);
+        final JsonNode jsonNode = this.createContext()
+            .marshallCollectionWithType(set);
 
         this.checkEquals(
             set,
-            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallSetWithType(jsonNode),
+            this.createContext()
+                .unmarshallSetWithType(jsonNode),
             () -> "roundtrip set: " + set + " -> json: " + jsonNode
         );
     }
 
     @Test
     public final void testRoundtripTypeMap() {
-        final Map<String, T> map = Map.of("key1", this.value());
+        final Map<String, T> map = Map.of("key1", this.createJsonNodeMarshallingValue());
 
-        final JsonNode jsonNode = JSON_NODE_MARSHALL_CONTEXT.marshallMapWithType(map);
+        final JsonNode jsonNode = this.createContext()
+            .marshallMapWithType(map);
 
         this.checkEquals(
             map,
-            JSON_NODE_UNMARSHALL_CONTEXT.unmarshallMapWithType(jsonNode),
+            this.createContext()
+                .unmarshallMapWithType(jsonNode),
             () -> "roundtrip marshall: " + map + " -> json: " + jsonNode
         );
     }
@@ -387,14 +392,10 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     @Test
     public final void testToString() {
         this.toStringAndCheck(
-            this.marshaller(),
+            this.createJsonMarshaller(),
             this.typeName()
         );
     }
-
-    abstract M marshaller();
-
-    abstract T value();
 
     abstract boolean requiresTypeName();
 
@@ -416,26 +417,11 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
         assertThrows(
             reallyThrown,
-            () -> this.marshaller()
+            () -> this.createJsonMarshaller()
                 .unmarshall(
                     node,
-                    JSON_NODE_UNMARSHALL_CONTEXT
+                    this.createContext()
                 )
-        );
-    }
-
-    final void unmarshallAndCheck(final JsonNode node, final T value) {
-        this.unmarshallAndCheck(this.marshaller(), node, value);
-    }
-
-    final void unmarshallAndCheck(final JsonNodeMarshallerBasic<T> marshaller,
-                                  final JsonNode node,
-                                  final T value) {
-        this.unmarshallAndCheck(
-            marshaller,
-            node,
-            JSON_NODE_UNMARSHALL_CONTEXT,
-            value
         );
     }
 
@@ -456,34 +442,16 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
                                           final T value) {
         this.checkEquals(
             value,
-            JSON_NODE_UNMARSHALL_CONTEXT
+            this.createContext()
                 .unmarshallWithType(node),
             () -> "unmarshall failed " + node
-        );
-    }
-
-    final void marshallAndCheck(final T value,
-                                final JsonNode node) {
-        this.marshallAndCheck(this.marshaller(), value, node);
-    }
-
-    final void marshallAndCheck(final JsonNodeMarshallerBasic<T> marshaller,
-                                final T value,
-                                final JsonNode node) {
-        this.checkEquals(
-            node,
-            marshaller.marshall(
-                value,
-                JSON_NODE_MARSHALL_CONTEXT
-            ),
-            () -> "marshall failed " + node
         );
     }
 
     final void marshallWithTypeAndCheck(final T value,
                                         final JsonNode node) {
         this.marshallWithTypeAndCheck(
-            this.marshaller(),
+            this.createJsonMarshaller(),
             value,
             node
         );
@@ -496,7 +464,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
             node,
             marshaller.marshallWithType(
                 value,
-                JSON_NODE_MARSHALL_CONTEXT
+                this.createContext()
             ),
             () -> "marshallWithType failed " + node
         );
@@ -509,5 +477,20 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
             this.typeName(),
             value
         );
+    }
+
+    @Override
+    public final T unmarshall(final JsonNode node,
+                              final JsonNodeUnmarshallContext context) {
+        return context.unmarshall(
+            node,
+            this.jsonNodeMarshallingValueType()
+        );
+    }
+
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }

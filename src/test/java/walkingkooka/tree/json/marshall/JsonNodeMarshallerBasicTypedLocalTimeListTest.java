@@ -26,18 +26,23 @@ import java.time.LocalTime;
 public final class JsonNodeMarshallerBasicTypedLocalTimeListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedLocalTimeList, LocalTimeList> {
 
     @Override
-    JsonNodeMarshallerBasicTypedLocalTimeList marshaller() {
+    public JsonNodeMarshallerBasicTypedLocalTimeList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLocalTimeList.instance();
     }
 
     @Override
-    LocalTimeList value() {
+    public LocalTimeList createJsonNodeMarshallingValue() {
         return LocalTimeList.EMPTY.setElements(
             Lists.of(
                 LocalTime.of(1, 11, 58),
                 LocalTime.of(2, 22, 59)
             )
         );
+    }
+
+    @Override
+    public Class<LocalTimeList> jsonNodeMarshallingValueType() {
+        return LocalTimeList.class;
     }
 
     @Override
@@ -58,11 +63,6 @@ public final class JsonNodeMarshallerBasicTypedLocalTimeListTest extends JsonNod
     @Override
     String typeName() {
         return "local-time-list";
-    }
-
-    @Override
-    Class<LocalTimeList> marshallerType() {
-        return LocalTimeList.class;
     }
 
     @Override

@@ -23,19 +23,24 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedEmailAddressTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedEmailAddress, EmailAddress> {
 
     @Override
-    JsonNodeMarshallerBasicTypedEmailAddress marshaller() {
+    public JsonNodeMarshallerBasicTypedEmailAddress createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedEmailAddress.instance();
     }
 
     @Override
-    EmailAddress value() {
+    public EmailAddress createJsonNodeMarshallingValue() {
         return EmailAddress.parse("user@example.com");
+    }
+
+    @Override
+    public Class<EmailAddress> jsonNodeMarshallingValueType() {
+        return EmailAddress.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -48,11 +53,6 @@ public final class JsonNodeMarshallerBasicTypedEmailAddressTest extends JsonNode
     @Override
     String typeName() {
         return "email-address";
-    }
-
-    @Override
-    Class<EmailAddress> marshallerType() {
-        return EmailAddress.class;
     }
 
     @Override

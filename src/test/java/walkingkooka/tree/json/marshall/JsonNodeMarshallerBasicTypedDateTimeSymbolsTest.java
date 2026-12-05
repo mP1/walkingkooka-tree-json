@@ -28,12 +28,12 @@ import java.util.stream.Collectors;
 public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDateTimeSymbols, DateTimeSymbols> {
 
     @Override
-    JsonNodeMarshallerBasicTypedDateTimeSymbols marshaller() {
+    public JsonNodeMarshallerBasicTypedDateTimeSymbols createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedDateTimeSymbols.instance();
     }
 
     @Override
-    DateTimeSymbols value() {
+    public DateTimeSymbols createJsonNodeMarshallingValue() {
         return DateTimeSymbols.fromDateFormatSymbols(
             new DateFormatSymbols(
                 Locale.forLanguageTag("EN-AU")
@@ -42,8 +42,13 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonN
     }
 
     @Override
+    public Class<DateTimeSymbols> jsonNodeMarshallingValueType() {
+        return DateTimeSymbols.class;
+    }
+
+    @Override
     JsonNode node() {
-        final DateTimeSymbols symbols = this.value();
+        final DateTimeSymbols symbols = this.createJsonNodeMarshallingValue();
 
         return JsonNode.object()
             .set(JsonNodeMarshallerBasicTypedDateTimeSymbols.AMPMS_PROPERTY, jsonArray(symbols.ampms()))
@@ -70,11 +75,6 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonN
     @Override
     String typeName() {
         return "date-time-symbols";
-    }
-
-    @Override
-    Class<DateTimeSymbols> marshallerType() {
-        return DateTimeSymbols.class;
     }
 
     @Override

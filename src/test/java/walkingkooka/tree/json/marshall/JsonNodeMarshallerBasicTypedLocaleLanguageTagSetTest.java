@@ -44,13 +44,18 @@ public final class JsonNodeMarshallerBasicTypedLocaleLanguageTagSetTest extends 
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedLocaleLanguageTagSet marshaller() {
+    public JsonNodeMarshallerBasicTypedLocaleLanguageTagSet createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLocaleLanguageTagSet.instance();
     }
 
     @Override
-    LocaleLanguageTagSet value() {
+    public LocaleLanguageTagSet createJsonNodeMarshallingValue() {
         return LocaleLanguageTagSet.parse("en-AU,en-NZ");
+    }
+
+    @Override
+    public Class<LocaleLanguageTagSet> jsonNodeMarshallingValueType() {
+        return LocaleLanguageTagSet.class;
     }
 
     @Override
@@ -66,11 +71,6 @@ public final class JsonNodeMarshallerBasicTypedLocaleLanguageTagSetTest extends 
     @Override
     String typeName() {
         return "locale-language-tag-set";
-    }
-
-    @Override
-    Class<LocaleLanguageTagSet> marshallerType() {
-        return LocaleLanguageTagSet.class;
     }
 
     @Override

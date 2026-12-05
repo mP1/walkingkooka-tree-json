@@ -51,15 +51,20 @@ public final class JsonNodeMarshallerBasicTypedCurrencyListTest extends JsonNode
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCurrencyList marshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyList.instance();
     }
 
     @Override
-    CurrencyList value() {
+    public CurrencyList createJsonNodeMarshallingValue() {
         return CurrencyList.fromStringLikeList(
             CsvStringList.parse("AUD,NZD")
         );
+    }
+
+    @Override
+    public Class<CurrencyList> jsonNodeMarshallingValueType() {
+        return CurrencyList.class;
     }
 
     @Override
@@ -75,11 +80,6 @@ public final class JsonNodeMarshallerBasicTypedCurrencyListTest extends JsonNode
     @Override
     String typeName() {
         return "currency-list";
-    }
-
-    @Override
-    Class<CurrencyList> marshallerType() {
-        return CurrencyList.class;
     }
 
     @Override

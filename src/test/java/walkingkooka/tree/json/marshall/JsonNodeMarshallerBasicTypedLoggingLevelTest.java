@@ -23,13 +23,18 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedLoggingLevelTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedLoggingLevel, LoggingLevel> {
 
     @Override
-    JsonNodeMarshallerBasicTypedLoggingLevel marshaller() {
+    public JsonNodeMarshallerBasicTypedLoggingLevel createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLoggingLevel.instance();
     }
 
     @Override
-    LoggingLevel value() {
+    public LoggingLevel createJsonNodeMarshallingValue() {
         return LoggingLevel.DEBUG;
+    }
+
+    @Override
+    public Class<LoggingLevel> jsonNodeMarshallingValueType() {
+        return LoggingLevel.class;
     }
 
     @Override
@@ -45,11 +50,6 @@ public final class JsonNodeMarshallerBasicTypedLoggingLevelTest extends JsonNode
     @Override
     String typeName() {
         return "logging-level";
-    }
-
-    @Override
-    Class<LoggingLevel> marshallerType() {
-        return LoggingLevel.class;
     }
 
     @Override

@@ -24,13 +24,18 @@ import java.nio.charset.Charset;
 public final class JsonNodeMarshallerBasicTypedCharsetTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedCharset, Charset> {
 
     @Override
-    JsonNodeMarshallerBasicTypedCharset marshaller() {
+    public JsonNodeMarshallerBasicTypedCharset createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCharset.instance();
     }
 
     @Override
-    Charset value() {
+    public Charset createJsonNodeMarshallingValue() {
         return CHARSET;
+    }
+
+    @Override
+    public Class<Charset> jsonNodeMarshallingValueType() {
+        return Charset.class;
     }
 
     @Override
@@ -46,11 +51,6 @@ public final class JsonNodeMarshallerBasicTypedCharsetTest extends JsonNodeMarsh
     @Override
     String typeName() {
         return "charset";
-    }
-
-    @Override
-    Class<Charset> marshallerType() {
-        return Charset.class;
     }
 
     @Override

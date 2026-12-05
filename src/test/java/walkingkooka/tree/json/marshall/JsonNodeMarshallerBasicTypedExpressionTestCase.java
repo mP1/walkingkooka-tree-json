@@ -30,7 +30,7 @@ public abstract class JsonNodeMarshallerBasicTypedExpressionTestCase<M extends J
 
     @Test
     public final void testRoundtrip() {
-        final E expression = this.value();
+        final E expression = this.createJsonNodeMarshallingValue();
         final JsonNode json = JSON_NODE_MARSHALL_CONTEXT
             .marshall(expression);
         this.unmarshallAndCheck(json, expression);

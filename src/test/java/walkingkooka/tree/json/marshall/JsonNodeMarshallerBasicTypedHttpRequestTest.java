@@ -31,12 +31,12 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedHttpRequestTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedHttpRequest, HttpRequest> {
 
     @Override
-    JsonNodeMarshallerBasicTypedHttpRequest marshaller() {
+    public JsonNodeMarshallerBasicTypedHttpRequest createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedHttpRequest.instance();
     }
 
     @Override
-    HttpRequest value() {
+    public HttpRequest createJsonNodeMarshallingValue() {
         return HttpRequests.value(
             HttpTransport.SECURED,
             HttpMethod.POST,
@@ -50,9 +50,14 @@ public final class JsonNodeMarshallerBasicTypedHttpRequestTest extends JsonNodeM
     }
 
     @Override
+    public Class<HttpRequest> jsonNodeMarshallingValueType() {
+        return HttpRequest.class;
+    }
+
+    @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value().toString()
+            this.createJsonNodeMarshallingValue().toString()
         );
     }
 
@@ -64,11 +69,6 @@ public final class JsonNodeMarshallerBasicTypedHttpRequestTest extends JsonNodeM
     @Override
     String typeName() {
         return "http-request";
-    }
-
-    @Override
-    Class<HttpRequest> marshallerType() {
-        return HttpRequest.class;
     }
 
     @Override

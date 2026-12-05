@@ -26,18 +26,23 @@ import java.time.LocalDate;
 public final class JsonNodeMarshallerBasicTypedLocalDateListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedLocalDateList, LocalDateList> {
 
     @Override
-    JsonNodeMarshallerBasicTypedLocalDateList marshaller() {
+    public JsonNodeMarshallerBasicTypedLocalDateList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLocalDateList.instance();
     }
 
     @Override
-    LocalDateList value() {
+    public LocalDateList createJsonNodeMarshallingValue() {
         return LocalDateList.EMPTY.setElements(
             Lists.of(
                 LocalDate.of(1999, 1, 1),
                 LocalDate.of(2000, 2, 2)
             )
         );
+    }
+
+    @Override
+    public Class<LocalDateList> jsonNodeMarshallingValueType() {
+        return LocalDateList.class;
     }
 
     @Override
@@ -58,11 +63,6 @@ public final class JsonNodeMarshallerBasicTypedLocalDateListTest extends JsonNod
     @Override
     String typeName() {
         return "local-date-list";
-    }
-
-    @Override
-    Class<LocalDateList> marshallerType() {
-        return LocalDateList.class;
     }
 
     @Override

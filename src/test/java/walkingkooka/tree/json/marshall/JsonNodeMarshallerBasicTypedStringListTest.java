@@ -23,15 +23,20 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedStringListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedStringList, StringList> {
 
     @Override
-    JsonNodeMarshallerBasicTypedStringList marshaller() {
+    public JsonNodeMarshallerBasicTypedStringList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedStringList.instance();
     }
 
     @Override
-    StringList value() {
+    public StringList createJsonNodeMarshallingValue() {
         return StringList.EMPTY.concat("111")
             .concat("\"222\"")
             .concat(null);
+    }
+
+    @Override
+    public Class<StringList> jsonNodeMarshallingValueType() {
+        return StringList.class;
     }
 
     @Override
@@ -50,11 +55,6 @@ public final class JsonNodeMarshallerBasicTypedStringListTest extends JsonNodeMa
     @Override
     String typeName() {
         return "string-list";
-    }
-
-    @Override
-    Class<StringList> marshallerType() {
-        return StringList.class;
     }
 
     @Override

@@ -81,13 +81,18 @@ public final class JsonNodeMarshallerBasicTypedExpressionValueExpressionTest ext
 
     @SuppressWarnings("unchecked")
     @Override
-    JsonNodeMarshallerBasicTypedExpressionValueExpression marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionValueExpression createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionValueExpression.instance();
     }
 
     @Override
-    ValueExpression<?> value() {
+    public ValueExpression<?> createJsonNodeMarshallingValue() {
         return Expression.value("1234");
+    }
+
+    @Override
+    public Class<ValueExpression<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(ValueExpression.class);
     }
 
     @Override
@@ -98,11 +103,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionValueExpressionTest ext
     @Override
     String typeName() {
         return "value-expression";
-    }
-
-    @Override
-    Class<ValueExpression<?>> marshallerType() {
-        return Cast.to(ValueExpression.class);
     }
 
     @Override

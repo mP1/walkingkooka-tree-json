@@ -66,13 +66,18 @@ public final class JsonNodeMarshallerBasicTypedExpressionReferenceExpressionTest
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionReferenceExpression marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionReferenceExpression createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionReferenceExpression.instance();
     }
 
     @Override
-    ReferenceExpression value() {
+    public ReferenceExpression createJsonNodeMarshallingValue() {
         return Expression.reference(REFERENCE);
+    }
+
+    @Override
+    public Class<ReferenceExpression> jsonNodeMarshallingValueType() {
+        return ReferenceExpression.class;
     }
 
     @Override
@@ -83,11 +88,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionReferenceExpressionTest
     @Override
     String typeName() {
         return "reference-expression";
-    }
-
-    @Override
-    Class<ReferenceExpression> marshallerType() {
-        return ReferenceExpression.class;
     }
 
     @Override

@@ -23,18 +23,23 @@ import walkingkooka.tree.json.JsonPropertyName;
 public final class JsonMarshallerBasicTypedJsonNodePropertyNameTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonMarshallerBasicTypedJsonNodePropertyName, JsonPropertyName> {
 
     @Override
-    JsonMarshallerBasicTypedJsonNodePropertyName marshaller() {
+    public JsonMarshallerBasicTypedJsonNodePropertyName createJsonMarshaller() {
         return JsonMarshallerBasicTypedJsonNodePropertyName.instance();
     }
 
     @Override
-    JsonPropertyName value() {
+    public JsonPropertyName createJsonNodeMarshallingValue() {
         return JsonPropertyName.with("prop-1");
     }
 
     @Override
+    public Class<JsonPropertyName> jsonNodeMarshallingValueType() {
+        return JsonPropertyName.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().toString());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().toString());
     }
 
     @Override
@@ -45,11 +50,6 @@ public final class JsonMarshallerBasicTypedJsonNodePropertyNameTest extends Json
     @Override
     String typeName() {
         return "json-property-name";
-    }
-
-    @Override
-    Class<JsonPropertyName> marshallerType() {
-        return JsonPropertyName.class;
     }
 
     @Override

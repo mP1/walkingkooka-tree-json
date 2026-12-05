@@ -394,13 +394,18 @@ public final class JsonNodeMarshallerBasicTypedNodeSelectorTest extends JsonNode
     // helpers..........................................................................................................
 
     @Override
-    JsonNodeMarshallerBasicTypedNodeSelector marshaller() {
+    public JsonNodeMarshallerBasicTypedNodeSelector createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNodeSelector.instance();
     }
 
     @Override
-    NodeSelector<TestNode, StringName, StringName, Object> value() {
+    public NodeSelector<TestNode, StringName, StringName, Object> createJsonNodeMarshallingValue() {
         return TestNode.relativeNodeSelector().self();
+    }
+
+    @Override
+    public Class<NodeSelector<?, ?, ?, ?>> jsonNodeMarshallingValueType() {
+        return Cast.to(NodeSelector.class);
     }
 
     @Override
@@ -429,11 +434,6 @@ public final class JsonNodeMarshallerBasicTypedNodeSelectorTest extends JsonNode
     @Override
     String typeName() {
         return "node-selector";
-    }
-
-    @Override
-    Class<NodeSelector<?, ?, ?, ?>> marshallerType() {
-        return Cast.to(NodeSelector.class);
     }
 
     @Override

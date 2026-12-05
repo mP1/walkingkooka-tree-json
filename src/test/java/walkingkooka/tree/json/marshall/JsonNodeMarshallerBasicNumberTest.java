@@ -57,13 +57,18 @@ public final class JsonNodeMarshallerBasicNumberTest extends JsonNodeMarshallerB
     }
 
     @Override
-    JsonNodeMarshallerBasicNumber marshaller() {
+    public JsonNodeMarshallerBasicNumber createJsonMarshaller() {
         return JsonNodeMarshallerBasicNumber.instance();
     }
 
     @Override
-    Double value() {
+    public Double createJsonNodeMarshallingValue() {
         return 123.0;
+    }
+
+    @Override
+    public Class<Number> jsonNodeMarshallingValueType() {
+        return Number.class;
     }
 
     @Override
@@ -73,7 +78,7 @@ public final class JsonNodeMarshallerBasicNumberTest extends JsonNodeMarshallerB
 
     @Override
     JsonNode node() {
-        return JsonNode.number(this.value());
+        return JsonNode.number(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -84,11 +89,6 @@ public final class JsonNodeMarshallerBasicNumberTest extends JsonNodeMarshallerB
     @Override
     String typeName() {
         return "number";
-    }
-
-    @Override
-    Class<Number> marshallerType() {
-        return Number.class;
     }
 
     @Override

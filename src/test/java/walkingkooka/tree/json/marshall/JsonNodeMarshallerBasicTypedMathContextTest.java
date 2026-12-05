@@ -116,13 +116,18 @@ public final class JsonNodeMarshallerBasicTypedMathContextTest extends JsonNodeM
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedMathContext marshaller() {
+    public JsonNodeMarshallerBasicTypedMathContext createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedMathContext.instance();
     }
 
     @Override
-    MathContext value() {
+    public MathContext createJsonNodeMarshallingValue() {
         return new MathContext(5, RoundingMode.FLOOR);
+    }
+
+    @Override
+    public Class<MathContext> jsonNodeMarshallingValueType() {
+        return MathContext.class;
     }
 
     @Override
@@ -138,11 +143,6 @@ public final class JsonNodeMarshallerBasicTypedMathContextTest extends JsonNodeM
     @Override
     String typeName() {
         return "math-context";
-    }
-
-    @Override
-    Class<MathContext> marshallerType() {
-        return MathContext.class;
     }
 
     @Override

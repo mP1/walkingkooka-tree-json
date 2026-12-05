@@ -24,18 +24,23 @@ import java.math.BigDecimal;
 public final class JsonNodeMarshallerBasicTypedBigDecimalTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedBigDecimal, BigDecimal> {
 
     @Override
-    JsonNodeMarshallerBasicTypedBigDecimal marshaller() {
+    public JsonNodeMarshallerBasicTypedBigDecimal createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedBigDecimal.instance();
     }
 
     @Override
-    BigDecimal value() {
+    public BigDecimal createJsonNodeMarshallingValue() {
         return new BigDecimal("123.45");
     }
 
     @Override
+    public Class<BigDecimal> jsonNodeMarshallingValueType() {
+        return BigDecimal.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().toString());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().toString());
     }
 
     @Override
@@ -46,11 +51,6 @@ public final class JsonNodeMarshallerBasicTypedBigDecimalTest extends JsonNodeMa
     @Override
     String typeName() {
         return "big-decimal";
-    }
-
-    @Override
-    Class<BigDecimal> marshallerType() {
-        return BigDecimal.class;
     }
 
     @Override

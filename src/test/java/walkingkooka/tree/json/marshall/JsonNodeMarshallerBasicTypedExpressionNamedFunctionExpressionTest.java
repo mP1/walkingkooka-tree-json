@@ -50,17 +50,22 @@ public final class JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression.instance();
     }
 
     private final static String FUNCTION_NAME = "function123";
 
     @Override
-    NamedFunctionExpression value() {
+    public NamedFunctionExpression createJsonNodeMarshallingValue() {
         return Expression.namedFunction(
             ExpressionFunctionName.with(FUNCTION_NAME)
         );
+    }
+
+    @Override
+    public Class<NamedFunctionExpression> jsonNodeMarshallingValueType() {
+        return NamedFunctionExpression.class;
     }
 
     @Override
@@ -71,11 +76,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression
     @Override
     String typeName() {
         return "named-function-expression";
-    }
-
-    @Override
-    Class<NamedFunctionExpression> marshallerType() {
-        return NamedFunctionExpression.class;
     }
 
     @Override

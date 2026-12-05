@@ -31,18 +31,23 @@ public final class JsonNodeMarshallerBasicTypedCurrencyExchangeTest extends Json
             JsonNodeMarshallerBasicTypedCurrencyExchange.instance(),
             JsonNode.string(CURRENCY_EXCHANGE),
             JsonNodeUnmarshallContexts.fake(),
-            this.value()
+            this.createJsonNodeMarshallingValue()
         );
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCurrencyExchange marshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyExchange createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyExchange.instance();
     }
 
     @Override
-    CurrencyExchange value() {
+    public CurrencyExchange createJsonNodeMarshallingValue() {
         return CurrencyExchange.parse(CURRENCY_EXCHANGE);
+    }
+
+    @Override
+    public Class<CurrencyExchange> jsonNodeMarshallingValueType() {
+        return CurrencyExchange.class;
     }
 
     @Override
@@ -58,11 +63,6 @@ public final class JsonNodeMarshallerBasicTypedCurrencyExchangeTest extends Json
     @Override
     String typeName() {
         return "currency-exchange";
-    }
-
-    @Override
-    Class<CurrencyExchange> marshallerType() {
-        return CurrencyExchange.class;
     }
 
     @Override

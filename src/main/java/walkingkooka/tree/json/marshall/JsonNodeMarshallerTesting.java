@@ -17,5 +17,33 @@
 
 package walkingkooka.tree.json.marshall;
 
+import walkingkooka.tree.json.JsonNode;
+
 public interface JsonNodeMarshallerTesting extends JsonNodeMarshallUnmarshallContextTesting {
+
+    default <T, C extends JsonNodeMarshallContext> void marshallAndCheck(final JsonNodeMarshaller<T, C> marshaller,
+                                                                         final T value,
+                                                                         final C context,
+                                                                         final String expected) {
+        this.marshallAndCheck(
+            marshaller,
+            value,
+            context,
+            JsonNode.parse(expected)
+        );
+    }
+
+    default <T, C extends JsonNodeMarshallContext> void marshallAndCheck(final JsonNodeMarshaller<T, C> marshaller,
+                                                                         final T value,
+                                                                         final C context,
+                                                                         final JsonNode expected) {
+        this.checkEquals(
+            expected,
+            marshaller.marshall(
+                value,
+                context
+            ),
+            () -> String.valueOf(value)
+        );
+    }
 }

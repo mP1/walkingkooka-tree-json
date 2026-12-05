@@ -83,18 +83,23 @@ public final class JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpressio
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpression marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpression createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpression.instance();
     }
 
     private final static String FUNCTION_NAME = "function123";
 
     @Override
-    LambdaFunctionExpression value() {
+    public LambdaFunctionExpression createJsonNodeMarshallingValue() {
         return Expression.lambdaFunction(
             PARAMETERS,
             BODY
         );
+    }
+
+    @Override
+    public Class<LambdaFunctionExpression> jsonNodeMarshallingValueType() {
+        return LambdaFunctionExpression.class;
     }
 
     @Override
@@ -109,11 +114,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpressio
     @Override
     String typeName() {
         return "lambda-function-expression";
-    }
-
-    @Override
-    Class<LambdaFunctionExpression> marshallerType() {
-        return LambdaFunctionExpression.class;
     }
 
     @Override

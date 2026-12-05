@@ -55,18 +55,23 @@ public final class JsonNodeMarshallerBasicTypedNumberLongTest extends JsonNodeMa
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedNumberLong marshaller() {
+    public JsonNodeMarshallerBasicTypedNumberLong createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberLong.instance();
     }
 
     @Override
-    Long value() {
+    public Long createJsonNodeMarshallingValue() {
         return 123L;
     }
 
     @Override
+    public Class<Long> jsonNodeMarshallingValueType() {
+        return Long.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(Long.toString(this.value()));
+        return JsonNode.string(Long.toString(this.createJsonNodeMarshallingValue()));
     }
 
     @Override
@@ -77,11 +82,6 @@ public final class JsonNodeMarshallerBasicTypedNumberLongTest extends JsonNodeMa
     @Override
     String typeName() {
         return "long";
-    }
-
-    @Override
-    Class<Long> marshallerType() {
-        return Long.class;
     }
 
     @Override

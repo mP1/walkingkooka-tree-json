@@ -43,13 +43,18 @@ public final class JsonNodeMarshallerBasicBooleanTest extends JsonNodeMarshaller
     }
 
     @Override
-    JsonNodeMarshallerBasicBoolean marshaller() {
+    public JsonNodeMarshallerBasicBoolean createJsonMarshaller() {
         return JsonNodeMarshallerBasicBoolean.instance();
     }
 
     @Override
-    Boolean value() {
+    public Boolean createJsonNodeMarshallingValue() {
         return true;
+    }
+
+    @Override
+    public Class<Boolean> jsonNodeMarshallingValueType() {
+        return Boolean.class;
     }
 
     @Override
@@ -59,7 +64,7 @@ public final class JsonNodeMarshallerBasicBooleanTest extends JsonNodeMarshaller
 
     @Override
     JsonNode node() {
-        return JsonNode.booleanNode(this.value());
+        return JsonNode.booleanNode(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -70,11 +75,6 @@ public final class JsonNodeMarshallerBasicBooleanTest extends JsonNodeMarshaller
     @Override
     String typeName() {
         return "boolean";
-    }
-
-    @Override
-    Class<Boolean> marshallerType() {
-        return Boolean.class;
     }
 
     @Override

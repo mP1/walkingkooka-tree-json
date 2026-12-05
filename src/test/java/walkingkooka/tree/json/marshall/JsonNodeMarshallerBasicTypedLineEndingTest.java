@@ -23,13 +23,18 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedLineEndingTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedLineEnding, LineEnding> {
 
     @Override
-    JsonNodeMarshallerBasicTypedLineEnding marshaller() {
+    public JsonNodeMarshallerBasicTypedLineEnding createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLineEnding.instance();
     }
 
     @Override
-    LineEnding value() {
+    public LineEnding createJsonNodeMarshallingValue() {
         return LineEnding.NL;
+    }
+
+    @Override
+    public Class<LineEnding> jsonNodeMarshallingValueType() {
+        return LineEnding.class;
     }
 
     @Override
@@ -45,11 +50,6 @@ public final class JsonNodeMarshallerBasicTypedLineEndingTest extends JsonNodeMa
     @Override
     String typeName() {
         return "line-ending";
-    }
-
-    @Override
-    Class<LineEnding> marshallerType() {
-        return LineEnding.class;
     }
 
     @Override

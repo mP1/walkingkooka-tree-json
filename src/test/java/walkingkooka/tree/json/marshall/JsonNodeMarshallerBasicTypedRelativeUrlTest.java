@@ -24,19 +24,24 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedRelativeUrlTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedRelativeUrl, RelativeUrl> {
 
     @Override
-    JsonNodeMarshallerBasicTypedRelativeUrl marshaller() {
+    public JsonNodeMarshallerBasicTypedRelativeUrl createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedRelativeUrl.instance();
     }
 
     @Override
-    RelativeUrl value() {
+    public RelativeUrl createJsonNodeMarshallingValue() {
         return Url.parseRelative("/path1?a=1");
+    }
+
+    @Override
+    public Class<RelativeUrl> jsonNodeMarshallingValueType() {
+        return RelativeUrl.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -49,11 +54,6 @@ public final class JsonNodeMarshallerBasicTypedRelativeUrlTest extends JsonNodeM
     @Override
     String typeName() {
         return "relative-url";
-    }
-
-    @Override
-    Class<RelativeUrl> marshallerType() {
-        return RelativeUrl.class;
     }
 
     @Override

@@ -77,12 +77,12 @@ public final class JsonNodeMarshallerBasicTypedCollectionSetTest extends JsonNod
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCollectionSet marshaller() {
+    public JsonNodeMarshallerBasicTypedCollectionSet createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCollectionSet.instance();
     }
 
     @Override
-    Set<?> value() {
+    public Set<?> createJsonNodeMarshallingValue() {
         return Sets.of(
             null,
             true,
@@ -90,6 +90,11 @@ public final class JsonNodeMarshallerBasicTypedCollectionSetTest extends JsonNod
             "abc123",
             TestJsonNodeValue.with("test-TestJsonNodeValue-a1")
         );
+    }
+
+    @Override
+    public Class<Set<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(Set.class);
     }
 
     @Override
@@ -115,11 +120,6 @@ public final class JsonNodeMarshallerBasicTypedCollectionSetTest extends JsonNod
     @Override
     String typeName() {
         return "set";
-    }
-
-    @Override
-    Class<Set<?>> marshallerType() {
-        return Cast.to(Set.class);
     }
 
     @Override

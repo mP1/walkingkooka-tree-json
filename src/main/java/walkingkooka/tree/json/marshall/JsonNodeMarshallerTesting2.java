@@ -17,7 +17,67 @@
 
 package walkingkooka.tree.json.marshall;
 
-public interface JsonNodeMarshallerTesting2<V, C extends JsonNodeMarshallContext> extends JsonNodeMarshallerTesting {
+import org.junit.jupiter.api.Test;
+import walkingkooka.tree.json.JsonNode;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public interface JsonNodeMarshallerTesting2<M extends JsonNodeMarshaller<V, C>, V, C extends JsonNodeMarshallContext>
+    extends JsonNodeMarshallerTesting {
+
+    @Test
+    default void testMarshallWithNullContextFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createJsonMarshaller()
+                .marshall(
+                    this.createJsonNodeMarshallingValue(),
+                    null
+                )
+        );
+    }
+
+    default void marshallAndCheck(final V value,
+                                  final String expected) {
+        this.marshallAndCheck(
+            value,
+            JsonNode.parse(expected)
+        );
+    }
+
+    default void marshallAndCheck(final V value,
+                                  final JsonNode node) {
+        this.marshallAndCheck(
+            this.createJsonMarshaller(),
+            value,
+            node
+        );
+    }
+
+    default void marshallAndCheck(final M marshaller,
+                                  final V value,
+                                  final String expected) {
+        this.marshallAndCheck(
+            marshaller,
+            value,
+            JsonNode.parse(expected)
+        );
+    }
+
+    default void marshallAndCheck(final M marshaller,
+                                  final V value,
+                                  final JsonNode node) {
+        this.checkEquals(
+            node,
+            marshaller.marshall(
+                value,
+                this.createContext()
+            ),
+            () -> "marshall failed " + node
+        );
+    }
+
+    M createJsonMarshaller();
 
     V createJsonNodeMarshallingValue();
 

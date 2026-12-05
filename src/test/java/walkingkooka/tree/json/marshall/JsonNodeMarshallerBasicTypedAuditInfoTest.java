@@ -29,18 +29,18 @@ public final class JsonNodeMarshallerBasicTypedAuditInfoTest extends JsonNodeMar
     @Test
     public void testMarshall2() {
         this.marshallAndCheck(
-            this.value(),
+            this.createJsonNodeMarshallingValue(),
             this.node()
         );
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedAuditInfo marshaller() {
+    public JsonNodeMarshallerBasicTypedAuditInfo createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedAuditInfo.instance();
     }
 
     @Override
-    AuditInfo value() {
+    public AuditInfo createJsonNodeMarshallingValue() {
         return AuditInfo.with(
             EmailAddress.parse("created-by@example.com"),
             LocalDateTime.of(
@@ -64,6 +64,11 @@ public final class JsonNodeMarshallerBasicTypedAuditInfoTest extends JsonNodeMar
     }
 
     @Override
+    public Class<AuditInfo> jsonNodeMarshallingValueType() {
+        return AuditInfo.class;
+    }
+
+    @Override
     JsonNode node() {
         return JsonNode.parse(
             "{\n" +
@@ -83,11 +88,6 @@ public final class JsonNodeMarshallerBasicTypedAuditInfoTest extends JsonNodeMar
     @Override
     String typeName() {
         return "audit-info";
-    }
-
-    @Override
-    Class<AuditInfo> marshallerType() {
-        return AuditInfo.class;
     }
 
     @Override

@@ -28,13 +28,18 @@ public final class JsonNodeMarshallerBasicTypedBinaryTest extends JsonNodeMarsha
     private final static byte[] BYTES = "abc123".getBytes(Charset.defaultCharset());
 
     @Override
-    JsonNodeMarshallerBasicTypedBinary marshaller() {
+    public JsonNodeMarshallerBasicTypedBinary createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedBinary.instance();
     }
 
     @Override
-    Binary value() {
+    public Binary createJsonNodeMarshallingValue() {
         return Binary.with(BYTES);
+    }
+
+    @Override
+    public Class<Binary> jsonNodeMarshallingValueType() {
+        return Binary.class;
     }
 
     @Override
@@ -53,11 +58,6 @@ public final class JsonNodeMarshallerBasicTypedBinaryTest extends JsonNodeMarsha
     @Override
     String typeName() {
         return "binary";
-    }
-
-    @Override
-    Class<Binary> marshallerType() {
-        return Binary.class;
     }
 
     @Override

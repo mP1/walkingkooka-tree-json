@@ -33,15 +33,20 @@ public final class JsonNodeMarshallerBasicTypedTsvStringListTest extends JsonNod
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedTsvStringList marshaller() {
+    public JsonNodeMarshallerBasicTypedTsvStringList createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedTsvStringList.instance();
     }
 
     @Override
-    TsvStringList value() {
+    public TsvStringList createJsonNodeMarshallingValue() {
         return TsvStringList.EMPTY.concat("abc")
             .concat("123\t")
             .concat("\"Hello\r\n\"");
+    }
+
+    @Override
+    public Class<TsvStringList> jsonNodeMarshallingValueType() {
+        return TsvStringList.class;
     }
 
     @Override
@@ -57,11 +62,6 @@ public final class JsonNodeMarshallerBasicTypedTsvStringListTest extends JsonNod
     @Override
     String typeName() {
         return "tsv-string-list";
-    }
-
-    @Override
-    Class<TsvStringList> marshallerType() {
-        return TsvStringList.class;
     }
 
     @Override

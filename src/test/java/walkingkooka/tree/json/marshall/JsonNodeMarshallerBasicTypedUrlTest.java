@@ -64,19 +64,24 @@ public final class JsonNodeMarshallerBasicTypedUrlTest extends JsonNodeMarshalle
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedUrl marshaller() {
+    public JsonNodeMarshallerBasicTypedUrl createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedUrl.instance();
     }
 
     @Override
-    Url value() {
+    public Url createJsonNodeMarshallingValue() {
         return Url.parse("https://@example.com?a=1");
+    }
+
+    @Override
+    public Class<Url> jsonNodeMarshallingValueType() {
+        return Url.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .text()
         );
     }
@@ -89,11 +94,6 @@ public final class JsonNodeMarshallerBasicTypedUrlTest extends JsonNodeMarshalle
     @Override
     String typeName() {
         return "url";
-    }
-
-    @Override
-    Class<Url> marshallerType() {
-        return Url.class;
     }
 
     @Override

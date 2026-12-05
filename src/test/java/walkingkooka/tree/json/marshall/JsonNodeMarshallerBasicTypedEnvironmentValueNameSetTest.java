@@ -24,12 +24,12 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameSetTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedEnvironmentValueNameSet, EnvironmentValueNameSet> {
 
     @Override
-    JsonNodeMarshallerBasicTypedEnvironmentValueNameSet marshaller() {
+    public JsonNodeMarshallerBasicTypedEnvironmentValueNameSet createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedEnvironmentValueNameSet.instance();
     }
 
     @Override
-    EnvironmentValueNameSet value() {
+    public EnvironmentValueNameSet createJsonNodeMarshallingValue() {
         return EnvironmentValueNameSet.EMPTY.concat(
             EnvironmentValueName.LINE_ENDING
         ).concat(
@@ -37,6 +37,11 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameSetTest exten
         ).concat(
             EnvironmentValueName.USER
         );
+    }
+
+    @Override
+    public Class<EnvironmentValueNameSet> jsonNodeMarshallingValueType() {
+        return EnvironmentValueNameSet.class;
     }
 
     @Override
@@ -52,11 +57,6 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameSetTest exten
     @Override
     String typeName() {
         return "environment-value-name-set";
-    }
-
-    @Override
-    Class<EnvironmentValueNameSet> marshallerType() {
-        return EnvironmentValueNameSet.class;
     }
 
     @Override

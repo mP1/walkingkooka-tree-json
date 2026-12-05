@@ -63,18 +63,23 @@ public final class JsonNodeMarshallerBasicTypedExpressionNumberKindTest extends 
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedExpressionNumberKind marshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionNumberKind createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionNumberKind.instance();
     }
 
     @Override
-    ExpressionNumberKind value() {
+    public ExpressionNumberKind createJsonNodeMarshallingValue() {
         return ExpressionNumberKind.BIG_DECIMAL;
     }
 
     @Override
+    public Class<ExpressionNumberKind> jsonNodeMarshallingValueType() {
+        return ExpressionNumberKind.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().name());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().name());
     }
 
     @Override
@@ -85,11 +90,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionNumberKindTest extends 
     @Override
     String typeName() {
         return "expression-number-kind";
-    }
-
-    @Override
-    Class<ExpressionNumberKind> marshallerType() {
-        return ExpressionNumberKind.class;
     }
 
     @Override

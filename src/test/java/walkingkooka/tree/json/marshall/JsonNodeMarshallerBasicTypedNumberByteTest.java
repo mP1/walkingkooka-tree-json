@@ -34,18 +34,23 @@ public final class JsonNodeMarshallerBasicTypedNumberByteTest extends JsonNodeMa
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedNumberByte marshaller() {
+    public JsonNodeMarshallerBasicTypedNumberByte createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberByte.instance();
     }
 
     @Override
-    Byte value() {
+    public Byte createJsonNodeMarshallingValue() {
         return 123;
     }
 
     @Override
+    public Class<Byte> jsonNodeMarshallingValueType() {
+        return Byte.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.number(this.value());
+        return JsonNode.number(this.createJsonNodeMarshallingValue());
     }
 
     @Override
@@ -56,11 +61,6 @@ public final class JsonNodeMarshallerBasicTypedNumberByteTest extends JsonNodeMa
     @Override
     String typeName() {
         return "byte";
-    }
-
-    @Override
-    Class<Byte> marshallerType() {
-        return Byte.class;
     }
 
     @Override

@@ -61,18 +61,23 @@ public final class JsonNodeMarshallerBasicTypedCharacterTest extends JsonNodeMar
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCharacter marshaller() {
+    public JsonNodeMarshallerBasicTypedCharacter createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCharacter.instance();
     }
 
     @Override
-    Character value() {
+    public Character createJsonNodeMarshallingValue() {
         return 'Q';
     }
 
     @Override
+    public Class<Character> jsonNodeMarshallingValueType() {
+        return Character.class;
+    }
+
+    @Override
     JsonNode node() {
-        return JsonNode.string(this.value().toString());
+        return JsonNode.string(this.createJsonNodeMarshallingValue().toString());
     }
 
     @Override
@@ -83,11 +88,6 @@ public final class JsonNodeMarshallerBasicTypedCharacterTest extends JsonNodeMar
     @Override
     String typeName() {
         return "character";
-    }
-
-    @Override
-    Class<Character> marshallerType() {
-        return Character.class;
     }
 
     @Override

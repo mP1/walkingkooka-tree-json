@@ -27,12 +27,12 @@ import java.util.Optional;
 public final class JsonNodeMarshallerBasicTypedMediaTypeTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedMediaType, MediaType> {
 
     @Override
-    JsonNodeMarshallerBasicTypedMediaType marshaller() {
+    public JsonNodeMarshallerBasicTypedMediaType createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedMediaType.instance();
     }
 
     @Override
-    MediaType value() {
+    public MediaType createJsonNodeMarshallingValue() {
         return MediaType.APPLICATION_JAVASCRIPT.setSuffix(
             Optional.of("suffix")
         ).setParameters(
@@ -44,9 +44,14 @@ public final class JsonNodeMarshallerBasicTypedMediaTypeTest extends JsonNodeMar
     }
 
     @Override
+    public Class<MediaType> jsonNodeMarshallingValueType() {
+        return MediaType.class;
+    }
+
+    @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .toString()
         );
     }
@@ -59,11 +64,6 @@ public final class JsonNodeMarshallerBasicTypedMediaTypeTest extends JsonNodeMar
     @Override
     String typeName() {
         return "media-type";
-    }
-
-    @Override
-    Class<MediaType> marshallerType() {
-        return MediaType.class;
     }
 
     @Override

@@ -31,13 +31,18 @@ public final class JsonNodeMarshallerBasicTypedLocalDateTest extends JsonNodeMar
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedLocalDate marshaller() {
+    public JsonNodeMarshallerBasicTypedLocalDate createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedLocalDate.instance();
     }
 
     @Override
-    LocalDate value() {
+    public LocalDate createJsonNodeMarshallingValue() {
         return LocalDate.of(2000, 1, 31);
+    }
+
+    @Override
+    public Class<LocalDate> jsonNodeMarshallingValueType() {
+        return LocalDate.class;
     }
 
     @Override
@@ -53,11 +58,6 @@ public final class JsonNodeMarshallerBasicTypedLocalDateTest extends JsonNodeMar
     @Override
     String typeName() {
         return "local-date";
-    }
-
-    @Override
-    Class<LocalDate> marshallerType() {
-        return LocalDate.class;
     }
 
     @Override

@@ -48,19 +48,24 @@ public final class JsonNodeMarshallerBasicTypedCurrencyCodeTest extends JsonNode
     }
 
     @Override
-    JsonNodeMarshallerBasicTypedCurrencyCode marshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyCode createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyCode.instance();
     }
 
     @Override
-    CurrencyCode value() {
+    public CurrencyCode createJsonNodeMarshallingValue() {
         return CurrencyCode.parse("AUD");
+    }
+
+    @Override
+    public Class<CurrencyCode> jsonNodeMarshallingValueType() {
+        return CurrencyCode.class;
     }
 
     @Override
     JsonNode node() {
         return JsonNode.string(
-            this.value()
+            this.createJsonNodeMarshallingValue()
                 .toString()
         );
     }
@@ -73,11 +78,6 @@ public final class JsonNodeMarshallerBasicTypedCurrencyCodeTest extends JsonNode
     @Override
     String typeName() {
         return "currency-code";
-    }
-
-    @Override
-    Class<CurrencyCode> marshallerType() {
-        return CurrencyCode.class;
     }
 
     @Override

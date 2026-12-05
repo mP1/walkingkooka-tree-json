@@ -155,13 +155,18 @@ public final class JsonNodeMarshallerBasicTypedRangeTest extends JsonNodeMarshal
     // helpers..........................................................................................................
 
     @Override
-    JsonNodeMarshallerBasicTypedRange marshaller() {
+    public JsonNodeMarshallerBasicTypedRange createJsonMarshaller() {
         return JsonNodeMarshallerBasicTypedRange.instance();
     }
 
     @Override
-    Range<Integer> value() {
+    public Range<Integer> createJsonNodeMarshallingValue() {
         return Range.all();
+    }
+
+    @Override
+    public Class<Range<?>> jsonNodeMarshallingValueType() {
+        return Cast.to(Range.class);
     }
 
     @Override
@@ -177,11 +182,6 @@ public final class JsonNodeMarshallerBasicTypedRangeTest extends JsonNodeMarshal
     @Override
     String typeName() {
         return "range";
-    }
-
-    @Override
-    Class<Range<?>> marshallerType() {
-        return Cast.to(Range.class);
     }
 
     @Override

@@ -28,6 +28,16 @@ public abstract class JsonNodeMarshallerBasicTypedCollectionTestCase<M extends J
         super();
     }
 
+    @Override
+    public final void testTypeNameFromClass() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void testMarshallUnmarshallOptional() {
+        throw new UnsupportedOperationException();
+    }
+
     @BeforeAll
     public static void beforeAll() {
         TestJsonNodeValue.register();

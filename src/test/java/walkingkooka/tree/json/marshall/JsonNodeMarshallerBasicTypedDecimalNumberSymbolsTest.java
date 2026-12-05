@@ -21,9 +21,6 @@ import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.HasDecimalNumberSymbolsTesting;
 import walkingkooka.tree.json.JsonNode;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
 public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedDecimalNumberSymbols, DecimalNumberSymbols>
     implements HasDecimalNumberSymbolsTesting {
 
@@ -46,8 +43,6 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends 
 
     @Override
     JsonNode node() {
-        final DecimalNumberSymbols symbols = this.createJsonNodeMarshallingValue();
-
         return JsonNode.object()
             .set(JsonNodeMarshallerBasicTypedDecimalNumberSymbols.NEGATIVE_SIGN_PROPERTY, JsonNode.string("-"))
             .set(JsonNodeMarshallerBasicTypedDecimalNumberSymbols.POSITIVE_SIGN_PROPERTY, JsonNode.string("+"))
@@ -61,15 +56,6 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends 
             .set(JsonNodeMarshallerBasicTypedDecimalNumberSymbols.NAN_SYMBOL_PROPERTY, JsonNode.string("NaN"))
             .set(JsonNodeMarshallerBasicTypedDecimalNumberSymbols.PERCENT_SYMBOL_PROPERTY, JsonNode.string("%"))
             .set(JsonNodeMarshallerBasicTypedDecimalNumberSymbols.PERMILL_SYMBOL_PROPERTY, JsonNode.string("^"));
-    }
-
-    private static JsonNode jsonArray(final List<String> strings) {
-        return JsonNode.array()
-            .setChildren(
-                strings.stream()
-                    .map(JsonNode::string)
-                    .collect(Collectors.toList())
-            );
     }
 
     @Override

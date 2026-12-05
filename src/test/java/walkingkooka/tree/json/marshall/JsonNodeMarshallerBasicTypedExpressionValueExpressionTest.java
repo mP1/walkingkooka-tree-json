@@ -30,45 +30,45 @@ import java.time.LocalTime;
 public final class JsonNodeMarshallerBasicTypedExpressionValueExpressionTest extends JsonNodeMarshallerBasicTypedExpressionTestCase<JsonNodeMarshallerBasicTypedExpressionValueExpression, ValueExpression<?>> {
 
     @Test
-    public void testRoundtripBooleanFalse() {
+    public void testMarshallUnmarshallBooleanFalse() {
         this.roundTripAndCheck(Boolean.FALSE);
     }
 
     @Test
-    public void testRoundtripBooleanTrue() {
+    public void testMarshallUnmarshallBooleanTrue() {
         this.roundTripAndCheck(Boolean.TRUE);
     }
 
     @Test
-    public void testRoundtripExpressionNumber() {
+    public void testMarshallUnmarshallExpressionNumber() {
         this.roundTripAndCheck(
             EXPRESSION_NUMBER_KIND.create(123)
         );
     }
 
     @Test
-    public void testRoundtripLocalDate() {
+    public void testMarshallUnmarshallLocalDate() {
         this.roundTripAndCheck(
             LocalDate.of(1999, 12, 31)
         );
     }
 
     @Test
-    public void testRoundtripLocalDateTime() {
+    public void testMarshallUnmarshallLocalDateTime() {
         this.roundTripAndCheck(
             LocalDateTime.of(1999, 12, 31, 12, 58, 59)
         );
     }
 
     @Test
-    public void testRoundtripLocalTime() {
+    public void testMarshallUnmarshallLocalTime() {
         this.roundTripAndCheck(
             LocalTime.of(12, 58, 59)
         );
     }
 
     @Test
-    public void testRoundtripString() {
+    public void testMarshallUnmarshallString() {
         this.roundTripAndCheck("text123");
     }
 

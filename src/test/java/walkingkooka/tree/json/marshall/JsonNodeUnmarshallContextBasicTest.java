@@ -248,7 +248,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     }
 
     @Test
-    public void testRoundtripOptionalEmpty() {
+    public void testMarshallUnmarshallOptionalEmpty() {
         final Optional<?> optional = Optional.empty();
 
         this.checkEquals(
@@ -262,7 +262,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     }
 
     @Test
-    public void testRoundtripOptionalNotEmpty() {
+    public void testMarshallUnmarshallOptionalNotEmpty() {
         final Optional<?> optional = Optional.of("Hello");
 
         this.checkEquals(
@@ -311,7 +311,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     }
 
     @Test
-    public void testRoundtripOptionalWithTypeEmpty() {
+    public void testMarshallUnmarshallOptionalWithTypeEmpty() {
         final Optional<?> optional = Optional.empty();
 
         this.checkEquals(
@@ -324,7 +324,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
     }
 
     @Test
-    public void testRoundtripOptionalWithTypeNotEmpty() {
+    public void testMarshallUnmarshallOptionalWithTypeNotEmpty() {
         final Optional<?> optional = Optional.of("Hello");
 
         this.checkEquals(

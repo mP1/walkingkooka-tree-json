@@ -39,22 +39,22 @@ public final class JsonNodeMarshallerBasicTypedExpressionNumberTest extends Json
     }
 
     @Test
-    public void testRoundtripBigDecimalZero() {
+    public void testMarshallUnmarshallBigDecimalZero() {
         this.roundtripAndCheck(EXPRESSION_NUMBER_KIND.create(BigDecimal.ZERO));
     }
 
     @Test
-    public void testRoundtripBigDecimal() {
+    public void testMarshallUnmarshallBigDecimal() {
         this.roundtripAndCheck(EXPRESSION_NUMBER_KIND.create(BigDecimal.ONE));
     }
 
     @Test
-    public void testRoundtripDoubleZero() {
+    public void testMarshallUnmarshallDoubleZero() {
         this.roundtripAndCheck(EXPRESSION_NUMBER_KIND.create(0));
     }
 
     @Test
-    public void testRoundtripDouble() {
+    public void testMarshallUnmarshallDouble() {
         this.roundtripAndCheck(EXPRESSION_NUMBER_KIND.create(1.5));
     }
 

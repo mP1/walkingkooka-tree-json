@@ -142,37 +142,37 @@ public final class JsonNodeMarshallerBasicTypedOptionalTest extends JsonNodeMars
     }
 
     @Test
-    public void testRoundtripEmpty() {
+    public void testMarshallUnmarshallEmpty() {
         this.roundtripAndCheck(Optional.empty());
     }
 
     @Test
-    public void testRoundtripBooleanTrue() {
+    public void testMarshallUnmarshallBooleanTrue() {
         this.roundtripAndCheck(Optional.of(true));
     }
 
     @Test
-    public void testRoundtripBooleanFalse() {
+    public void testMarshallUnmarshallBooleanFalse() {
         this.roundtripAndCheck(Optional.of(false));
     }
 
     @Test
-    public void testRoundtripNumber() {
+    public void testMarshallUnmarshallNumber() {
         this.roundtripAndCheck(Optional.of(2.5));
     }
 
     @Test
-    public void testRoundtripString() {
+    public void testMarshallUnmarshallString() {
         this.roundtripAndCheck(Optional.of("a1"));
     }
 
     @Test
-    public void testRoundtripBigDecimal() {
+    public void testMarshallUnmarshallBigDecimal() {
         this.roundtripAndCheck(Optional.of(BigDecimal.valueOf(123)));
     }
 
     @Test
-    public void testRoundtripJsonObjectWithProperties() {
+    public void testMarshallUnmarshallJsonObjectWithProperties() {
         this.roundtripAndCheck(Optional.of(JsonNode.object()
             .set(JsonPropertyName.with("country"), JsonNode.string("australia"))
             .set(JsonPropertyName.with("year"), JsonNode.number(2019))
@@ -180,12 +180,12 @@ public final class JsonNodeMarshallerBasicTypedOptionalTest extends JsonNodeMars
     }
 
     @Test
-    public void testRoundtripListBooleanNumberStringBigDecimal() {
+    public void testMarshallUnmarshallListBooleanNumberStringBigDecimal() {
         this.roundtripAndCheck(Optional.of(Lists.of(true, 1.0, "a1", BigDecimal.valueOf(123))));
     }
 
     @Test
-    public void testRoundtripTestJsonNodeMap() {
+    public void testMarshallUnmarshallTestJsonNodeMap() {
         this.roundtripAndCheck(Optional.of(TestJsonNodeValue.with("Test123")));
     }
 

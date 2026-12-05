@@ -23,12 +23,12 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedCsvStringListTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedCsvStringList, CsvStringList> {
 
     @Override
-    public void testRoundtripList() {
+    public void testMarshallUnmarshallList() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public void testRoundtripSet() {
+    public void testMarshallUnmarshallSet() {
         throw new UnsupportedOperationException();
     }
 

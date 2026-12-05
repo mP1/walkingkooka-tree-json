@@ -68,28 +68,28 @@ public final class JsonNodeMarshallerBasicTypedClassTest extends JsonNodeMarshal
     }
 
     @Test
-    public void testRoundtripObject() {
-        this.roundtripAndCheck(Object.class);
+    public void testMarshallUnmarshallObject() {
+        this.marshallUnmarshallAndCheck(Object.class);
     }
 
     @Override
     @Test
-    public void testRoundtripList() {
-        this.roundtripAndCheck(List.class);
+    public void testMarshallUnmarshallList() {
+        this.marshallUnmarshallAndCheck(List.class);
     }
 
     @Test
-    public void testRoundtripMap() {
-        this.roundtripAndCheck(Map.class);
+    public void testMarshallUnmarshallMap2() {
+        this.marshallUnmarshallAndCheck(Map.class);
     }
 
     @Override
     @Test
-    public void testRoundtripSet() {
-        this.roundtripAndCheck(Set.class);
+    public void testMarshallUnmarshallSet() {
+        this.marshallUnmarshallAndCheck(Set.class);
     }
 
-    private void roundtripAndCheck(final Class<?> classs) {
+    private void marshallUnmarshallAndCheck(final Class<?> classs) {
         final JsonNode json = JSON_NODE_MARSHALL_CONTEXT
             .marshall(classs);
         this.checkEquals(

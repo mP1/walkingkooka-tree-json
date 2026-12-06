@@ -49,12 +49,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.BiFunction;
 
 /**
  * A marshaller that converts values to {@link JsonNode} and back.
  */
-abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonNodeMarshallContext> {
+abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> {
 
     /**
      * All factory registrations for all {@link JsonNodeMarshallerBasic marshaller}.
@@ -229,13 +229,13 @@ abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonN
      */
     @SafeVarargs
     static synchronized <T> Runnable register(final String typeName,
-                                              final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
+                                              final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
                                               final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller,
                                               final Class<T> type,
                                               final Class<? extends T>... types) {
         return JsonNodeMarshallerBasicTypedGeneric.with(
             typeName,
-            from,
+            unmarshaller,
             marshaller,
             type,
             types
@@ -324,8 +324,12 @@ abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonN
     /**
      * Returns the value from its {@link JsonNode} representation.
      */
-    final T unmarshall(final JsonNode node,
-                       final JsonNodeUnmarshallContext context) {
+    @Override
+    public final T unmarshall(final JsonNode node,
+                              final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         try {
             return node.isNull() ?
                 this.unmarshallNull(context) :

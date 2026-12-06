@@ -24,7 +24,6 @@ import walkingkooka.tree.json.JsonString;
 
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.BiFunction;
 
 /**
  * A {@link Context} that combines common functionality between a {@link JsonNodeUnmarshallContext} and a {@link JsonNodeMarshallContext}.
@@ -50,13 +49,13 @@ public interface JsonNodeContext extends Context {
      */
     @SafeVarargs
     static <T> Runnable register(final String typeName,
-                                 final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
+                                 final JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext> unmarshaller,
                                  final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller,
                                  final Class<T> type,
                                  final Class<? extends T>... types) {
         return JsonNodeMarshallerBasic.register(
             typeName,
-            from,
+            unmarshaller,
             marshaller,
             type,
             types

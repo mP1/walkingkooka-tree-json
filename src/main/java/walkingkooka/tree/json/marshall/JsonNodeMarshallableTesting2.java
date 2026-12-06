@@ -18,6 +18,7 @@
 package walkingkooka.tree.json.marshall;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.tree.json.JsonNode;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -32,6 +33,24 @@ public interface JsonNodeMarshallableTesting2<M extends JsonNodeMarshallable<C>,
                 .marshall(
                     null
                 )
+        );
+    }
+
+    default void marshallAndCheck(final JsonNodeMarshallable<C> value,
+                                  final String expected) {
+        this.marshallAndCheck(
+            value,
+            this.createContext(),
+            expected
+        );
+    }
+
+    default void marshallAndCheck(final JsonNodeMarshallable<C> value,
+                                  final JsonNode expected) {
+        this.marshallAndCheck(
+            value,
+            this.createContext(),
+            expected
         );
     }
 

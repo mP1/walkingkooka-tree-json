@@ -230,13 +230,13 @@ abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonN
     @SafeVarargs
     static synchronized <T> Runnable register(final String typeName,
                                               final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
-                                              final BiFunction<T, JsonNodeMarshallContext, JsonNode> to,
+                                              final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller,
                                               final Class<T> type,
                                               final Class<? extends T>... types) {
         return JsonNodeMarshallerBasicTypedGeneric.with(
             typeName,
             from,
-            to,
+            marshaller,
             type,
             types
         ).registerGeneric();

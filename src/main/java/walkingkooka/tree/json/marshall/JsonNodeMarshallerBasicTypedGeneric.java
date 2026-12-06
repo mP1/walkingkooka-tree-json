@@ -35,12 +35,12 @@ final class JsonNodeMarshallerBasicTypedGeneric<T> extends JsonNodeMarshallerBas
     @SafeVarargs
     static <T> JsonNodeMarshallerBasicTypedGeneric<T> with(final String typeName,
                                                            final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
-                                                           final BiFunction<T, JsonNodeMarshallContext, JsonNode> to,
+                                                           final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller,
                                                            final Class<T> type,
                                                            final Class<? extends T>... types) {
         CharSequences.failIfNullOrEmpty(typeName, "typeName");
         Objects.requireNonNull(from, "from");
-        Objects.requireNonNull(to, "to");
+        Objects.requireNonNull(marshaller, "marshaller");
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(types, "types");
 
@@ -53,7 +53,7 @@ final class JsonNodeMarshallerBasicTypedGeneric<T> extends JsonNodeMarshallerBas
         return new JsonNodeMarshallerBasicTypedGeneric<>(
             typeName,
             from,
-            to,
+            marshaller,
             type,
             all
         );
@@ -61,13 +61,13 @@ final class JsonNodeMarshallerBasicTypedGeneric<T> extends JsonNodeMarshallerBas
 
     private JsonNodeMarshallerBasicTypedGeneric(final String typeName,
                                                 final BiFunction<JsonNode, JsonNodeUnmarshallContext, T> from,
-                                                final BiFunction<T, JsonNodeMarshallContext, JsonNode> to,
+                                                final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller,
                                                 final Class<T> type,
                                                 final List<Class<?>> types) {
         super();
         this.typeName = typeName;
         this.from = from;
-        this.to = to;
+        this.marshaller = marshaller;
         this.type = type;
         this.types = types;
     }
@@ -134,11 +134,11 @@ final class JsonNodeMarshallerBasicTypedGeneric<T> extends JsonNodeMarshallerBas
     @Override
     JsonNode marshallNonNull(final T value,
                              final JsonNodeMarshallContext context) {
-        return to.apply(
+        return this.marshaller.marshall(
             value,
             context
         );
     }
 
-    final BiFunction<T, JsonNodeMarshallContext, JsonNode> to;
+    final JsonNodeMarshaller<T, JsonNodeMarshallContext> marshaller;
 }

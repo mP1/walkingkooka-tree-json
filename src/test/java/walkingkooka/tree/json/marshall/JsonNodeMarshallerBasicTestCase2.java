@@ -483,17 +483,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
             value
         );
     }
-
-    @Override
-    public final T unmarshall(final JsonNode node,
-                              final JsonNodeUnmarshallContext context) {
-        return context.unmarshall(
-            node,
-            this.jsonNodeMarshallingValueType()
-        );
-    }
-
-
+    
     @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;

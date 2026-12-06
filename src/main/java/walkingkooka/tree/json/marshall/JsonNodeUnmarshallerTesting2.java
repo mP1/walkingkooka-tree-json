@@ -50,10 +50,18 @@ public interface JsonNodeUnmarshallerTesting2<M extends JsonNodeUnmarshaller<V, 
     }
 
     default V unmarshall(final JsonNode jsonNode) {
-        return this.createContext()
-            .unmarshall(
+        return this.unmarshall(
                 jsonNode,
-                this.jsonNodeMarshallingValueType()
+                this.createContext()
+            );
+    }
+
+    default V unmarshall(final JsonNode node,
+                         final C context) {
+        return this.createJsonNodeUnmarshaller()
+            .unmarshall(
+                node,
+                context
             );
     }
 
@@ -132,9 +140,6 @@ public interface JsonNodeUnmarshallerTesting2<M extends JsonNodeUnmarshaller<V, 
     V createJsonNodeMarshallingValue();
 
     Class<V> jsonNodeMarshallingValueType();
-
-    V unmarshall(final JsonNode node,
-                 final JsonNodeUnmarshallContext context);
 
     C createContext();
 }

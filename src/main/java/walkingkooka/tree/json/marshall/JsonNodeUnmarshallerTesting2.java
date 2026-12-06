@@ -17,9 +17,117 @@
 
 package walkingkooka.tree.json.marshall;
 
+import org.junit.jupiter.api.Test;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.JsonNodeException;
 
-public interface JsonNodeUnmarshallerTesting2<V> extends JsonNodeUnmarshallerTesting {
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public interface JsonNodeUnmarshallerTesting2<M extends JsonNodeUnmarshaller<V, C>, V, C extends JsonNodeUnmarshallContext> extends JsonNodeUnmarshallerTesting {
+
+    @Test
+    default void testUnmarshallWithNullJsonNodeFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createJsonNodeUnmarshaller()
+                .unmarshall(
+                    null,
+                    this.createContext()
+                )
+        );
+    }
+
+    @Test
+    default void testUnmarshallWithNullContextFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createJsonNodeUnmarshaller()
+                .unmarshall(
+                    JsonNode.nullNode(),
+                    null
+                )
+        );
+    }
+
+    default V unmarshall(final JsonNode jsonNode) {
+        return this.createContext()
+            .unmarshall(
+                jsonNode,
+                this.jsonNodeMarshallingValueType()
+            );
+    }
+
+    default void unmarshallAndCheck(final String from,
+                                    final Object value) {
+        this.unmarshallAndCheck(
+            JsonNode.parse(from),
+            value
+        );
+    }
+
+    default void unmarshallAndCheck(final JsonNode from,
+                                    final Object value) {
+        this.checkEquals(
+            value,
+            this.unmarshall(from),
+            () -> "unmarshall failed " + from
+        );
+    }
+
+    default void unmarshallFails(final String from) {
+        this.unmarshallFails(
+            JsonNode.parse(from)
+        );
+    }
+
+    default void unmarshallFails(final String from,
+                                 final Class<?> type) {
+        this.unmarshallFails(
+            from,
+            type,
+            this.createContext()
+        );
+    }
+
+    default void unmarshallFails(final String from,
+                                 final Class<?> type,
+                                 final JsonNodeUnmarshallContext context) {
+        this.unmarshallFails(
+            JsonNode.parse(from),
+            type,
+            context
+        );
+    }
+
+    default void unmarshallFails(final JsonNode from) {
+        this.unmarshallFails(
+            from,
+            this.jsonNodeMarshallingValueType()
+        );
+    }
+
+    default void unmarshallFails(final JsonNode from,
+                                 final Class<?> type) {
+        this.unmarshallFails(
+            from,
+            type,
+            this.createContext()
+        );
+    }
+
+    default void unmarshallFails(final JsonNode from,
+                                 final Class<?> type,
+                                 final JsonNodeUnmarshallContext context) {
+        assertThrows(
+            JsonNodeException.class,
+            () -> context.unmarshall(
+                from,
+                type
+            )
+        );
+    }
+
+    M createJsonNodeUnmarshaller();
 
     V createJsonNodeMarshallingValue();
 
@@ -27,4 +135,6 @@ public interface JsonNodeUnmarshallerTesting2<V> extends JsonNodeUnmarshallerTes
 
     V unmarshall(final JsonNode node,
                  final JsonNodeUnmarshallContext context);
+
+    C createContext();
 }

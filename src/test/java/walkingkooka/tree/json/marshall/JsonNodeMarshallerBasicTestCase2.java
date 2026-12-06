@@ -49,7 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshallerBasic<T>, T> extends JsonNodeMarshallerBasicTestCase<M>
     implements JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallerTesting2<M, T, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<T>,
+    JsonNodeUnmarshallerTesting2<M, T, JsonNodeUnmarshallContext>,
     JsonNodeMarshallUnmarshallContextTesting,
     ToStringTesting {
 
@@ -395,6 +395,11 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
             this.createJsonMarshaller(),
             this.typeName()
         );
+    }
+
+    @Override
+    public final M createJsonNodeUnmarshaller() {
+        return this.createJsonMarshaller();
     }
 
     abstract boolean requiresTypeName();

@@ -26,7 +26,7 @@ import java.util.Locale;
 public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedEnvironmentValueName, EnvironmentValueName<?>> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedEnvironmentValueName createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedEnvironmentValueName createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedEnvironmentValueName.instance();
     }
 

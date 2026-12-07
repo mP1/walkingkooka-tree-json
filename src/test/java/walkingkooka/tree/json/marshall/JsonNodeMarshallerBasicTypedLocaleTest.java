@@ -59,7 +59,7 @@ public final class JsonNodeMarshallerBasicTypedLocaleTest extends JsonNodeMarsha
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedLocale createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedLocale createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedLocale.instance();
     }
 

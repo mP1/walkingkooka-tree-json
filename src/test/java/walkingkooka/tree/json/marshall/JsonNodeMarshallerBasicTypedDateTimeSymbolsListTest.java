@@ -56,7 +56,7 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsListTest extends J
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedDateTimeSymbolsList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedDateTimeSymbolsList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedDateTimeSymbolsList.instance();
     }
 

@@ -24,7 +24,7 @@ import java.math.BigDecimal;
 public final class JsonNodeMarshallerBasicTypedBigDecimalTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedBigDecimal, BigDecimal> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedBigDecimal createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedBigDecimal createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedBigDecimal.instance();
     }
 

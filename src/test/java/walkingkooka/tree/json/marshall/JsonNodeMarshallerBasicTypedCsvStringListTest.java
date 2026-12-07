@@ -33,7 +33,7 @@ public final class JsonNodeMarshallerBasicTypedCsvStringListTest extends JsonNod
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCsvStringList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCsvStringList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCsvStringList.instance();
     }
 

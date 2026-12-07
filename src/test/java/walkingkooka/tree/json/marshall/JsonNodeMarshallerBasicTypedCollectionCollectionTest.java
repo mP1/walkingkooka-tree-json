@@ -55,7 +55,7 @@ public final class JsonNodeMarshallerBasicTypedCollectionCollectionTest extends 
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCollectionCollection createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCollectionCollection createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCollectionCollection.instance();
     }
 

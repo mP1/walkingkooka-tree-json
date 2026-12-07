@@ -75,7 +75,7 @@ public final class JsonNodeMarshallerBasicTypedEnvironmentTest extends JsonNodeM
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedEnvironment createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedEnvironment createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedEnvironment.instance();
     }
 

@@ -190,7 +190,7 @@ public final class JsonNodeMarshallerBasicTypedOptionalTest extends JsonNodeMars
     }
 
     private void roundtripAndCheck(final Optional<?> value) {
-        final JsonNodeMarshallerBasicTypedOptional marshaller = this.createJsonMarshaller();
+        final JsonNodeMarshallerBasicTypedOptional marshaller = this.createJsonNodeMarshaller();
         final JsonNode json = marshaller.marshall(value, JSON_NODE_MARSHALL_CONTEXT);
         final Optional<?> from = marshaller.unmarshall(json, JSON_NODE_UNMARSHALL_CONTEXT);
 
@@ -205,7 +205,7 @@ public final class JsonNodeMarshallerBasicTypedOptionalTest extends JsonNodeMars
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedOptional createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedOptional createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedOptional.instance();
     }
 

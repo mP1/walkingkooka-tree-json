@@ -43,7 +43,7 @@ public final class JsonNodeMarshallerBasicBooleanTest extends JsonNodeMarshaller
     }
 
     @Override
-    public JsonNodeMarshallerBasicBoolean createJsonMarshaller() {
+    public JsonNodeMarshallerBasicBoolean createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicBoolean.instance();
     }
 

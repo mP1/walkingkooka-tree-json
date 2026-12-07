@@ -33,7 +33,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterNameTe
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionFunctionParameterName createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionFunctionParameterName createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionFunctionParameterName.instance();
     }
 

@@ -69,7 +69,7 @@ public final class JsonNodeMarshallerBasicTypedCollectionListTest extends JsonNo
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCollectionList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCollectionList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCollectionList.instance();
     }
 

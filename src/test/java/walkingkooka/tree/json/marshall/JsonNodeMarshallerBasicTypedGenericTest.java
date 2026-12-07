@@ -41,7 +41,7 @@ public final class JsonNodeMarshallerBasicTypedGenericTest extends JsonNodeMarsh
 
     @SuppressWarnings("unchecked")
     @Override
-    public JsonNodeMarshallerBasicTypedGeneric<TestJsonNodeValue> createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedGeneric<TestJsonNodeValue> createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedGeneric.with(TestJsonNodeValue.TYPE_NAME,
             TestJsonNodeValue::unmarshall,
             TestJsonNodeValue::marshall,

@@ -81,7 +81,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionValueExpressionTest ext
 
     @SuppressWarnings("unchecked")
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionValueExpression createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionValueExpression createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionValueExpression.instance();
     }
 

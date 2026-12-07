@@ -28,7 +28,7 @@ public final class JsonNodeMarshallerBasicTypedDateTimeSymbolsTest extends JsonN
     implements HasDateTimeSymbolsTesting {
 
     @Override
-    public JsonNodeMarshallerBasicTypedDateTimeSymbols createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedDateTimeSymbols createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedDateTimeSymbols.instance();
     }
 

@@ -50,7 +50,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionNamedFunctionExpression.instance();
     }
 

@@ -46,7 +46,7 @@ public final class JsonNodeMarshallerBasicTypedLocalTimeTest extends JsonNodeMar
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedLocalTime createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedLocalTime createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedLocalTime.instance();
     }
 

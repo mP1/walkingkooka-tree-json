@@ -116,7 +116,7 @@ public final class JsonNodeMarshallerBasicTypedMathContextTest extends JsonNodeM
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedMathContext createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedMathContext createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedMathContext.instance();
     }
 

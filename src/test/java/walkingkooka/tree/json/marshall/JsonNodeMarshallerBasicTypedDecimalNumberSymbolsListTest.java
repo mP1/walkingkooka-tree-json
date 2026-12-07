@@ -49,7 +49,7 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsListTest exte
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList.instance();
     }
 

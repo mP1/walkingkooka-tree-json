@@ -53,7 +53,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionCallExpressionTest exte
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionCallExpression createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionCallExpression createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionCallExpression.instance();
     }
 

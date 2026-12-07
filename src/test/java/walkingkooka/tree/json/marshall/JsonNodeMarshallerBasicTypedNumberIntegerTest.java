@@ -34,7 +34,7 @@ public final class JsonNodeMarshallerBasicTypedNumberIntegerTest extends JsonNod
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedNumberInteger createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedNumberInteger createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberInteger.instance();
     }
 

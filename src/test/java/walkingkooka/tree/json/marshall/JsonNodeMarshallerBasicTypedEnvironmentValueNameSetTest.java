@@ -24,7 +24,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedEnvironmentValueNameSetTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedEnvironmentValueNameSet, EnvironmentValueNameSet> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedEnvironmentValueNameSet createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedEnvironmentValueNameSet createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedEnvironmentValueNameSet.instance();
     }
 

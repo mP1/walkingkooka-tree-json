@@ -24,7 +24,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedRelativeUrlTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedRelativeUrl, RelativeUrl> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedRelativeUrl createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedRelativeUrl createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedRelativeUrl.instance();
     }
 

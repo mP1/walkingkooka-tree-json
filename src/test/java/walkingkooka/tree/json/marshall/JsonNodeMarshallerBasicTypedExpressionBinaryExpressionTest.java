@@ -56,7 +56,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionBinaryExpressionTest ex
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionBinaryExpression<AddExpression> createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionBinaryExpression<AddExpression> createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionBinaryExpression.with(Expression::add, AddExpression.class);
     }
 

@@ -63,7 +63,7 @@ public final class JsonNodeMarshallerBasicTypedRoundingModeTest extends JsonNode
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedRoundingMode createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedRoundingMode createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedRoundingMode.instance();
     }
 

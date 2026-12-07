@@ -29,7 +29,7 @@ public interface JsonNodeMarshallableTesting2<M extends JsonNodeMarshallable<C>,
     default void testMarshallWithNullContextFails() {
         assertThrows(
             NullPointerException.class,
-            () -> this.createJsonMarshallable()
+            () -> this.createJsonNodeMarshallable()
                 .marshall(
                     null
                 )
@@ -54,7 +54,7 @@ public interface JsonNodeMarshallableTesting2<M extends JsonNodeMarshallable<C>,
         );
     }
 
-    M createJsonMarshallable();
+    M createJsonNodeMarshallable();
 
     C createContext();
 }

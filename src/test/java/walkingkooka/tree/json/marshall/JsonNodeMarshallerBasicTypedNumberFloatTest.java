@@ -29,7 +29,7 @@ public final class JsonNodeMarshallerBasicTypedNumberFloatTest extends JsonNodeM
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedNumberFloat createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedNumberFloat createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberFloat.instance();
     }
 

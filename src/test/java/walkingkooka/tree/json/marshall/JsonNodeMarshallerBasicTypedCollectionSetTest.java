@@ -77,7 +77,7 @@ public final class JsonNodeMarshallerBasicTypedCollectionSetTest extends JsonNod
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCollectionSet createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCollectionSet createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCollectionSet.instance();
     }
 

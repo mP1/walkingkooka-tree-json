@@ -64,7 +64,7 @@ public final class JsonNodeMarshallerBasicTypedUrlTest extends JsonNodeMarshalle
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedUrl createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedUrl createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedUrl.instance();
     }
 

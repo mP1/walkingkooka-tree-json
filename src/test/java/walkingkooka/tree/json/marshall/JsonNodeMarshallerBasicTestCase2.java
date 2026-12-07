@@ -59,7 +59,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
     @Test
     public final void testType() {
-        final M marshaller = this.createJsonMarshaller();
+        final M marshaller = this.createJsonNodeMarshaller();
         this.checkEquals(
             this.jsonNodeMarshallingValueType(),
             marshaller.type(),
@@ -71,7 +71,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     public final void testUnmarshallNullJsonNodeFails() {
         assertThrows(
             java.lang.NullPointerException.class,
-            () -> this.createJsonMarshaller()
+            () -> this.createJsonNodeMarshaller()
                 .unmarshall(
                     null,
                     this.createContext()
@@ -147,7 +147,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
             final T value = this.createJsonNodeMarshallingValue();
 
-            final JsonNode json = this.createJsonMarshaller()
+            final JsonNode json = this.createJsonNodeMarshaller()
                 .marshallWithType(
                     value,
                     this.createContext()
@@ -170,7 +170,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
                 unmarshallWithType(json);
 
             this.checkEquals(json,
-                this.createJsonMarshaller()
+                this.createJsonNodeMarshaller()
                     .marshallWithType(
                         value,
                         this.createContext()
@@ -185,7 +185,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
         if (false == this instanceof JsonNodeMarshallerBasicTypedCollectionCollectionTest) {
             final T value = this.createJsonNodeMarshallingValue();
 
-            final JsonNode json = this.createJsonMarshaller()
+            final JsonNode json = this.createJsonNodeMarshaller()
                 .marshallWithType(
                     value,
                     this.createContext()
@@ -392,14 +392,14 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     @Test
     public final void testToString() {
         this.toStringAndCheck(
-            this.createJsonMarshaller(),
+            this.createJsonNodeMarshaller(),
             this.typeName()
         );
     }
 
     @Override
     public final M createJsonNodeUnmarshaller() {
-        return this.createJsonMarshaller();
+        return this.createJsonNodeMarshaller();
     }
 
     abstract boolean requiresTypeName();
@@ -422,7 +422,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
 
         assertThrows(
             reallyThrown,
-            () -> this.createJsonMarshaller()
+            () -> this.createJsonNodeMarshaller()
                 .unmarshall(
                     node,
                     this.createContext()
@@ -456,7 +456,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
     final void marshallWithTypeAndCheck(final T value,
                                         final JsonNode node) {
         this.marshallWithTypeAndCheck(
-            this.createJsonMarshaller(),
+            this.createJsonNodeMarshaller(),
             value,
             node
         );

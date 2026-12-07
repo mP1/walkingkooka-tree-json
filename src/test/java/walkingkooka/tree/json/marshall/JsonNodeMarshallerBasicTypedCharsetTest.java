@@ -24,7 +24,7 @@ import java.nio.charset.Charset;
 public final class JsonNodeMarshallerBasicTypedCharsetTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedCharset, Charset> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedCharset createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCharset createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCharset.instance();
     }
 

@@ -40,7 +40,7 @@ public final class JsonNodeMarshallerBasicTypedCurrencyCodeSetTest extends JsonN
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCurrencyCodeSet createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyCodeSet createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyCodeSet.instance();
     }
 

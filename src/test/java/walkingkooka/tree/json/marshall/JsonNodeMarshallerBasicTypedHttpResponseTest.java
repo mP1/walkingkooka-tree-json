@@ -39,7 +39,7 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
 
         assertThrows(
             JsonNodeMarshallException.class,
-            () -> this.createJsonMarshaller()
+            () -> this.createJsonNodeMarshaller()
                 .marshall(
                     response,
                     JsonNodeMarshallContexts.fake()
@@ -55,7 +55,7 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
 
         assertThrows(
             JsonNodeMarshallException.class,
-            () -> this.createJsonMarshaller()
+            () -> this.createJsonNodeMarshaller()
                 .marshall(
                     response,
                     JsonNodeMarshallContexts.fake()
@@ -64,7 +64,7 @@ public final class JsonNodeMarshallerBasicTypedHttpResponseTest extends JsonNode
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedHttpResponse createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedHttpResponse createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedHttpResponse.instance();
     }
 

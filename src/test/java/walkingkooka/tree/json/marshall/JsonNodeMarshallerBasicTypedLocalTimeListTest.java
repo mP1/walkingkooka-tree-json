@@ -26,7 +26,7 @@ import java.time.LocalTime;
 public final class JsonNodeMarshallerBasicTypedLocalTimeListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedLocalTimeList, LocalTimeList> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedLocalTimeList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedLocalTimeList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedLocalTimeList.instance();
     }
 

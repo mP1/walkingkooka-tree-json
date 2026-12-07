@@ -52,7 +52,7 @@ public final class JsonNodeMarshallerBasicTypedLocaleLanguageTagTest extends Jso
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedLocaleLanguageTag createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedLocaleLanguageTag createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedLocaleLanguageTag.instance();
     }
 

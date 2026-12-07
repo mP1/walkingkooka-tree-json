@@ -25,7 +25,7 @@ public final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsTest extends 
     implements HasDecimalNumberSymbolsTesting {
 
     @Override
-    public JsonNodeMarshallerBasicTypedDecimalNumberSymbols createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedDecimalNumberSymbols createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedDecimalNumberSymbols.instance();
     }
 

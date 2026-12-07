@@ -23,7 +23,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedMultiLineTextTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedMultiLineText, MultiLineText> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedMultiLineText createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedMultiLineText createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedMultiLineText.instance();
     }
 

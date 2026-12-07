@@ -394,7 +394,7 @@ public final class JsonNodeMarshallerBasicTypedNodeSelectorTest extends JsonNode
     // helpers..........................................................................................................
 
     @Override
-    public JsonNodeMarshallerBasicTypedNodeSelector createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedNodeSelector createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedNodeSelector.instance();
     }
 

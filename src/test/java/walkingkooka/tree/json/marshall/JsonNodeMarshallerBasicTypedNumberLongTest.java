@@ -55,7 +55,7 @@ public final class JsonNodeMarshallerBasicTypedNumberLongTest extends JsonNodeMa
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedNumberLong createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedNumberLong createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberLong.instance();
     }
 

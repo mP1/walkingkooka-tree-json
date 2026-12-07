@@ -90,7 +90,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionNameTest extend
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionFunctionName createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionFunctionName createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionFunctionName.instance();
     }
 

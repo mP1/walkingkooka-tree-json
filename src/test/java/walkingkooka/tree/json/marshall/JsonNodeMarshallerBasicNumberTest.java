@@ -57,7 +57,7 @@ public final class JsonNodeMarshallerBasicNumberTest extends JsonNodeMarshallerB
     }
 
     @Override
-    public JsonNodeMarshallerBasicNumber createJsonMarshaller() {
+    public JsonNodeMarshallerBasicNumber createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicNumber.instance();
     }
 

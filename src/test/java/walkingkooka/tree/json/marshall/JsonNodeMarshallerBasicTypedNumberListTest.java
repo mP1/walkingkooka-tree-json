@@ -24,7 +24,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedNumberListTest extends JsonNodeMarshallerBasicTypedTestCase<JsonNodeMarshallerBasicTypedNumberList, NumberList> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedNumberList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedNumberList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberList.instance();
     }
 

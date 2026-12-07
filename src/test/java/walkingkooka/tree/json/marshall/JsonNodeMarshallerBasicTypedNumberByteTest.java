@@ -34,7 +34,7 @@ public final class JsonNodeMarshallerBasicTypedNumberByteTest extends JsonNodeMa
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedNumberByte createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedNumberByte createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedNumberByte.instance();
     }
 

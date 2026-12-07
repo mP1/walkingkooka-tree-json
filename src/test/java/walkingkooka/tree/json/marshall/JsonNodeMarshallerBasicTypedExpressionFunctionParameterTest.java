@@ -57,7 +57,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionFunctionParameterTest e
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionFunctionParameter createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionFunctionParameter createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionFunctionParameter.instance();
     }
 

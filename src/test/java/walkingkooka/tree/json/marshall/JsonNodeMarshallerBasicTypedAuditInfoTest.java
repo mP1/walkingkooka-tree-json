@@ -35,7 +35,7 @@ public final class JsonNodeMarshallerBasicTypedAuditInfoTest extends JsonNodeMar
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedAuditInfo createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedAuditInfo createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedAuditInfo.instance();
     }
 

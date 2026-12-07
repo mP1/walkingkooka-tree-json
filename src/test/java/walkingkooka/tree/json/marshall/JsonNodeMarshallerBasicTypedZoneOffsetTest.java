@@ -33,7 +33,7 @@ public final class JsonNodeMarshallerBasicTypedZoneOffsetTest extends JsonNodeMa
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedZoneOffset createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedZoneOffset createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedZoneOffset.instance();
     }
 

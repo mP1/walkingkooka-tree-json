@@ -27,7 +27,7 @@ import java.util.Optional;
 public final class JsonNodeMarshallerBasicTypedMediaTypeTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedMediaType, MediaType> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedMediaType createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedMediaType createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedMediaType.instance();
     }
 

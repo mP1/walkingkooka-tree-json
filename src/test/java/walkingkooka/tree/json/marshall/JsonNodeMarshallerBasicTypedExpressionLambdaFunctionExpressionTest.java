@@ -83,7 +83,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpressio
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpression createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpression createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionLambdaFunctionExpression.instance();
     }
 

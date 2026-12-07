@@ -31,7 +31,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedHttpRequestTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedHttpRequest, HttpRequest> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedHttpRequest createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedHttpRequest createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedHttpRequest.instance();
     }
 

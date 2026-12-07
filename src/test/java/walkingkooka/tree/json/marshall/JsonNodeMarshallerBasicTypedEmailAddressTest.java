@@ -23,7 +23,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedEmailAddressTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedEmailAddress, EmailAddress> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedEmailAddress createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedEmailAddress createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedEmailAddress.instance();
     }
 

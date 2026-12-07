@@ -50,7 +50,7 @@ public final class JsonNodeMarshallerBasicTypedLocaleListTest extends JsonNodeMa
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedLocaleList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedLocaleList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedLocaleList.instance();
     }
 

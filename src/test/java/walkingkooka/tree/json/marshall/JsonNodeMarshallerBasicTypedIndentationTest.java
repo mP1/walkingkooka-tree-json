@@ -23,7 +23,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedIndentationTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedIndentation, Indentation> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedIndentation createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedIndentation createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedIndentation.instance();
     }
 

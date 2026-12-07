@@ -63,7 +63,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionNumberKindTest extends 
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionNumberKind createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionNumberKind createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionNumberKind.instance();
     }
 

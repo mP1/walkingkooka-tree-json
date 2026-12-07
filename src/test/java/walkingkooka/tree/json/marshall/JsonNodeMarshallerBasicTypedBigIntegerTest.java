@@ -24,7 +24,7 @@ import java.math.BigInteger;
 public final class JsonNodeMarshallerBasicTypedBigIntegerTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedBigInteger, BigInteger> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedBigInteger createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedBigInteger createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedBigInteger.instance();
     }
 

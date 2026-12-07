@@ -282,7 +282,7 @@ public final class JsonNodeMarshallerBasicTypedRangeTest extends JsonNodeMarshal
     // helpers..........................................................................................................
 
     @Override
-    public JsonNodeMarshallerBasicTypedRange createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedRange createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedRange.instance();
     }
 

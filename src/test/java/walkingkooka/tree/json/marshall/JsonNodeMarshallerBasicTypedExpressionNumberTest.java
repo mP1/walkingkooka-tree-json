@@ -64,7 +64,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionNumberTest extends Json
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionNumber createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionNumber createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionNumber.instance();
     }
 

@@ -61,7 +61,7 @@ public final class JsonNodeMarshallerBasicTypedCharacterTest extends JsonNodeMar
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCharacter createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCharacter createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCharacter.instance();
     }
 

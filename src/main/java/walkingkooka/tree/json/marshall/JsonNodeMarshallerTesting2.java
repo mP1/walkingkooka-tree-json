@@ -29,7 +29,7 @@ public interface JsonNodeMarshallerTesting2<M extends JsonNodeMarshaller<V, C>, 
     default void testMarshallWithNullContextFails() {
         assertThrows(
             NullPointerException.class,
-            () -> this.createJsonMarshaller()
+            () -> this.createJsonNodeMarshaller()
                 .marshall(
                     this.createJsonNodeMarshallingValue(),
                     null
@@ -48,7 +48,7 @@ public interface JsonNodeMarshallerTesting2<M extends JsonNodeMarshaller<V, C>, 
     default void marshallAndCheck(final V value,
                                   final JsonNode node) {
         this.marshallAndCheck(
-            this.createJsonMarshaller(),
+            this.createJsonNodeMarshaller(),
             value,
             node
         );
@@ -77,7 +77,7 @@ public interface JsonNodeMarshallerTesting2<M extends JsonNodeMarshaller<V, C>, 
         );
     }
 
-    M createJsonMarshaller();
+    M createJsonNodeMarshaller();
 
     V createJsonNodeMarshallingValue();
 

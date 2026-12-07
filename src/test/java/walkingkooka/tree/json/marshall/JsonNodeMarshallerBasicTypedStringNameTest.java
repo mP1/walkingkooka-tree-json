@@ -24,7 +24,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedStringNameTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedStringName, StringName> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedStringName createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedStringName createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedStringName.instance();
     }
 

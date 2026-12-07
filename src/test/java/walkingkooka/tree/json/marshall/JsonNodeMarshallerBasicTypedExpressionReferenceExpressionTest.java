@@ -66,7 +66,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionReferenceExpressionTest
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedExpressionReferenceExpression createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedExpressionReferenceExpression createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionReferenceExpression.instance();
     }
 

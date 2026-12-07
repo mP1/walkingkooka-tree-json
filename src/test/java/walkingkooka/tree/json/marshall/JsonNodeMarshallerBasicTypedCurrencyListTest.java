@@ -51,7 +51,7 @@ public final class JsonNodeMarshallerBasicTypedCurrencyListTest extends JsonNode
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedCurrencyList createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyList createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyList.instance();
     }
 

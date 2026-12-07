@@ -23,7 +23,7 @@ import walkingkooka.tree.json.JsonNode;
 public final class JsonNodeMarshallerBasicTypedCurrencyExchangeSetTest extends JsonNodeMarshallerBasicTypedTestCase2<JsonNodeMarshallerBasicTypedCurrencyExchangeSet, CurrencyExchangeSet> {
 
     @Override
-    public JsonNodeMarshallerBasicTypedCurrencyExchangeSet createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedCurrencyExchangeSet createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedCurrencyExchangeSet.instance();
     }
 

@@ -109,7 +109,7 @@ public final class JsonNodeMarshallerBasicTypedLinkTest extends JsonNodeMarshall
     }
 
     @Override
-    public JsonNodeMarshallerBasicTypedLink createJsonMarshaller() {
+    public JsonNodeMarshallerBasicTypedLink createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedLink.instance();
     }
 

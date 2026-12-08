@@ -82,12 +82,10 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
 
     @Override
     JsonNode node() {
-        final JsonNodeMarshallContext context = JSON_NODE_MARSHALL_CONTEXT;
-
         return JsonNode.object()
             .set(
                 JsonNodeMarshallerBasicTypedExpressionListExpression.ELEMENTS_PROPERTY,
-                context.marshallCollectionWithType(this.elements())
+                JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(this.elements())
             );
     }
 

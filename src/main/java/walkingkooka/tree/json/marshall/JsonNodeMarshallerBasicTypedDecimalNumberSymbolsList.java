@@ -18,11 +18,12 @@
 package walkingkooka.tree.json.marshall;
 
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.math.DecimalNumberSymbols;
 import walkingkooka.math.DecimalNumberSymbolsList;
 import walkingkooka.tree.json.JsonNode;
 
 /**
- * A {@link JsonNodeMarshallerBasic} that handles {@link DecimalNumberSymbolsList} that handles {@link walkingkooka.tree.json.JsonArray} with each element representing a single {@link walkingkooka.datetime.DecimalNumberSymbols}.
+ * A {@link JsonNodeMarshallerBasic} that handles {@link DecimalNumberSymbolsList} that handles {@link walkingkooka.tree.json.JsonArray} with each element representing a single {@link DecimalNumberSymbols}.
  */
 final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList extends JsonNodeMarshallerBasicTyped<DecimalNumberSymbolsList> {
 

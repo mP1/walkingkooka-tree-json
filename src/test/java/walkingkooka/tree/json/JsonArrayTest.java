@@ -132,7 +132,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final boolean value = true;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.insertChild(
@@ -152,7 +152,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final boolean value = false;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.insertChild(
@@ -172,7 +172,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final double value = 02.5;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.insertChild(
@@ -192,7 +192,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final String value = "abc";
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.insertChild(
@@ -211,7 +211,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final int index = 0;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.insertChild(
@@ -646,7 +646,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final boolean value = true;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.setChild(
@@ -666,7 +666,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final boolean value = false;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.setChild(
@@ -686,7 +686,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final double value = 02.5;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.setChild(
@@ -706,7 +706,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final String value = "abc";
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.setChild(
@@ -725,7 +725,7 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         final int index = 0;
 
         final JsonArray array = JsonNode.array()
-            .append("first");;
+            .append("first");
 
         this.checkEquals(
             array.setChild(

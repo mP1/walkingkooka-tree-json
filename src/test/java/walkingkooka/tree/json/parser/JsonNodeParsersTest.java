@@ -47,7 +47,7 @@ public final class JsonNodeParsersTest implements PublicStaticHelperTesting<Json
 
     private final static JsonNodeParserToken TRUE = booleanToken(true);
 
-    private final static JsonNodeParserToken booleanToken(final boolean value) {
+    private static JsonNodeParserToken booleanToken(final boolean value) {
         return JsonNodeParserToken.booleanJsonNodeParserToken(
             value,
             String.valueOf(value)
@@ -56,7 +56,7 @@ public final class JsonNodeParsersTest implements PublicStaticHelperTesting<Json
 
     private final static JsonNodeParserToken NULL = JsonNodeParserToken.nullJsonNodeParserToken("null");
 
-    private final static JsonNodeParserToken number(final int value) {
+    private static JsonNodeParserToken number(final int value) {
         // accept only int, keeps the creation of the matching text simple.
         return JsonNodeParserToken.number(
             value,

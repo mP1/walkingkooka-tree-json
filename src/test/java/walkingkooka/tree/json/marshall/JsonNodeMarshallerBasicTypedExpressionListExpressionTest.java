@@ -65,8 +65,6 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
         return JsonNodeMarshallerBasicTypedExpressionListExpression.instance();
     }
 
-    private final static String FUNCTION_NAME = "function123";
-
     @Override
     public ListExpression createJsonNodeMarshallingValue() {
         return Expression.list(ELEMENTS);

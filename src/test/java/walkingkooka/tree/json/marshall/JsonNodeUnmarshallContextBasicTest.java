@@ -26,6 +26,7 @@ import walkingkooka.currency.CurrencyCodeLanguageTagContext;
 import walkingkooka.currency.FakeCurrencyLocaleContext;
 import walkingkooka.environment.CanParseEnvironmentValueName;
 import walkingkooka.environment.EnvironmentContextTesting;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.tree.json.JsonArray;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonObject;
@@ -42,7 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBasicTestCase<JsonNodeUnmarshallContextBasic>
     implements JsonNodeUnmarshallContextTesting2<JsonNodeUnmarshallContextBasic>,
     EnvironmentContextTesting,
-    HashCodeEqualsDefinedTesting2<JsonNodeUnmarshallContextBasic> {
+    HashCodeEqualsDefinedTesting2<JsonNodeUnmarshallContextBasic>,
+    ThrowableTesting {
 
     private final static CanParseEnvironmentValueName CAN_PARSE_ENVIRONMENT_VALUE_NAME = ENVIRONMENT_CONTEXT;
 
@@ -104,17 +106,16 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
 
     @Test
     public void testUnmarshallUnknownTypeFails() {
-        final UnsupportedTypeJsonNodeException thrown = assertThrows(
-            UnsupportedTypeJsonNodeException.class,
-            () -> this.createContext()
-                .unmarshall(
-                    JsonNode.nullNode(),
-                    this.getClass()
-                )
-        );
-        this.checkEquals(
-            "Missing json unmarshaller for type \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\"",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                UnsupportedTypeJsonNodeException.class,
+                () -> this.createContext()
+                    .unmarshall(
+                        JsonNode.nullNode(),
+                        this.getClass()
+                    )
+            ),
+            "Missing json unmarshaller for type \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\""
         );
     }
 
@@ -855,23 +856,20 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
 
     @Test
     public void testUnmarshallWithUnknownType() {
-        final JsonNodeUnmarshallException thrown = assertThrows(
-            JsonNodeUnmarshallException.class,
-            () -> this.unmarshallWithTypeAndCheck(
-                JsonNodeContextBasic.typeAndValue(
-                    this.getClass().getName(),
-                    JsonNode.booleanNode(true)
-                ),
-                true
-            )
-        );
-
-        this.checkEquals(
-            "Missing json unmarshaller for \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\"",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                JsonNodeUnmarshallException.class,
+                () -> this.unmarshallWithTypeAndCheck(
+                    JsonNodeContextBasic.typeAndValue(
+                        this.getClass().getName(),
+                        JsonNode.booleanNode(true)
+                    ),
+                    true
+                )
+            ),
+            "Missing json unmarshaller for \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\""
         );
     }
-
 
     @Test
     public void testUnmarshallWithTypeObjectWithObjectPreProcessor() {

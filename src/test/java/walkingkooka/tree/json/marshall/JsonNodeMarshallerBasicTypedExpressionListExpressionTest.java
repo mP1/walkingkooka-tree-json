@@ -27,6 +27,16 @@ import java.util.List;
 
 public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest extends JsonNodeMarshallerBasicTypedExpressionTestCase<JsonNodeMarshallerBasicTypedExpressionListExpression, ListExpression> {
 
+    private final static List<Expression> ELEMENTS =
+        Lists.of(
+            Expression.value(EXPRESSION_NUMBER_KIND.create(11)),
+            Expression.value("b2"),
+            Expression.add(
+                Expression.value(EXPRESSION_NUMBER_KIND.create(3)),
+                Expression.value(EXPRESSION_NUMBER_KIND.create(33))
+            )
+        );
+
     @Test
     public void testUnmarshallBooleanFails() {
         this.unmarshallFailed(
@@ -59,20 +69,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
 
     @Override
     public ListExpression createJsonNodeMarshallingValue() {
-        return Expression.list(
-            this.elements()
-        );
-    }
-
-    private List<Expression> elements() {
-        return Lists.of(
-            Expression.value(EXPRESSION_NUMBER_KIND.create(11)),
-            Expression.value("b2"),
-            Expression.add(
-                Expression.value(EXPRESSION_NUMBER_KIND.create(3)),
-                Expression.value(EXPRESSION_NUMBER_KIND.create(33))
-            )
-        );
+        return Expression.list(ELEMENTS);
     }
 
     @Override
@@ -85,7 +82,7 @@ public final class JsonNodeMarshallerBasicTypedExpressionListExpressionTest exte
         return JsonNode.object()
             .set(
                 JsonNodeMarshallerBasicTypedExpressionListExpression.ELEMENTS_PROPERTY,
-                JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(this.elements())
+                JSON_NODE_MARSHALL_CONTEXT.marshallCollectionWithType(ELEMENTS)
             );
     }
 

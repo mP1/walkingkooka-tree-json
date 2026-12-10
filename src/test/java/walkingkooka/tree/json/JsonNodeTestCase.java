@@ -28,6 +28,7 @@ import walkingkooka.reflect.BeanPropertiesTesting;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.reflect.IsMethodTesting;
 import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.Indentation;
 import walkingkooka.text.LineEnding;
@@ -53,6 +54,7 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
     IsMethodTesting<N>,
     NodeTesting<JsonNode, JsonPropertyName, Name, Object>,
     HasValueTesting,
+    ThrowableTesting,
     TreePrintableTesting {
 
     JsonNodeTestCase() {
@@ -97,39 +99,39 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
     @Test
     public void testBooleanOrFail() {
         final JsonNode node = this.createNode();
-        final ClassCastException thrown = assertThrows(
-            ClassCastException.class,
-            node::booleanOrFail
-        );
-        this.checkEquals(
-            "Expected Boolean got " + node.defaultName() + ": " + node,
-            thrown.getMessage()
+
+        this.getMessageAndCheck(
+            assertThrows(
+                ClassCastException.class,
+                node::booleanOrFail
+            ),
+            "Expected Boolean got " + node.defaultName() + ": " + node
         );
     }
 
     @Test
     public void testNumberOrFail() {
         final JsonNode node = this.createNode();
-        final ClassCastException thrown = assertThrows(
-            ClassCastException.class,
-            node::numberOrFail
-        );
-        this.checkEquals(
-            "Expected Number got " + node.defaultName() + ": " + node,
-            thrown.getMessage()
+
+        this.getMessageAndCheck(
+            assertThrows(
+                ClassCastException.class,
+                node::numberOrFail
+            ),
+            "Expected Number got " + node.defaultName() + ": " + node
         );
     }
 
     @Test
     public void testStringOrFail() {
         final JsonNode node = this.createNode();
-        final ClassCastException thrown = assertThrows(
-            ClassCastException.class,
-            node::stringOrFail
-        );
-        this.checkEquals(
-            "Expected String got " + node.defaultName() + ": " + node,
-            thrown.getMessage()
+
+        this.getMessageAndCheck(
+            assertThrows(
+                ClassCastException.class,
+                node::stringOrFail
+            ),
+            "Expected String got " + node.defaultName() + ": " + node
         );
     }
 
@@ -139,13 +141,12 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
         if (node instanceof JsonObject) {
             assertSame(node, node.objectOrFail());
         } else {
-            final ClassCastException thrown = assertThrows(
-                ClassCastException.class,
-                node::objectOrFail
-            );
-            this.checkEquals(
-                "Expected Object got " + node.defaultName() + ": " + node,
-                thrown.getMessage()
+            this.getMessageAndCheck(
+                assertThrows(
+                    ClassCastException.class,
+                    node::objectOrFail
+                ),
+                "Expected Object got " + node.defaultName() + ": " + node
             );
         }
     }

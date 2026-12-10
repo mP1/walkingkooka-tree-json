@@ -29,6 +29,21 @@ import java.util.List;
 
 public final class JsonNodeMarshallerBasicTypedExpressionCallExpressionTest extends JsonNodeMarshallerBasicTypedExpressionTestCase<JsonNodeMarshallerBasicTypedExpressionCallExpression, CallExpression> {
 
+    private final static String FUNCTION_NAME = "function123";
+
+    private final static NamedFunctionExpression NAMED_FUNCTION = Expression.namedFunction(
+        ExpressionFunctionName.with(FUNCTION_NAME)
+    );
+
+    private final static List<Expression> PARAMETERS = Lists.of(
+        Expression.value(EXPRESSION_NUMBER_KIND.create(11)),
+        Expression.value("b2"),
+        Expression.add(
+            Expression.value(EXPRESSION_NUMBER_KIND.create(3)),
+            Expression.value(EXPRESSION_NUMBER_KIND.create(33))
+        )
+    );
+    
     @Test
     public void testUnmarshallBooleanFails() {
         this.unmarshallFailed(
@@ -49,21 +64,20 @@ public final class JsonNodeMarshallerBasicTypedExpressionCallExpressionTest exte
     public void testUnmarshallStringFails() {
         this.unmarshallFailed(
             JsonNode.string("abc123"),
-            ClassCastException.class);
+            ClassCastException.class
+        );
     }
 
     @Override
     public JsonNodeMarshallerBasicTypedExpressionCallExpression createJsonNodeMarshaller() {
         return JsonNodeMarshallerBasicTypedExpressionCallExpression.instance();
     }
-
-    private final static String FUNCTION_NAME = "function123";
-
+    
     @Override
     public CallExpression createJsonNodeMarshallingValue() {
         return Expression.call(
-            this.namedFunction(),
-            this.parameters()
+            NAMED_FUNCTION,
+            PARAMETERS
         );
     }
 
@@ -72,30 +86,18 @@ public final class JsonNodeMarshallerBasicTypedExpressionCallExpressionTest exte
         return CallExpression.class;
     }
 
-    private NamedFunctionExpression namedFunction() {
-        return Expression.namedFunction(
-            ExpressionFunctionName.with(FUNCTION_NAME)
-        );
-    }
-
-    private List<Expression> parameters() {
-        return Lists.of(
-            Expression.value(EXPRESSION_NUMBER_KIND.create(11)),
-            Expression.value("b2"),
-            Expression.add(
-                Expression.value(EXPRESSION_NUMBER_KIND.create(3)),
-                Expression.value(EXPRESSION_NUMBER_KIND.create(33))
-            )
-        );
-    }
-
     @Override
     JsonNode node() {
         final JsonNodeMarshallContext context = JSON_NODE_MARSHALL_CONTEXT;
 
         return JsonNode.object()
-            .set(JsonNodeMarshallerBasicTypedExpressionCallExpression.CALLABLE_PROPERTY, context.marshallWithType(this.namedFunction()))
-            .set(JsonNodeMarshallerBasicTypedExpressionCallExpression.PARAMETERS_PROPERTY, context.marshallCollectionWithType(this.parameters()));
+            .set(
+                JsonNodeMarshallerBasicTypedExpressionCallExpression.CALLABLE_PROPERTY,
+                context.marshallWithType(NAMED_FUNCTION)
+            ).set(
+                JsonNodeMarshallerBasicTypedExpressionCallExpression.PARAMETERS_PROPERTY,
+                context.marshallCollectionWithType(PARAMETERS)
+            );
     }
 
     @Override

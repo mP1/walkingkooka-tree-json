@@ -53,25 +53,23 @@ public final class JsonStringTest extends JsonLeafNonNullNodeTestCase<JsonString
 
     @Test
     public void testCharacterOrFailEmptyString() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> JsonString.with("").characterOrFail()
-        );
-        this.checkEquals(
-            "A String with a character, length must be 1 not 0 got \"\"",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> JsonString.with("").characterOrFail()
+            ),
+            "A String with a character, length must be 1 not 0 got \"\""
         );
     }
 
     @Test
     public void testCharacterOrFailNonOneCharacterString() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> JsonString.with("abc").characterOrFail()
-        );
-        this.checkEquals(
-            "A String with a character, length must be 1 not 3 got \"abc\"",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> JsonString.with("abc").characterOrFail()
+            ),
+            "A String with a character, length must be 1 not 3 got \"abc\""
         );
     }
 

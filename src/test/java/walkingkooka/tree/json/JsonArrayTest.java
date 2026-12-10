@@ -33,35 +33,31 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
 
     @Test
     public void testInsertChildIndexLessThanZeroFails() {
-        final IndexOutOfBoundsException thrown = assertThrows(
-            IndexOutOfBoundsException.class,
-            () -> JsonNode.array()
-                .insertChild(
-                    -1,
-                    JsonNode.string("Insert")
-                )
-        );
-
-        this.checkEquals(
-            "Invalid index -1 < 0",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IndexOutOfBoundsException.class,
+                () -> JsonNode.array()
+                    .insertChild(
+                        -1,
+                        JsonNode.string("Insert")
+                    )
+            ),
+            "Invalid index -1 < 0"
         );
     }
 
     @Test
     public void testInsertChildIndexGreaterThanLengthFails() {
-        final IndexOutOfBoundsException thrown = assertThrows(
-            IndexOutOfBoundsException.class,
-            () -> JsonNode.array()
-                .insertChild(
-                    0,
-                    JsonNode.string("Insert")
-                )
-        );
-
-        this.checkEquals(
-            "Invalid index 0 >= 0",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IndexOutOfBoundsException.class,
+                () -> JsonNode.array()
+                    .insertChild(
+                        0,
+                        JsonNode.string("Insert")
+                    )
+            ),
+            "Invalid index 0 >= 0"
         );
     }
 

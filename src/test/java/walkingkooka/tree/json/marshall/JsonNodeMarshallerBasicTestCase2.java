@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.currency.CurrencyCodeSet;
@@ -336,6 +337,7 @@ public abstract class JsonNodeMarshallerBasicTestCase2<M extends JsonNodeMarshal
             value instanceof LocalTimeList ||
             value instanceof NumberList ||
             value instanceof PipeStringList ||
+            value instanceof SemiColonStringList ||
             value instanceof StringList ||
             value instanceof TsvStringList ?
             value.getClass() :

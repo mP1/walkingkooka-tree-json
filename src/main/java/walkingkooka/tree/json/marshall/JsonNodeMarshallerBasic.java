@@ -217,6 +217,7 @@ abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonN
             JsonNodeMarshallerBasicTypedRange.instance(),
             JsonNodeMarshallerBasicTypedRelativeUrl.instance(),
             JsonNodeMarshallerBasicTypedRoundingMode.instance(),
+            JsonNodeMarshallerBasicTypedSemiColonStringList.instance(),
             JsonNodeMarshallerBasicTypedStringList.instance(),
             JsonNodeMarshallerBasicTypedStringName.instance(),
             JsonNodeMarshallerBasicTypedTsvStringList.instance(),

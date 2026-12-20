@@ -57,7 +57,7 @@ final class JsonNodeMarshallerBasicTypedDateTimeSymbolsList extends JsonNodeMars
     @Override
     DateTimeSymbolsList unmarshallNonNull(final JsonNode node,
                                           final JsonNodeUnmarshallContext context) {
-        return DateTimeSymbolsList.fromCsvStringList(
+        return DateTimeSymbolsList.fromDelimiterStringList(
             CsvStringList.EMPTY.setElements(
                 context.unmarshallList(
                     node,

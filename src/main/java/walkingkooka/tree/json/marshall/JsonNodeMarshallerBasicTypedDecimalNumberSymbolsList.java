@@ -57,8 +57,8 @@ final class JsonNodeMarshallerBasicTypedDecimalNumberSymbolsList extends JsonNod
 
     @Override
     DecimalNumberSymbolsList unmarshallNonNull(final JsonNode node,
-                                          final JsonNodeUnmarshallContext context) {
-        return DecimalNumberSymbolsList.fromCsvStringList(
+                                               final JsonNodeUnmarshallContext context) {
+        return DecimalNumberSymbolsList.fromDelimiterStringList(
             CsvStringList.EMPTY.setElements(
                 context.unmarshallList(
                     node,

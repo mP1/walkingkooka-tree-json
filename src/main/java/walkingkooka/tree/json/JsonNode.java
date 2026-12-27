@@ -348,7 +348,7 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
      * target type and its toString representation.
      */
     final <V> V reportInvalidNode(final String type) {
-        throw new ClassCastException("Expected " + type + " got " + this.defaultName() + ": " + this);
+        throw new ClassCastException("Invalid json type " + this.defaultName() + ", expected " + type + ": " + this);
     }
 
     // isXXX............................................................................................................

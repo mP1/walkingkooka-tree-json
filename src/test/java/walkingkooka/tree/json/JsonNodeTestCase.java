@@ -105,7 +105,7 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
                 ClassCastException.class,
                 node::booleanOrFail
             ),
-            "Expected Boolean got " + node.defaultName() + ": " + node
+            "Invalid json type " + node.defaultName() + ", expected Boolean: " + node
         );
     }
 
@@ -118,7 +118,7 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
                 ClassCastException.class,
                 node::numberOrFail
             ),
-            "Expected Number got " + node.defaultName() + ": " + node
+            "Invalid json type " + node.defaultName() + ", expected Number: " + node
         );
     }
 
@@ -131,7 +131,7 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
                 ClassCastException.class,
                 node::stringOrFail
             ),
-            "Expected String got " + node.defaultName() + ": " + node
+            "Invalid json type " + node.defaultName() + ", expected String: " + node
         );
     }
 
@@ -146,7 +146,7 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
                     ClassCastException.class,
                     node::objectOrFail
                 ),
-                "Expected Object got " + node.defaultName() + ": " + node
+                "Invalid json type " + node.defaultName() + ", expected Object: " + node
             );
         }
     }

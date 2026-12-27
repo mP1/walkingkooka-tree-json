@@ -58,7 +58,7 @@ public final class JsonStringTest extends JsonLeafNonNullNodeTestCase<JsonString
                 IllegalArgumentException.class,
                 () -> JsonString.with("").characterOrFail()
             ),
-            "A String with a character, length must be 1 not 0 got \"\""
+            "Empty \"CharSequence\""
         );
     }
 
@@ -69,7 +69,7 @@ public final class JsonStringTest extends JsonLeafNonNullNodeTestCase<JsonString
                 IllegalArgumentException.class,
                 () -> JsonString.with("abc").characterOrFail()
             ),
-            "A String with a character, length must be 1 not 3 got \"abc\""
+            "Length 3 of \"value\" expected 1 = \"abc\""
         );
     }
 

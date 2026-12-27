@@ -297,13 +297,9 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
      * If a {@link JsonString} returns the character value or fails. The {@link String} must have a single character.
      */
     public final char characterOrFail() {
-        final String string = this.stringOrFail();
-
-        final int length = string.length();
-        if (1 != length) {
-            throw new IllegalArgumentException("A String with a character, length must be 1 not " + length + " got " + CharSequences.quoteAndEscape(string));
-        }
-        return string.charAt(0);
+        return CharSequences.toCharacter(
+            this.stringOrFail()
+        );
     }
 
     /**

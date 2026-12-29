@@ -906,6 +906,45 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
         );
     }
 
+    // map..............................................................................................................
+
+    @Test
+    public void testMapWithNullMapperFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> JsonNode.object().map(null)
+        );
+    }
+
+    @Test
+    public void testMapUnchanged() {
+        final JsonObject object = JsonNode.object()
+            .set(this.key1(), this.value1());
+        assertSame(
+            object,
+            object.map(n -> n)
+        );
+    }
+
+    @Test
+    public void testMapKeepsPropertyNames() {
+        final JsonObject object = JsonNode.object()
+            .set(this.key1(), JsonNode.object())
+            .set(this.key2(), this.value2());
+
+        final JsonObject mapped = object.map(n -> JsonNode.string(n.name().value()));
+        this.checkEquals(
+            JsonNode.object()
+                .set(this.key1(), KEY1)
+                .set(this.key2(), KEY2),
+            mapped
+        );
+        this.checkEquals(
+            this.key1(),
+            mapped.children().get(0).name()
+        );
+    }
+
     // removeFalseLike..................................................................................................
 
     @Test

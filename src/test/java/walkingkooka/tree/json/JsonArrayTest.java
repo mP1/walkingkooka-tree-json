@@ -1302,6 +1302,65 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
         );
     }
 
+    // map..............................................................................................................
+
+    @Test
+    public void testMapWithNullMapperFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> JsonNode.array().map(null)
+        );
+    }
+
+    @Test
+    public void testMapUnchanged() {
+        final JsonArray array = JsonNode.array()
+            .append("same");
+        assertSame(
+            array,
+            array.map(n -> JsonNode.string(n.stringOrFail()))
+        );
+    }
+
+    @Test
+    public void testMapNullToNumber() {
+        final JsonArray array = JsonNode.array()
+            .appendNull();
+
+        this.checkEquals(
+            JsonNode.array()
+                .append(123),
+            array.map(n -> JsonNode.number(123))
+        );
+    }
+
+    @Test
+    public void testMapNestedArray() {
+        final JsonArray original = JsonNode.array()
+            .append(11)
+            .append(22);
+        final JsonArray root = JsonNode.array()
+            .appendChild(original)
+            .append(33);
+        final JsonArray mapped = root.get(0)
+            .arrayOrFail()
+            .map(n -> JsonNode.number(n.toNumber() * 2));
+
+        this.checkEquals(
+            JsonNode.array()
+                .appendChild(
+                    JsonNode.array()
+                        .append(22)
+                        .append(44)
+                ).append(33),
+            mapped.root()
+        );
+        this.checkEquals(
+            original,
+            root.get(0)
+        );
+    }
+
     // removeFalseLike..................................................................................................
 
     @Test

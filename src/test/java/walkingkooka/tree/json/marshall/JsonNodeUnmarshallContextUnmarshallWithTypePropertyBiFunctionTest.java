@@ -160,6 +160,10 @@ public final class JsonNodeUnmarshallContextUnmarshallWithTypePropertyBiFunction
                 )
         );
         this.checkEquals(
+            this.getClass().getName(),
+            thrown.name()
+        );
+        this.checkEquals(
             "Missing json unmarshaller for type \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextUnmarshallWithTypePropertyBiFunctionTest\"",
             thrown.getMessage()
         );

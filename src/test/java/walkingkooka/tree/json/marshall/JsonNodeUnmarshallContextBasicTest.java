@@ -115,7 +115,7 @@ public final class JsonNodeUnmarshallContextBasicTest extends JsonNodeContextBas
                         this.getClass()
                     )
             ),
-            "Missing json unmarshaller for type \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\""
+            "Missing JsonNodeMarshaller for type \"walkingkooka.tree.json.marshall.JsonNodeUnmarshallContextBasicTest\""
         );
     }
 

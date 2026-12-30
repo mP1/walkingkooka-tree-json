@@ -166,7 +166,14 @@ public final class JsonNodeMarshallerBasicTest extends JsonNodeMarshallerBasicTe
 
     @Test
     public void testMarshallerOrFailClassUnknownTypeFails() {
-        assertThrows(UnsupportedTypeJsonNodeException.class, () -> JsonNodeMarshallerBasic.marshaller(this.getClass()));
+        final UnsupportedTypeJsonNodeException thrown = assertThrows(
+            UnsupportedTypeJsonNodeException.class,
+            () -> JsonNodeMarshallerBasic.marshaller(this.getClass())
+        );
+        this.checkEquals(
+            this.getClass().getName(),
+            thrown.name()
+        );
     }
 
     // Expression.......................................................................................................

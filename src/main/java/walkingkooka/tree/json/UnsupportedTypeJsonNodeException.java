@@ -17,6 +17,8 @@
 
 package walkingkooka.tree.json;
 
+import java.util.Objects;
+
 /**
  * Used to report failed attempts to convert an object to a {@link JsonNode}.
  */
@@ -26,13 +28,36 @@ public class UnsupportedTypeJsonNodeException extends JsonNodeException {
 
     protected UnsupportedTypeJsonNodeException() {
         super();
+        this.name = null;
     }
 
     public UnsupportedTypeJsonNodeException(final String message) {
         super(message);
+        this.name = null;
     }
 
     public UnsupportedTypeJsonNodeException(final String message, final Throwable cause) {
         super(message, cause);
+        this.name = null;
     }
+
+    public static UnsupportedTypeJsonNodeException withName(final String name,
+                                                            final String message) {
+        return new UnsupportedTypeJsonNodeException(name, message);
+    }
+
+    private UnsupportedTypeJsonNodeException(final String name,
+                                             final String message) {
+        super(message);
+        this.name = Objects.requireNonNull(name, "name");
+    }
+
+    /**
+     * Returns the unsupported type name, or null if only a message was supplied.
+     */
+    public String name() {
+        return this.name;
+    }
+
+    private final String name;
 }

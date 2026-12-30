@@ -104,10 +104,7 @@ abstract class JsonNodeMarshallerBasic<T> implements JsonNodeMarshaller<T, JsonN
     }
 
     static UnsupportedTypeJsonNodeException notFound(final String name) {
-        return UnsupportedTypeJsonNodeException.withName(
-            name,
-            "Missing json unmarshaller for type " + CharSequences.quote(name)
-        );
+        return new UnsupportedTypeJsonNodeException(name);
     }
 
     // register.........................................................................................................

@@ -17,10 +17,44 @@
 
 package walkingkooka.tree.json;
 
+import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.StandardThrowableTesting;
 
 public final class UnsupportedTypeJsonNodeExceptionTest implements StandardThrowableTesting<UnsupportedTypeJsonNodeException> {
+
+    @Override
+    public void testWithMessage() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testWithMessageAndCause() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testWithEmptyMessageAndNonNullCauseFails() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testWithMessageAndNullCauseFails() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testWithNullMessageAndCauseExceptionFails() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Test
+    public void testGetMessage() {
+        this.getMessageAndCheck(
+            new UnsupportedTypeJsonNodeException("Hello123"),
+            "Missing JsonNodeMarshaller for type \"Hello123\""
+        );
+    }
 
     @Override
     public UnsupportedTypeJsonNodeException createThrowable(final String message) {
@@ -28,8 +62,9 @@ public final class UnsupportedTypeJsonNodeExceptionTest implements StandardThrow
     }
 
     @Override
-    public UnsupportedTypeJsonNodeException createThrowable(final String message, final Throwable cause) {
-        return new UnsupportedTypeJsonNodeException(message, cause);
+    public UnsupportedTypeJsonNodeException createThrowable(final String message,
+                                                            final Throwable cause) {
+        throw new UnsupportedOperationException();
     }
 
     @Override

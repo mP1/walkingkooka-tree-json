@@ -17,7 +17,8 @@
 
 package walkingkooka.tree.json;
 
-import java.util.Objects;
+import walkingkooka.text.CharSequences;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 
 /**
  * Used to report failed attempts to convert an object to a {@link JsonNode}.
@@ -31,25 +32,9 @@ public class UnsupportedTypeJsonNodeException extends JsonNodeException {
         this.name = null;
     }
 
-    public UnsupportedTypeJsonNodeException(final String message) {
-        super(message);
-        this.name = null;
-    }
-
-    public UnsupportedTypeJsonNodeException(final String message, final Throwable cause) {
-        super(message, cause);
-        this.name = null;
-    }
-
-    public static UnsupportedTypeJsonNodeException withName(final String name,
-                                                            final String message) {
-        return new UnsupportedTypeJsonNodeException(name, message);
-    }
-
-    public UnsupportedTypeJsonNodeException(final String name,
-                                            final String message) {
-        super(message);
-        this.name = Objects.requireNonNull(name, "name");
+    public UnsupportedTypeJsonNodeException(final String name) {
+        super("Message");
+        this.name = CharSequences.failIfNullOrEmpty(name, "name");
     }
 
     /**
@@ -60,4 +45,9 @@ public class UnsupportedTypeJsonNodeException extends JsonNodeException {
     }
 
     private final String name;
+
+    @Override
+    public String getMessage() {
+        return "Missing " + JsonNodeMarshaller.class.getSimpleName() + " for type " + CharSequences.quoteAndEscape(this.name);
+    }
 }

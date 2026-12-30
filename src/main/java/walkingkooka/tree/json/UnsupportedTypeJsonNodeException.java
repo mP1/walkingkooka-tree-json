@@ -46,8 +46,8 @@ public class UnsupportedTypeJsonNodeException extends JsonNodeException {
         return new UnsupportedTypeJsonNodeException(name, message);
     }
 
-    private UnsupportedTypeJsonNodeException(final String name,
-                                             final String message) {
+    public UnsupportedTypeJsonNodeException(final String name,
+                                            final String message) {
         super(message);
         this.name = Objects.requireNonNull(name, "name");
     }

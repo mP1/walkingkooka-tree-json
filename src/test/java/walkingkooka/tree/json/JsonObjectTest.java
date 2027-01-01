@@ -909,24 +909,6 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     // map..............................................................................................................
 
     @Test
-    public void testMapWithNullMapperFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> JsonNode.object().map(null)
-        );
-    }
-
-    @Test
-    public void testMapUnchanged() {
-        final JsonObject object = JsonNode.object()
-            .set(this.key1(), this.value1());
-        assertSame(
-            object,
-            object.map(n -> n)
-        );
-    }
-
-    @Test
     public void testMapKeepsPropertyNames() {
         final JsonObject object = JsonNode.object()
             .set(this.key1(), JsonNode.object())

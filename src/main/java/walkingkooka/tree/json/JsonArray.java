@@ -26,6 +26,7 @@ import walkingkooka.visit.Visiting;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
@@ -427,6 +428,23 @@ public final class JsonArray extends JsonParentNode<List<JsonNode>> {
         }
 
         return number;
+    }
+
+    // map..............................................................................................................
+
+    /**
+     * Maps the elements of this array in index order.
+     * Returns this array if the elements are unchanged.
+     */
+    public JsonArray map(final Function<JsonNode, JsonNode> mapper) {
+        Objects.requireNonNull(mapper, "mapper");
+
+        return this.setChildren(
+            this.children()
+                .stream()
+                .map(mapper)
+                .collect(ImmutableList.collector())
+        );
     }
 
     // removeFalseLike..................................................................................................

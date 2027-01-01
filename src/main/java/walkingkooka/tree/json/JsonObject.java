@@ -366,7 +366,7 @@ public final class JsonObject extends JsonParentNode<JsonObjectList> {
     /**
      * Returns a {@link Map} view of the object's properties.
      */
-    public Map<JsonPropertyName, JsonNode> asMap() {
+    public Map<JsonPropertyName, JsonNode> toMap() {
         return Maps.readOnly(this.children.nameToValues);
     }
 

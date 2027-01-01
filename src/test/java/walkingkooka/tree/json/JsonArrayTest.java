@@ -1305,32 +1305,13 @@ public final class JsonArrayTest extends JsonParentNodeTestCase<JsonArray, List<
     // map..............................................................................................................
 
     @Test
-    public void testMapWithNullMapperFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> JsonNode.array().map(null)
-        );
-    }
-
-    @Test
-    public void testMapUnchanged() {
-        final JsonArray array = JsonNode.array()
-            .append("same");
-        assertSame(
-            array,
-            array.map(n -> JsonNode.string(n.stringOrFail()))
-        );
-    }
-
-    @Test
     public void testMapNullToNumber() {
-        final JsonArray array = JsonNode.array()
-            .appendNull();
-
-        this.checkEquals(
+        this.mapAndCheck(
             JsonNode.array()
-                .append(123),
-            array.map(n -> JsonNode.number(123))
+                .appendNull(),
+            n -> JsonNode.number(123),
+            JsonNode.array()
+                .append(123)
         );
     }
 

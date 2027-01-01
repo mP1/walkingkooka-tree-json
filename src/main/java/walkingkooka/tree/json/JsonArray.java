@@ -436,6 +436,7 @@ public final class JsonArray extends JsonParentNode<List<JsonNode>> {
      * Maps the elements of this array in index order.
      * Returns this array if the elements are unchanged.
      */
+    @Override
     public JsonArray map(final Function<JsonNode, JsonNode> mapper) {
         Objects.requireNonNull(mapper, "mapper");
 

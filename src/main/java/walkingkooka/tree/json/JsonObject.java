@@ -411,6 +411,7 @@ public final class JsonObject extends JsonParentNode<JsonObjectList> {
      * Maps the values of this object, keeping their property names.
      * Returns this object if the values are unchanged.
      */
+    @Override
     public JsonObject map(final Function<JsonNode, JsonNode> mapper) {
         Objects.requireNonNull(mapper, "mapper");
 

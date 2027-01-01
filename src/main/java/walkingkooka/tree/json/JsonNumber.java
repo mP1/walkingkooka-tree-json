@@ -20,6 +20,7 @@ package walkingkooka.tree.json;
 import walkingkooka.text.printer.IndentingPrinter;
 
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * Represents an immutable json number.
@@ -112,6 +113,15 @@ public final class JsonNumber extends JsonLeafNonNullNode<Double> {
     @Override
     public double toNumber() {
         return this.value;
+    }
+
+    // map..............................................................................................................
+
+    @Override
+    public JsonNumber map(final Function<JsonNode, JsonNode> mapper) {
+        Objects.requireNonNull(mapper, "mapper");
+
+        return this;
     }
 
     // JsonNode ........................................................................................................

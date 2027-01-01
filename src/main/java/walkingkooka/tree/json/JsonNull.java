@@ -20,6 +20,7 @@ package walkingkooka.tree.json;
 import walkingkooka.text.printer.IndentingPrinter;
 
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * Represents a json null.
@@ -113,6 +114,15 @@ public final class JsonNull extends JsonLeafNode<Void> {
     @Override
     public boolean isFalseLike() {
         return true;
+    }
+
+    // map..............................................................................................................
+
+    @Override
+    public JsonNull map(final Function<JsonNode, JsonNode> mapper) {
+        Objects.requireNonNull(mapper, "mapper");
+
+        return this;
     }
 
     // Object...........................................................................................................

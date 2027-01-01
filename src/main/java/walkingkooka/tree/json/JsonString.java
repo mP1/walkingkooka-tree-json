@@ -21,6 +21,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.IndentingPrinter;
 
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * Represents an immutable json string.
@@ -123,6 +124,15 @@ public final class JsonString extends JsonLeafNonNullNode<String> {
         }
 
         return number;
+    }
+
+    // map..............................................................................................................
+
+    @Override
+    public JsonString map(final Function<JsonNode, JsonNode> mapper) {
+        Objects.requireNonNull(mapper, "mapper");
+
+        return this;
     }
 
     // JsonNodeVisitor .................................................................................................

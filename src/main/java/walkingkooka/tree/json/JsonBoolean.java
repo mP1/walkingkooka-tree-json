@@ -20,6 +20,7 @@ package walkingkooka.tree.json;
 import walkingkooka.text.printer.IndentingPrinter;
 
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * Represents an immutable json boolean.
@@ -124,6 +125,15 @@ public final class JsonBoolean extends JsonLeafNonNullNode<Boolean> {
         return this.value ?
             1.0 :
             0.0;
+    }
+
+    // map..............................................................................................................
+
+    @Override
+    public JsonBoolean map(final Function<JsonNode, JsonNode> mapper) {
+        Objects.requireNonNull(mapper, "mapper");
+
+        return this;
     }
 
     // Visitor .........................................................................................................

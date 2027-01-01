@@ -51,6 +51,7 @@ import java.nio.charset.Charset;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
@@ -435,6 +436,13 @@ public abstract class JsonNode implements Node<JsonNode, JsonPropertyName, Name,
      * Removes any children that match the given {@link Predicate}
      */
     public abstract JsonNode removeIf(final Predicate<JsonNode> predicate);
+
+    // map..............................................................................................................
+
+    /**
+     * Maps any children using the provided mapper {@link Function}, returning a {@link JsonNode} of the same type.
+     */
+    public abstract JsonNode map(final Function<JsonNode, JsonNode> mapper);
 
     // TreePrintable....................................................................................................
 

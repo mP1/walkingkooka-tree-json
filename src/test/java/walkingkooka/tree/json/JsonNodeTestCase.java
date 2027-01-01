@@ -41,6 +41,7 @@ import walkingkooka.tree.NodeTesting;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -296,6 +297,53 @@ public abstract class JsonNodeTestCase<N extends JsonNode> implements BeanProper
                 expected,
                 removed,
                 () -> "removeIf " + node + " " + predicate
+            );
+        }
+    }
+
+    // map..............................................................................................................
+
+    @Test
+    public final void testMapWithNullMapperFunctionFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createJsonNode()
+                .map(null)
+        );
+    }
+
+    @Test
+    public final void testMapWithIdentityMapper() {
+        this.mapAndCheck(
+            this.createJsonNode(),
+            Function.identity()
+        );
+    }
+
+    final void mapAndCheck(final N node,
+                           final Function<JsonNode, JsonNode> mapper) {
+        this.mapAndCheck(
+            node,
+            mapper,
+            node
+        );
+    }
+
+    final void mapAndCheck(final N node,
+                           final Function<JsonNode, JsonNode> mapper,
+                           final N expected) {
+        final N actual = (N) node.map(mapper);
+        if (node.equals(expected)) {
+            assertSame(
+                expected,
+                actual,
+                node::toString
+            );
+        } else {
+            this.checkEquals(
+                expected,
+                actual,
+                node::toString
             );
         }
     }

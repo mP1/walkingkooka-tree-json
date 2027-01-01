@@ -752,17 +752,17 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     // asMap............................................................................................................
 
     @Test
-    public void testMapWhenEmpty() {
+    public void testAsMapWhenEmpty() {
         this.checkEqualsAndHashCode(Maps.empty(), JsonNode.object().asMap());
     }
 
     @Test
-    public void testMapWhenReadonly() {
+    public void testAsMapWhenReadonly() {
         assertThrows(UnsupportedOperationException.class, () -> JsonNode.object().asMap().put(this.key1(), this.value1()));
     }
 
     @Test
-    public void testMapWhenReadonly2() {
+    public void testAsMapWhenReadonly2() {
         final JsonPropertyName key1 = this.key1();
         final JsonObject value1 = JsonNode.object()
             .set(key1, this.value1());
@@ -771,7 +771,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapContainsKey() {
+    public void testAsMapContainsKey() {
         final JsonPropertyName key1 = key1();
         final JsonNode value1 = this.value1();
 
@@ -782,7 +782,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapContainsKeyAbsent() {
+    public void testAsMapContainsKeyAbsent() {
         final JsonPropertyName key1 = key1();
         final JsonNode value1 = this.value1();
 
@@ -793,7 +793,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapContainsValue() {
+    public void testAsMapContainsValue() {
         final JsonPropertyName key1 = key1();
         final JsonNode value1 = this.value1();
 
@@ -805,7 +805,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapContainsValueAbsent() {
+    public void testAsMapContainsValueAbsent() {
         final JsonPropertyName key1 = key1();
         final JsonNode value1 = this.value1();
 
@@ -819,7 +819,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapGet() {
+    public void testAsMapGet() {
         final JsonPropertyName key1 = key1();
         final JsonNode value1 = this.value1();
 
@@ -830,7 +830,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapGetAbsentKey() {
+    public void testAsMapGetAbsentKey() {
         final JsonPropertyName key = key1();
         final JsonNode value = this.value1();
 
@@ -909,7 +909,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     // map..............................................................................................................
 
     @Test
-    public void testMapWithNullMapperFails() {
+    public void testAsMapWithNullMapperFails() {
         assertThrows(
             NullPointerException.class,
             () -> JsonNode.object().map(null)
@@ -917,7 +917,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapUnchanged() {
+    public void testAsMapUnchanged() {
         final JsonObject object = JsonNode.object()
             .set(this.key1(), this.value1());
         assertSame(
@@ -927,7 +927,7 @@ public final class JsonObjectTest extends JsonParentNodeTestCase<JsonObject, Jso
     }
 
     @Test
-    public void testMapKeepsPropertyNames() {
+    public void testAsMapKeepsPropertyNames() {
         final JsonObject object = JsonNode.object()
             .set(this.key1(), JsonNode.object())
             .set(this.key2(), this.value2());
